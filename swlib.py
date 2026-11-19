@@ -169,7 +169,12 @@ class Part:
         try:
             segs = self.sm.CreateCenterRectangle(cx, cy, 0.0, kx, ky, 0.0)
             if not segs:
-                raise RuntimeError("center rectangle failed")
+                # thin rectangles in a part that is already large can fail as a centre rectangle; four lines work
+                ox, oy = 2 * cx - kx, 2 * cy - ky
+                pts = [(ox, oy), (kx, oy), (kx, ky), (ox, ky)]
+                for a, b in zip(pts, pts[1:] + pts[:1]):
+                    if self.sm.CreateLine(a[0], a[1], 0.0, b[0], b[1], 0.0) is None:
+                        raise RuntimeError("center rectangle failed")
         finally:
             self.sm.AddToDB = False
 

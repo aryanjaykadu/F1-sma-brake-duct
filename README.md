@@ -31,6 +31,7 @@ Product package: [one-page product sheet](report/SMA_Duct_Module_Product_Sheet.p
 | Stresses OK? | Yes, lowest factor of safety 3.3 | MAPDL, `fea/` |
 | Does closing the louvers cut drag by 18.4 %, as the brief assumed? | **No. With a rotating wheel on a moving road, closing them adds 0.5 % drag** | Isolated-wheel Fluent, `cfd/wheel/` |
 | Where does the idea pay off? | On an EV grille shutter: closing it cuts drag 14.5 % on a simple CFD car, and about 3-5 % of battery energy on a real one | `ev/`, `docs/EV_COOLING.md` |
+| Can it go further than existing shutters? | Yes: an SMA valve at the radiator **exit** gives shut-grille drag with 42 % more cooling air than an open grille (CFD, 100 and 130 km/h). The door's pressure load is still open | `ev/EV_Exit_Valve_CFD.png`, `docs/EV_COOLING.md` §5 |
 
 The drag result is the main finding, reached in three steps:
 
@@ -131,6 +132,29 @@ no motor, sensor or wiring.
 See [docs/EV_COOLING.md](docs/EV_COOLING.md).
 
 ![EV shutter closed and open](ev/EV_Shutter_Closed_vs_Open.png)
+
+**Taking it further: an SMA valve at the radiator exit.** The CFD showed
+most of the cooling drag is made where the hot air leaves the car, and the
+grille shutter itself turned out to be already patented. So I moved the
+SMA to the exit:
+- The grille stays open.
+- A flush floor door, opened by the same coolant-heated springs, swings
+  up 40° and becomes the wall of a chute that sends the hot air rearward.
+
+On the same car at 100 km/h:
+- it has the drag of a shut grille (620 N against 622 N);
+- it passes **42 % more cooling air** than an open grille;
+- on a 38 °C day it saves 6.5 % battery energy and still keeps the coolant
+  cooler.
+
+I found no passive SMA valve at a car radiator exit in the patents and
+papers I checked.
+
+One problem is still open: a single door is pushed open by about ten
+times the spring force at speed. A pressure-balanced slat cascade fixes
+the load (1.6-3.5 N at the crank) and is the next CFD case.
+
+![Exit valve section](ev/EV_Exit_Valve_Section.png)
 
 ## Limits (read before quoting numbers)
 

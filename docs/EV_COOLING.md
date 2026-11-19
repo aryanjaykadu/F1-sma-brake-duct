@@ -1,4 +1,4 @@
-# Re-target: passive SMA grille shutter for an electric car
+# Re-target: passive SMA cooling control for an electric car
 
 F1 rules ban moving aero parts, and the brake-duct study showed the duct
 moves too little air for its louvers to matter for drag. A road EV is the
@@ -10,6 +10,23 @@ or wiring, was re-targeted to an EV grille shutter.
 
 The work follows the same order as the F1 project: size it, simulate it,
 measure the drag with CFD, then model the device.
+
+**Short version.** The grille shutter (sections 1-4) works, but it is not
+new: an SMA-spring grille shutter is already patented. The CFD showed
+that most of the cooling drag is made where the hot air **leaves** the
+car, not where it enters. So the SMA was moved to the exit (section 5).
+The grille stays open, and a flush floor door, opened by the SMA, turns
+the hot air rearward.
+
+On the same car at 100 km/h:
+* the door gives the drag of a fully shut grille (620 N against 622 N);
+* it passes **42 % more cooling air** than an open grille (1.35 against
+  0.95 kg/s).
+
+One problem is still open. As drawn, a single door is pushed open by about
+ten times the force the SMA springs can give (section 5.6). A
+pressure-balanced slat cascade fixes the load, but it still needs its own
+CFD run.
 
 ## 1. Concept and sizing (`ev/ev_concept.py`)
 
@@ -165,7 +182,156 @@ cut on its own.
 
 ![Shutter closed and open](../ev/EV_Shutter_Closed_vs_Open.png)
 
-## 5. Limits
+## 5. The new idea: an SMA valve at the radiator exit
+
+### 5.1 Why the exit
+
+The grille-shutter CFD (section 2) showed that closing the shutters
+saves about four times the momentum of the air the radiator takes in.
+The extra drag is not made at the grille. It is made where the warm air
+is dumped straight down through the floor, which disturbs the flow
+under the car.
+
+So the target became the exit: let the air in, and control how it leaves.
+
+### 5.2 Prior art (checked before building)
+
+* **SMA grille shutters already exist.**
+  * GM patented an SMA-actuated louver system (US 7,866,737 B2).
+  * GM also patented a shutter driven by an SMA spring with a bias spring
+    (US 11,458,808 B2), the same layout as the module in section 4.
+  * Motorised grille shutters are on production cars.
+* **The outlet side is covered only by:**
+  * an old non-SMA design with one-way flap valves in a radiator outlet
+    duct (GB 2,174,652 A);
+  * SMA ramps that vary aircraft cooling inlets.
+* **No passive, coolant-driven SMA valve at a car radiator's air exit was
+  found.** This was a web and patent search, not a professional freedom-to-
+  operate search.
+
+### 5.3 The device (`ev/ev_exit_valve_cad.py`)
+
+![Exit valve section](../ev/EV_Exit_Valve_Section.png)
+
+* **The chute:** behind the radiator, the air leaves through a chute angled
+  40° rearward.
+* **The door, shut:** a 234 x 446 mm door, hinged on its rear edge, lies
+  flush with the floor and seals the chute.
+* **The door, open:** when the coolant warms, three NiTi springs in a
+  coolant sleeve pull a 20 mm crank on the hinge 12.9 mm rearward. The door
+  swings up 40° and lies against the rear wall of the chute. **The door
+  itself becomes the turning wall.** It never sticks out into the flow
+  under the car, in either position.
+* **Closing:** a steel bias spring pulls it shut when the coolant cools.
+* **Springs:** 71 mm long shut, 58 mm open.
+* **Clash check:** zero interferences shut and open.
+
+![Exit valve shut and open](../ev/EV_Exit_Valve_Shut_vs_Open.png)
+
+### 5.4 CFD (same half car, mesh and settings as section 2)
+
+| Configuration | Drag, 100 km/h | Drag, 130 km/h | Radiator air, 100 km/h |
+|---|---|---|---|
+| Grille open, air dumped straight down (baseline) | 727 N | 1233 N | 0.95 kg/s |
+| Grille shutter shut | 622 N | 1051 N | 0.01 kg/s |
+| **Exit valve open, air turned 40° rearward** | **620 N** | **1041 N** | **1.35 kg/s** |
+| Exit valve shut | taken as 622 N | taken as 1051 N | 0 |
+
+**What it shows:**
+* With the exit valve open the car has the drag of a shut grille, 14.8 %
+  less than the baseline at 100 km/h and 15.6 % less at 130 km/h.
+* It still passes 42 % more air through the radiator than the open grille.
+  The rearward exit sits in low pressure under the floor and pulls air
+  through the core instead of fighting the underbody flow.
+* Iteration noise is ±5 N at 100 km/h and ±8 N at 130 km/h, small next to
+  the 108 N and 192 N differences.
+
+![Exit valve CFD](../ev/EV_Exit_Valve_CFD.png)
+
+**The shut case is an assumption, not a CFD result.** The sealed duct did
+not give a usable steady solution in three tries:
+* Two runs diverged near iteration 300.
+* A third, stopped at 260, still had an unsettled pressure field: 124 Pa
+  ahead of the core with no flow, where about 470 Pa is expected.
+
+A sealed duct carries no air, so the shut valve is taken as equal to the
+shut grille. The failed runs are kept in `ev/cfd/diverged/`.
+
+### 5.5 Drive-cycle result
+
+The exit valve was added to the drive-cycle model as a fifth strategy:
+* the same SMA springs and coolant sleeve;
+* the grille always open;
+* radiator flow and drag taken directly from the CFD above, scaled with the
+  same κ as the other strategies.
+
+| Scenario | Grille shutter (SMA) | Exit valve (SMA) |
+|---|---|---|
+| City 25 °C, κ = 1 | 3.4 % battery energy saved | 3.7 % |
+| Motorway 130 km/h 30 °C, κ = 1 | 5.4 % | 6.2 % |
+| Hot day 38 °C, κ = 1 | 0.1 %; coolant above 40 °C for 286 s | **6.5 % saved and cooler: 21 s above 40 °C, peak 40.5 °C against 41.1 °C** |
+| Motorway, κ = 4.06 (this CFD body) | 18.1 % | 21.3 % |
+
+**The hot day is where the two designs split.**
+* A grille shutter must stay fully open when cooling is needed, so it pays
+  the full cooling drag.
+* The exit valve opens and gets more air at shut-grille drag. On this car
+  it improves cooling and energy use at the same time, with no motor,
+  sensor or wiring.
+
+**Honest scale.** The baseline here dumps the air straight down, which is
+crude. A production car's exit is already shaped better, so its gain will
+be smaller than on this body. The result that carries over is the
+comparison on the same car: controlling the exit beat controlling the inlet
+on drag, on cooling air, and on the hot day.
+
+### 5.6 Door load: the open problem, and the fix (`ev/ev_exit_door_load.py`)
+
+**The problem.** With the door shut at speed, the sealed chute sits near
+stagnation pressure while the floor outside is at suction, so the door is
+pushed **open**. Taking the outside pressure coefficient as 0 to -0.3:
+
+| | 100 km/h | 130 km/h |
+|---|---|---|
+| Pressure across the door | 470-610 Pa | 800-1040 Pa |
+| Moment about the rear hinge | 5.8-7.5 N·m | 9.8-12.7 N·m |
+| Force needed at the 20 mm crank | 290-375 N | 490-635 N |
+| Three SMA springs | 59 N | 59 N |
+
+The single hinged door, as drawn, cannot be held shut by a bias spring at
+speed, and it is about ten times beyond what the SMA pack can move. The
+CAD shows the geometry and the kinematics. The actuator force does not
+close.
+
+**The fix: a pressure-balanced cascade.**
+* Replace the one door with six 39 mm slats, each pivoting at its
+  mid-chord.
+* A uniform pressure then gives no moment, and only the chordwise pressure
+  gradient is left. Taking that as 20 % of the pressure difference, the
+  crank load is 1.6-3.5 N.
+* That is well inside the 59 N pack, so the same springs work, with
+  margin for friction and icing.
+* Open at 40°, the slats act as turning vanes and send the jet rearward,
+  as the chute does. Each slat's rear half dips about 12 mm below the floor.
+
+The cascade needs its own CFD run before it can replace the door. This
+is the next step.
+
+## 6. Staged alloys (tested, rejected)
+
+**The idea:** give each louver pair its own alloy grade, with switching
+temperatures 4 °C apart (As 31 / 35 / 39 °C), so the shutter opens in steps.
+
+**The result:** it was worse than a single grade.
+* **Motorway:** the early pair opens at 31 °C, so the saving falls from
+  5.4 % to 4.5 %.
+* **Hot day:** the late pair never fully opens, so the time above 40 °C
+  rises from 286 s to 1324 s.
+
+One grade, with its natural 5 °C hysteresis and the sleeve lag, already
+gives smooth control.
+
+## 7. Limits
 
 * **The CFD car is crude:** a box nose, a plain floor exit, Cd 0.67. The
   absolute drag and the size of the interference (κ ≈ 4) do not carry over
@@ -176,3 +342,7 @@ cut on its own.
   Ni-rich NiTi or a NiTiCu grade that must be sourced and characterised.
 * **Unmodelled real-world issues:** the sleeve lag, the spring fatigue
   life, and the seal on the coolant sleeve all need bench testing.
+* **The exit-valve shut case is assumed,** not solved (section 5.4), and
+  the door's seal leakage is not modelled.
+* **The single exit door cannot be actuated at speed** (section 5.6). The
+  balanced-cascade fix is sized but not yet simulated.

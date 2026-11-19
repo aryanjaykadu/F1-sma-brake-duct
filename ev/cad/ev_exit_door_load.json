@@ -1,0 +1,39 @@
+{
+ "100": {
+  "cp_out_0.0": {
+   "dp_Pa": 472.6080246913581,
+   "door_force_N": 49.3232638888889,
+   "door_moment_Nm": 5.770821875000002,
+   "door_crank_force_N": 288.5410937500001,
+   "cascade_moment_Nm": 0.032060121527777784,
+   "cascade_crank_force_N": 1.6030060763888891
+  },
+  "cp_out_-0.3": {
+   "dp_Pa": 614.3904320987655,
+   "door_force_N": 64.12024305555558,
+   "door_moment_Nm": 7.502068437500003,
+   "door_crank_force_N": 375.10342187500015,
+   "cascade_moment_Nm": 0.041678157986111124,
+   "cascade_crank_force_N": 2.083907899305556
+  }
+ },
+ "130": {
+  "cp_out_0.0": {
+   "dp_Pa": 798.7075617283949,
+   "door_force_N": 83.35631597222222,
+   "door_moment_Nm": 9.75268896875,
+   "door_crank_force_N": 487.6344484375,
+   "cascade_moment_Nm": 0.05418160538194444,
+   "cascade_crank_force_N": 2.709080269097222
+  },
+  "cp_out_-0.3": {
+   "dp_Pa": 1038.3198302469134,
+   "door_force_N": 108.36321076388887,
+   "door_moment_Nm": 12.678495659374999,
+   "door_crank_force_N": 633.9247829687499,
+   "cascade_moment_Nm": 0.07043608699652777,
+   "cascade_crank_force_N": 3.5218043498263887
+  }
+ },
+ "sma_pack_force_N": 58.800000000000004
+}

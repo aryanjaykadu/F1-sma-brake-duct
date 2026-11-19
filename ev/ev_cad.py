@@ -23,8 +23,13 @@ from rig_cad import box, subtract  # noqa: E402
 from swlib import SW, END_BLIND, call, dbl_array, get  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cfd")
-OPEN = os.environ.get("SHUTTER", "open").lower() == "open"
-NAME = f"EV_Front_{'Open' if OPEN else 'Closed'}"
+# CASE: Open (grille open, exit straight down), Closed (grille shutter shut), ExitClosed (grille open, exit valve
+# shut), ExitRear (grille open, exit valve open and turning the jet 40 deg rearward). SHUTTER=open|closed still works.
+CASE = os.environ.get("CASE") or ("Open" if os.environ.get("SHUTTER", "open").lower() == "open" else "Closed")
+OPEN = CASE != "Closed"
+EXIT = {"Open": "down", "Closed": "down", "ExitClosed": "shut", "ExitRear": "rear"}[CASE]
+NAME = f"EV_Front_{CASE}"
+EXIT_ANGLE = 40.0
 MM = 1e-3
 DOM = dict(x=(-9000, 22000), y=(0, 6000), z=(0, 4500))
 L, Y0, Y1, HALF_W, R_NOSE, SLANT_L = 4400, 150, 1500, 900, 300, 800
@@ -84,6 +89,31 @@ def corner_cut(p):
     raise RuntimeError("corner cut failed")
 
 
+def rear_exit(p, ybot=Y0 - 50):
+    """Exit channel slanted EXIT_ANGLE below horizontal, running rearward; throat width equal to the straight exit.
+    ybot below the floor (y = Y0) opens it; ybot above the floor leaves a closed channel (valve door shut)."""
+    w = (EXIT_X[1] - EXIT_X[0]) / math.sin(math.radians(EXIT_ANGLE))      # horizontal width for a 150 mm throat
+    x0, ytop = 230.0, GR_Y[0] + 10
+    run = (ytop - ybot) / math.tan(math.radians(EXIT_ANGLE))
+    pts = [(x0, ytop), (x0 + w, ytop), (x0 + w + run, ybot), (x0 + run, ybot)]
+    sk = p.sketch_on(p.plane(1))
+    q = [p.to_sketch(sk, x * MM, y * MM, 0) for x, y in pts]
+    sm = p.sm
+    sm.AddToDB = True
+    for a, b in zip(q, q[1:] + q[:1]):
+        if sm.CreateLine(a[0], a[1], 0, b[0], b[1], 0) is None:
+            raise RuntimeError("rear exit sketch line failed")
+    sm.AddToDB = False
+    feat = p.close_sketch()
+    car = p.bodies()[0]
+    p.extrude(feat, GR_Z * MM, merge=False, name="rear_exit_tool")
+    tool = [b for b in p.bodies() if get(b, "GetBodyBox")[3] / MM < 2000][0]
+    print("rear exit floor opening x", round(x0 + (ytop - Y0) / math.tan(math.radians(EXIT_ANGLE))),
+          "-", round(x0 + w + (ytop - Y0) / math.tan(math.radians(EXIT_ANGLE))))
+    car = [b for b in p.bodies() if get(b, "GetBodyBox")[3] / MM > 4000][0]
+    return subtract(p, car, [tool], "rear exit")
+
+
 def bodies_by_box(p):
     return {tuple(round(v / MM, 1) for v in get(b, "GetBodyBox")): b for b in p.bodies()}
 
@@ -102,8 +132,14 @@ def main():
     duct_x0 = -50 if OPEN else 40
     t1 = box(p, duct_x0, EXIT_X[1], GR_Y[0], GR_Y[1], -10, GR_Z, "grille_duct")
     car = subtract(p, car, [t1], "grille duct")
-    t2 = box(p, EXIT_X[0], EXIT_X[1], Y0 - 50, GR_Y[0] + 5, -10, GR_Z, "floor_exit")
-    car = subtract(p, car, [t2], "floor exit")
+    if EXIT == "down":
+        t2 = box(p, EXIT_X[0], EXIT_X[1], Y0 - 50, GR_Y[0] + 5, -10, GR_Z, "floor_exit")
+        car = subtract(p, car, [t2], "floor exit")
+    elif EXIT == "shut":
+        # same slanted channel, but the valve door lies flush in the floor: the channel stops 10 mm above the floor
+        car = rear_exit(p, ybot=Y0 + 10)
+    else:
+        car = rear_exit(p)
     car_box = [round(v / MM, 1) for v in get(car, "GetBodyBox")]
     # radiator: keep one copy as the porous fluid region, use a second as the cutting tool
     rad = box(p, *RAD_X, *GR_Y, 0, GR_Z, "radiator")
@@ -126,7 +162,7 @@ def main():
     bodies = p.bodies()
     print("bodies", len(bodies), [[round(v / MM) for v in get(b, "GetBodyBox")] for b in bodies])
     # open: fluid domain + radiator; closed: also the air pocket sealed between the shutter and the radiator
-    if len(bodies) != (2 if OPEN else 3):
+    if len(bodies) != (3 if CASE in ("Closed", "ExitClosed") else 2):
         raise RuntimeError("unexpected body count")
     fluid = [b for b in bodies if get(b, "GetBodyBox")[3] / MM > 20000][0]
     radb = [b for b in bodies if all(abs(v / MM - r) < 0.5 for v, r in zip(get(b, "GetBodyBox"), rad_box))][0]
@@ -181,11 +217,12 @@ def main():
         tagged = False
         for face in get(pb, "GetFaces"):
             x0, y0, z0, x1, y1, z1 = [v / MM for v in get(face, "GetBox")]
-            if not tagged and not (on(x0, RAD_X[0]) and on(x1, RAD_X[0])):
+            at_core = any(on(x0, rx) and on(x1, rx) for rx in RAD_X)
+            if not tagged and not at_core:
                 call(p.doc, "SetEntityName", face, "id_plenum")
                 labels.setdefault("plenum", []).append("id_plenum")
                 tagged = True
-            elif on(x0, RAD_X[0]) and on(x1, RAD_X[0]):
+            elif at_core:
                 try:
                     name_face(face, "plenum_if")
                 except RuntimeError as exc:
@@ -197,7 +234,7 @@ def main():
     p.save(path)
     p.export(os.path.join(OUT, NAME + ".x_t"))
     p.export(os.path.join(OUT, NAME + ".png"))
-    json.dump({"open": OPEN, "domain_mm": DOM, "car_box_mm": car_box, "radiator_box_mm": rad_box, "labels": labels},
+    json.dump({"case": CASE, "open": OPEN, "exit": EXIT, "domain_mm": DOM, "car_box_mm": car_box, "radiator_box_mm": rad_box, "labels": labels},
               open(os.path.join(OUT, NAME + ".json"), "w"), indent=1)
     print("SAVED", path)
 

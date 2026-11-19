@@ -8,8 +8,8 @@ import os
 import ansys.fluent.core as pyfluent
 
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cfd")
-OPEN = os.environ.get("SHUTTER", "open").lower() == "open"
-NAME = f"EV_Front_{'Open' if OPEN else 'Closed'}"
+CASE = os.environ.get("CASE") or ("Open" if os.environ.get("SHUTTER", "open").lower() == "open" else "Closed")
+NAME = f"EV_Front_{CASE}"
 GEOM, MESH = os.path.join(D, NAME + ".x_t"), os.path.join(D, NAME + ".msh.h5")
 labels = json.load(open(os.path.join(D, NAME + ".json")))["labels"]
 S_CAR, S_FINE, S_MAX = (float(os.environ.get(k, d)) for k, d in (("S_CAR", "40"), ("S_FINE", "10"), ("S_MAX", "500")))

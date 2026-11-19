@@ -1,0 +1,29 @@
+{
+ "door_swing_deg": 40.0,
+ "hinge_mm": [
+  853.0,
+  152.0
+ ],
+ "crank_mm": 20.0,
+ "crank_pin_travel_mm": 12.855752193730837,
+ "sma_spring_len_mm": {
+  "shut": 71.0,
+  "open": 58.14424780626916
+ },
+ "bias_spring_len_mm": {
+  "shut": 38.0,
+  "open": 50.85575219373084
+ },
+ "poses": {
+  "Shut": {
+   "theta_deg": 0.0,
+   "interferences": [],
+   "components": 11
+  },
+  "Open": {
+   "theta_deg": 40.0,
+   "interferences": [],
+   "components": 11
+  }
+ }
+}

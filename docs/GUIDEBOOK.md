@@ -88,6 +88,7 @@ fast.
 | Is it legal in F1? | No: moving aerodynamic parts are banned |
 | Can it be tested? | A bench rig, its electronics, firmware and a digital twin are designed; the twin predicts the rig reproduces the car behaviour |
 | Where does the idea pay off? | An EV grille shutter: closing it cuts drag 14.5 % on a simple CFD car; on a real car about 3-5 % less battery energy, with no motor or wiring |
+| What is new? | An SMA valve at the radiator exit instead of the grille: shut-grille drag with 42 % more cooling air than an open grille (CFD); door load still to be solved |
 
 ## 4. Tools used and why
 
@@ -393,6 +394,45 @@ scotch-yoke bar (14.8 mm lift for 80°).
 
 ![EV shutter closed and open](../ev/EV_Shutter_Closed_vs_Open.png)
 
+### 5.11 The new idea - SMA valve at the radiator exit
+
+SMA grille shutters are already patented, and the CFD showed most of the
+cooling drag is made where the hot air leaves. So the SMA was moved to the
+exit:
+* The grille stays open.
+* Behind the radiator, a chute angled 40° rearward is sealed by a flush
+  floor door.
+* Warm coolant makes the springs swing the door up 40°. The door then
+  becomes the chute's rear wall and turns the hot air rearward.
+
+| At 100 km/h | Drag | Cooling air |
+|---|---|---|
+| Grille open, air dumped down | 727 N | 0.95 kg/s |
+| Grille shutter shut | 622 N | ~0 |
+| **Exit valve open** | **620 N** | **1.35 kg/s** |
+
+**Results:**
+* **Speed:** the same pattern holds at 130 km/h (1041 N against 1051 N
+  for a shut grille).
+* **Drive cycle:** the exit valve beats the grille shutter everywhere. On a
+  38 °C day it saves 6.5 % battery energy and keeps the coolant at 40.5 °C,
+  where the open grille reaches 41.1 °C.
+* **Prior-art search:** no passive SMA valve at a car radiator exit was
+  found.
+
+**Honest gaps:**
+* The shut-valve CFD did not converge, so it is assumed equal to a shut
+  grille.
+* A single door is pushed open by about ten times the spring force at
+  speed. A pressure-balanced six-slat cascade cuts that to 1.6-3.5 N and is
+  the next CFD case.
+* Staged alloys, with louver pairs switching 4 °C apart, were tried and were
+  worse than a single alloy.
+
+Full details are in [EV_COOLING.md](EV_COOLING.md).
+
+![Exit valve section](../ev/EV_Exit_Valve_Section.png)
+
 ## 6. Key equations
 
 **Wire heat balance** (per unit surface, used for the steady check, the lap
@@ -440,9 +480,12 @@ total cooling drag is written `κ ṁ V`, with κ found by CFD.
 3. Compare measured hysteresis, response time and force with the
    predictions, and update the models.
 4. Re-target the concept where it is legal and useful (started: the EV
-   grille shutter in section 5.10). Next for it: a production-shaped
-   cooling exit in the CFD, a coolant-sleeve bench test, and sourcing a
-   35 / 40 °C NiTi grade.
+   grille shutter in section 5.10 and the exit valve in 5.11). Next for
+   it:
+   * CFD and CAD of the pressure-balanced slat cascade;
+   * a production-shaped exit as the baseline;
+   * a coolant-sleeve bench test;
+   * sourcing a 35 / 40 °C NiTi grade.
 
 ## 9. Repository map
 
@@ -455,7 +498,7 @@ total cooling drag is written `κ ṁ V`, with κ found by CFD.
 | `phase5_generate_whitepaper.py` | Whitepaper PDF |
 | `rig_cad.py`, `electronics/`, `firmware/` | Bench rig CAD, shield PCB, firmware, digital twin |
 | `product_*.py` | Product CAD, animation, drawing, product sheet |
-| `ev/` | EV grille-shutter re-target: sizing, half-car CFD, drive-cycle model, shutter CAD |
+| `ev/` | EV re-target: sizing, half-car CFD, drive-cycle model, grille-shutter and exit-valve CAD |
 | `cad/`, `cfd/`, `fea/`, `bench/`, `report/` | Models, plots, result files, PDFs |
 | `docs/` | This guidebook, detailed results, rig and product notes |
 

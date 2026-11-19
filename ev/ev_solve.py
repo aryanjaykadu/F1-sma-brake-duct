@@ -14,8 +14,7 @@ import time
 import ansys.fluent.core as pyfluent
 
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cfd")
-OPEN = os.environ.get("SHUTTER", "open").lower() == "open"
-VAR = "Open" if OPEN else "Closed"
+VAR = os.environ.get("CASE") or ("Open" if os.environ.get("SHUTTER", "open").lower() == "open" else "Closed")
 SPEED = float(os.environ.get("SPEED_KMH", "100"))
 ITER = int(os.environ.get("ITER", "900"))
 V, RHO = SPEED / 3.6, 1.225
@@ -118,6 +117,16 @@ try:
         st.solution.methods.p_v_coupling.flow_scheme = "Coupled"
     except Exception as exc:  # noqa: BLE001
         print("coupled:", exc)
+    # the sealed exit channel (CASE=ExitClosed) diverged at the default Courant number: COURANT=20 steadies it
+    if os.environ.get("COURANT"):
+        pv = st.solution.controls.p_v_controls
+        for nm, val in (("flow_courant_number", float(os.environ["COURANT"])),
+                        ("explicit_momentum_under_relaxation", 0.5), ("explicit_pressure_under_relaxation", 0.5)):
+            try:
+                setattr(pv, nm, val)
+                print("set", nm, val, flush=True)
+            except Exception as exc:  # noqa: BLE001
+                print("control", nm, exc, flush=True)
 
     rd = st.solution.report_definitions
     car_walls = [w for w in walls if not w.startswith("ground")]

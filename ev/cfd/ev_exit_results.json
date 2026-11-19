@@ -1,0 +1,96 @@
+{
+  "speeds": {
+    "100": {
+      "Open": {
+        "drag_N": 727.4320933021983,
+        "Cd": 0.6692117074851103,
+        "mdot_kg_s": 0.94867995091233,
+        "phi": 0.17701316868335018,
+        "noise_half_band_N": 2.9743286791417063,
+        "source": "CFD",
+        "vs_open_pct": 0.0,
+        "cooling_drag_share": 1.0
+      },
+      "Closed": {
+        "drag_N": 622.2181207936065,
+        "Cd": 0.5724185870796906,
+        "mdot_kg_s": 0.007906217191149744,
+        "phi": 0.0014752125371241501,
+        "noise_half_band_N": 5.6553137033398,
+        "source": "CFD",
+        "vs_open_pct": -14.463751802724287,
+        "cooling_drag_share": 0.0
+      },
+      "ExitRear": {
+        "drag_N": 619.6668794936398,
+        "Cd": 0.5700715356335456,
+        "mdot_kg_s": 1.3507437364976798,
+        "phi": 0.2520338167225991,
+        "noise_half_band_N": 4.728696612074543,
+        "source": "CFD",
+        "vs_open_pct": -14.814470629052844,
+        "cooling_drag_share": -0.024248122555760088
+      },
+      "ExitClosed": {
+        "drag_N": 622.2181207936065,
+        "Cd": 0.5724185870796906,
+        "mdot_kg_s": 0.007906217191149744,
+        "phi": 0.0014752125371241501,
+        "noise_half_band_N": 5.6553137033398,
+        "source": "assumed = grille shutter shut (no flow through a sealed duct)",
+        "vs_open_pct": -14.463751802724287,
+        "cooling_drag_share": 0.0
+      }
+    },
+    "130": {
+      "Open": {
+        "drag_N": 1233.2905485184979,
+        "Cd": 0.671351202440358,
+        "mdot_kg_s": 1.2227757495709157,
+        "phi": 0.1755049292947715,
+        "noise_half_band_N": 4.001805893078313,
+        "source": "CFD",
+        "vs_open_pct": 0.0,
+        "cooling_drag_share": 1.0
+      },
+      "Closed": {
+        "drag_N": 1051.425770695439,
+        "Cd": 0.5723517108609186,
+        "mdot_kg_s": 0.016324676297672997,
+        "phi": 0.0023430798005182147,
+        "noise_half_band_N": 9.527421495399949,
+        "source": "CFD",
+        "vs_open_pct": -14.746304351519246,
+        "cooling_drag_share": 0.0
+      },
+      "ExitRear": {
+        "drag_N": 1041.1297681109966,
+        "Cd": 0.5667470026081084,
+        "mdot_kg_s": 1.7623514979904669,
+        "phi": 0.2529502037932045,
+        "noise_half_band_N": 7.997214167257425,
+        "source": "CFD",
+        "vs_open_pct": -15.581144332804325,
+        "cooling_drag_share": -0.05661350541697379
+      },
+      "ExitClosed": {
+        "drag_N": 1051.425770695439,
+        "Cd": 0.5723517108609186,
+        "mdot_kg_s": 0.016324676297672997,
+        "phi": 0.0023430798005182147,
+        "noise_half_band_N": 9.527421495399949,
+        "source": "assumed = grille shutter shut (no flow through a sealed duct)",
+        "vs_open_pct": -14.746304351519246,
+        "cooling_drag_share": 0.0
+      }
+    }
+  },
+  "exit_valve": {
+    "r_open": -0.04043081398636694,
+    "r_shut": 0.0,
+    "phi_open": 0.2524920102579018,
+    "phi_shut": 0.0019091461688211823,
+    "phi_grille_open": 0.17625904898906083,
+    "note": "r = (drag - drag with grille shut) / (drag grille open - drag grille shut); phi = m_dot / (rho A_rad V)"
+  }
+}

@@ -4,6 +4,8 @@ Strategies compared on each scenario:
   open        shutters always open (no shutter)
   closed      shutters always closed (only leakage air): shows the cooling need
   thermostat  motorised shutter as fitted today: open above 38 C coolant, closed below 32 C
+  sma_exit    grille always open, the SMA springs drive a door at the radiator air exit instead (CFD-calibrated)
+  sma_staged  same, but the three louver pairs use alloys shifted -4 / 0 / +4 C, so the shutter opens in steps
   sma         passive SMA shutter: springs in a sleeve on the coolant return line (lag TAU_SLEEVE),
               low-temperature NiTi As 35 / Af 40 / Ms 30 / Mf 25 C, Liang-Rogers kinetics with return-point memory
 
@@ -42,12 +44,15 @@ if os.path.exists(_CFD):
     PHI_SOURCE = "CFD"
 else:
     PHI, PHI_SOURCE = math.sqrt(CP_DRIVE / K_SYS), "Bernoulli estimate"
+_EXIT = os.path.join(HERE, "cfd", "ev_exit_results.json")
+EXIT_VALVE = json.load(open(_EXIT))["exit_valve"] if os.path.exists(_EXIT) else None
 LEAK = 0.08
 ETA_LOSS, V_PACK, R_PACK, AUX = 0.07, 400.0, 0.08, 100.0
 C_BATT, C_COOL, UA_BC, EPS_RAD = 450e3, 20e3, 300.0, 0.7
 TAU_SLEEVE = 40.0
 AS, AF, MS, MF = (C["sma"][k] for k in ("As_C", "Af_C", "Ms_C", "Mf_C"))
 THETA_MAX = math.radians(80.0)
+STAGE_SHIFTS = (-4.0, 0.0, 4.0)        # three louver pairs, alloys with As 31 / 35 / 39 C
 DT = 1.0
 
 
@@ -114,10 +119,13 @@ def g_cool(T):
 
 
 class SMA:
-    def __init__(self, T0):
-        self.xi, self.branch, self.h, self.c, self.start, self.T = 1.0, "cool", 1.0, 0.0, 1.0, T0
+    def __init__(self, T0, shift=0.0):
+        """shift moves all four transformation temperatures (staged alloys: one spring grade per louver pair)."""
+        self.shift = shift
+        self.xi, self.branch, self.h, self.c, self.start, self.T = 1.0, "cool", 1.0, 0.0, 1.0, T0 - shift
 
     def step(self, T):
+        T = T - self.shift
         heating = T > self.T
         if heating != (self.branch == "heat"):
             if abs(self.xi - self.start) > 1e-6:
@@ -144,6 +152,7 @@ def run(v, t_amb, strategy):
     tb = tc = t_amb
     tsleeve = t_amb
     sma = SMA(t_amb)
+    staged = [SMA(t_amb, sh) for sh in STAGE_SHIFTS]
     therm_open = False
     out = {k: np.zeros(n) for k in ("tb", "tc", "open", "q_heat", "q_rad", "f_cool", "p_aero", "p_batt")}
     for i in range(n):
@@ -160,11 +169,25 @@ def run(v, t_amb, strategy):
             elif tc < 32.0:
                 therm_open = False
             of = 1.0 if therm_open else 0.0
+        elif strategy == "sma_exit":
+            tsleeve += (tc - tsleeve) * DT / TAU_SLEEVE
+            of = sma.step(tsleeve)                     # door angle follows the spring stroke directly
+        elif strategy == "sma_staged":
+            tsleeve += (tc - tsleeve) * DT / TAU_SLEEVE
+            of = float(np.mean([open_fraction_from_stroke(s_.step(tsleeve)) for s_ in staged]))
         else:
             tsleeve += (tc - tsleeve) * DT / TAU_SLEEVE
             of = open_fraction_from_stroke(sma.step(tsleeve))
-        mdot = RHO * PHI * vi * A_RAD * (LEAK + (1 - LEAK) * of)
-        f_cool = KAPPA * mdot * vi
+        if strategy == "sma_exit":
+            # grille open, SMA exit door: flow and drag from the CFD, drag scaled like the inlet strategies
+            # (r = share of the open-grille cooling drag, 0 = grille shut) so KAPPA changes both alike
+            ev = EXIT_VALVE
+            mdot = RHO * vi * A_RAD * (ev["phi_shut"] + of * (ev["phi_open"] - ev["phi_shut"]))
+            r = ev["r_shut"] + of * (ev["r_open"] - ev["r_shut"])
+            f_cool = r * KAPPA * RHO * PHI * vi * A_RAD * vi
+        else:
+            mdot = RHO * PHI * vi * A_RAD * (LEAK + (1 - LEAK) * of)
+            f_cool = KAPPA * mdot * vi
         f_res = M * a + 0.5 * RHO * CDA * vi ** 2 + f_cool + CRR * M * G * (vi > 0.1)
         p_mech = f_res * vi
         p_batt = p_mech / 0.9 if p_mech > 0 else p_mech * 0.6
@@ -190,7 +213,7 @@ def main():
     for name, (v, tamb) in SCENARIOS.items():
         r = {}
         traces = {}
-        for strat in ("open", "closed", "thermostat", "sma"):
+        for strat in ("open", "closed", "thermostat", "sma", "sma_staged") + (("sma_exit",) if EXIT_VALVE else ()):
             tr, m = run(v, tamb, strat)
             r[strat] = m
             traces[strat] = tr
@@ -205,9 +228,12 @@ def main():
         t = np.arange(len(v)) / 60
         ax[0].plot(t, v * 3.6, "k", lw=0.8)
         ax[0].set_ylabel("Speed [km/h]")
-        for strat, col in (("open", "tab:green"), ("thermostat", "tab:purple"), ("sma", "tab:red"), ("closed", "0.5")):
+        for strat, col in (("open", "tab:green"), ("thermostat", "tab:purple"), ("sma", "tab:red"),
+                           ("sma_staged", "tab:orange"), ("sma_exit", "tab:cyan"), ("closed", "0.5")):
+            if strat not in traces:
+                continue
             ax[1].plot(t, traces[strat]["tc"], color=col, lw=1.2, label=strat)
-            if strat in ("thermostat", "sma"):
+            if strat in ("thermostat", "sma", "sma_staged", "sma_exit"):
                 ax[2].plot(t, 100 * traces[strat]["open"], color=col, lw=1.2, label=strat)
         for y, c in ((AF, "tab:red"), (MF, "tab:blue")):
             ax[1].axhline(y, color=c, ls=":", lw=1)
