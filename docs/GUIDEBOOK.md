@@ -409,7 +409,8 @@ exit:
 |---|---|---|
 | Grille open, air dumped down | 727 N | 0.95 kg/s |
 | Grille shutter shut | 622 N | ~0 |
-| **Exit valve open** | **620 N** | **1.35 kg/s** |
+| **Exit valve open (single door)** | **620 N** | **1.35 kg/s** |
+| **Exit valve open (six-slat cascade)** | **650 N** | **1.21 kg/s** |
 
 **Results:**
 * **Speed:** the same pattern holds at 130 km/h (1041 N against 1051 N
@@ -424,8 +425,10 @@ exit:
 * The shut-valve CFD did not converge, so it is assumed equal to a shut
   grille.
 * A single door is pushed open by about ten times the spring force at
-  speed. A pressure-balanced six-slat cascade cuts that to 1.6-3.5 N and is
-  the next CFD case.
+  speed. The buildable version is a pressure-balanced six-slat cascade
+  (1.6-3.5 N at the crank, zero CAD clashes shut and open). It gives up
+  about a quarter of the door's drag gain: on the 38 °C day it saves 4.8 %
+  where the door saves 6.5 % and the grille shutter 0.1 %.
 * Staged alloys, with louver pairs switching 4 °C apart, were tried and were
   worse than a single alloy.
 
@@ -482,7 +485,7 @@ total cooling drag is written `κ ṁ V`, with κ found by CFD.
 4. Re-target the concept where it is legal and useful (started: the EV
    grille shutter in section 5.10 and the exit valve in 5.11). Next for
    it:
-   * CFD and CAD of the pressure-balanced slat cascade;
+   * part-open CFD of the slat cascade and a measured slat hinge load;
    * a production-shaped exit as the baseline;
    * a coolant-sleeve bench test;
    * sourcing a 35 / 40 °C NiTi grade.

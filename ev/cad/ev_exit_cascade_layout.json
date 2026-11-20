@@ -1,0 +1,30 @@
+{
+ "slats": 6,
+ "chord_mm": 39.0,
+ "swing_deg": 40.0,
+ "crank_mm": 15.0,
+ "bar_travel_mm": [
+  9.641814145298088,
+  -3.5093333532153297
+ ],
+ "sma_spring_len_mm": {
+  "shut": 70.0,
+  "open": 60.3581858547019
+ },
+ "bias_spring_len_mm": {
+  "shut": 34.0,
+  "open": 43.6418141452981
+ },
+ "poses": {
+  "Shut": {
+   "theta_deg": 0.0,
+   "interferences": [],
+   "components": 15
+  },
+  "Open": {
+   "theta_deg": 40.0,
+   "interferences": [],
+   "components": 15
+  }
+ }
+}

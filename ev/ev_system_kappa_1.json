@@ -71,6 +71,17 @@
           "distance_km": 42.42095555555556,
           "cooling_drag_saved_Wh_per_100km": 569.0294322334228,
           "battery_saved_pct": 3.7172782528317905
+        },
+        "sma_cascade": {
+          "t_batt_max_C": 31.799208657844282,
+          "t_cool_max_C": 34.630542983417136,
+          "time_cool_above_40C_s": 0.0,
+          "cooling_drag_energy_Wh": 0.0,
+          "open_pct_time": 0.0,
+          "battery_Wh_per_100km": 15927.759264546406,
+          "distance_km": 42.42095555555556,
+          "cooling_drag_saved_Wh_per_100km": 569.0294322334228,
+          "battery_saved_pct": 3.7172782528317905
         }
       }
     },
@@ -142,6 +153,17 @@
           "distance_km": 87.7861111111111,
           "cooling_drag_saved_Wh_per_100km": 1202.7171255033968,
           "battery_saved_pct": 6.238142393725621
+        },
+        "sma_cascade": {
+          "t_batt_max_C": 38.10676525856439,
+          "t_cool_max_C": 37.31706535836985,
+          "time_cool_above_40C_s": 0.0,
+          "cooling_drag_energy_Wh": 19.762647639856837,
+          "open_pct_time": 0.0,
+          "battery_Wh_per_100km": 20087.73731305759,
+          "distance_km": 87.7861111111111,
+          "cooling_drag_saved_Wh_per_100km": 1176.7061884057043,
+          "battery_saved_pct": 6.103482206479738
         }
       }
     },
@@ -213,6 +235,17 @@
           "distance_km": 87.7861111111111,
           "cooling_drag_saved_Wh_per_100km": 1244.144226446001,
           "battery_saved_pct": 6.453032510238277
+        },
+        "sma_cascade": {
+          "t_batt_max_C": 42.541163306762435,
+          "t_cool_max_C": 40.64697826928052,
+          "time_cool_above_40C_s": 27.0,
+          "cooling_drag_energy_Wh": 236.393554631847,
+          "open_pct_time": 99.95938261575954,
+          "battery_Wh_per_100km": 20361.58879350961,
+          "distance_km": 87.7861111111111,
+          "cooling_drag_saved_Wh_per_100km": 929.9349118904479,
+          "battery_saved_pct": 4.823412679170136
         }
       }
     },
@@ -275,6 +308,17 @@
           "battery_saved_pct": 3.4198959926052375
         },
         "sma_exit": {
+          "t_batt_max_C": 11.799208657844284,
+          "t_cool_max_C": 14.63054298341712,
+          "time_cool_above_40C_s": 0.0,
+          "cooling_drag_energy_Wh": 0.0,
+          "open_pct_time": 0.0,
+          "battery_Wh_per_100km": 15927.759264546406,
+          "distance_km": 42.42095555555556,
+          "cooling_drag_saved_Wh_per_100km": 569.0294322334228,
+          "battery_saved_pct": 3.7172782528317905
+        },
+        "sma_cascade": {
           "t_batt_max_C": 11.799208657844284,
           "t_cool_max_C": 14.63054298341712,
           "time_cool_above_40C_s": 0.0,

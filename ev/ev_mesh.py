@@ -46,7 +46,10 @@ try:
             mu.rename_face_zone_label(object_name=name, old_label_name=lb, new_label_name=name)
         mapping[obj] = name
     fine = [lb for k, v in labels.items() if k in ("radiator", "radiator_if", "plenum", "plenum_if") for lb in v]
-    for nm, labs, size in (("car", labels["car"], S_CAR), ("grille_radiator", fine, S_FINE)):
+    controls = [("car", labels["car"], S_CAR), ("grille_radiator", fine, S_FINE)]
+    if labels.get("slat"):
+        controls.append(("slats", labels["slat"], float(os.environ.get("S_SLAT", "3"))))
+    for nm, labs, size in controls:
         t = wf.TaskObject["Add Local Sizing"]
         t.Arguments.set_state({"AddChild": "yes", "BOIControlName": nm, "BOIExecution": "Face Size",
                                "BOIFaceLabelList": labs, "BOISize": size, "BOIGrowthRate": 1.2})

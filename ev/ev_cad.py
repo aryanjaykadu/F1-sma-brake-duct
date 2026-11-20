@@ -27,7 +27,9 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cfd")
 # shut), ExitRear (grille open, exit valve open and turning the jet 40 deg rearward). SHUTTER=open|closed still works.
 CASE = os.environ.get("CASE") or ("Open" if os.environ.get("SHUTTER", "open").lower() == "open" else "Closed")
 OPEN = CASE != "Closed"
-EXIT = {"Open": "down", "Closed": "down", "ExitClosed": "shut", "ExitRear": "rear"}[CASE]
+EXIT = {"Open": "down", "Closed": "down", "ExitClosed": "shut", "ExitRear": "rear", "ExitCascade": "cascade"}[CASE]
+# ExitCascade: the chute of ExitRear with six pressure-balanced slats across its floor opening, open at 40 deg
+SLAT_N, SLAT_C, SLAT_T, SLAT_X0, SLAT_Y = 6, 39.0, 4.0, 623.0, 152.0
 NAME = f"EV_Front_{CASE}"
 EXIT_ANGLE = 40.0
 MM = 1e-3
@@ -114,6 +116,31 @@ def rear_exit(p, ybot=Y0 - 50):
     return subtract(p, car, [tool], "rear exit")
 
 
+def slat(p, k):
+    """Slat k, pivot at mid-chord on the floor line, rotated EXIT_ANGLE so it lies parallel to the chute walls."""
+    cx = SLAT_X0 + SLAT_C * (k + 0.5)
+    a = math.radians(EXIT_ANGLE)
+    u, n = (math.cos(a), -math.sin(a)), (math.sin(a), math.cos(a))
+    h, t = SLAT_C / 2, SLAT_T / 2
+    pts = [(cx + su * h * u[0] + sn * t * n[0], SLAT_Y + su * h * u[1] + sn * t * n[1])
+           for su, sn in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    sk = p.sketch_on(p.plane(1))
+    q = [p.to_sketch(sk, x * MM, y * MM, 0) for x, y in pts]
+    sm = p.sm
+    sm.AddToDB = True
+    for a0, b0 in zip(q, q[1:] + q[:1]):
+        if sm.CreateLine(a0[0], a0[1], 0, b0[0], b0[1], 0) is None:
+            raise RuntimeError("slat sketch failed")
+    sm.AddToDB = False
+    feat = p.close_sketch()
+    before = {id(b) for b in p.bodies()}
+    p.extrude(feat, (GR_Z + 0.0) * MM, merge=False, name=f"slat_{k}")
+    new = [b for b in p.bodies() if get(b, "GetBodyBox")[4] / MM < 200 and get(b, "GetBodyBox")[0] / MM > 590]
+    if not new:
+        raise RuntimeError("slat body not found")
+    return new[0]
+
+
 def bodies_by_box(p):
     return {tuple(round(v / MM, 1) for v in get(b, "GetBodyBox")): b for b in p.bodies()}
 
@@ -139,13 +166,16 @@ def main():
         # same slanted channel, but the valve door lies flush in the floor: the channel stops 10 mm above the floor
         car = rear_exit(p, ybot=Y0 + 10)
     else:
-        car = rear_exit(p)
+        car = rear_exit(p)          # "rear" and "cascade" share the open chute
     car_box = [round(v / MM, 1) for v in get(car, "GetBodyBox")]
     # radiator: keep one copy as the porous fluid region, use a second as the cutting tool
     rad = box(p, *RAD_X, *GR_Y, 0, GR_Z, "radiator")
     rad_tool = box(p, *RAD_X, *GR_Y, 0, GR_Z, "radiator_tool")
     dom = box(p, *DOM["x"], *DOM["y"], *DOM["z"], "fluid_domain")
     dom = subtract(p, dom, [car], "car")
+    if EXIT == "cascade":
+        for k in range(SLAT_N):
+            dom = subtract(p, dom, [slat(p, k)], f"slat {k}")
     rad_box = [RAD_X[0], GR_Y[0], 0, RAD_X[1], GR_Y[1], GR_Z]       # body handles go stale after a combine
     # subtract the radiator tool: find it as the radiator-sized body that is not the kept radiator
     same = [b for b in p.bodies()
@@ -201,7 +231,7 @@ def main():
         elif x0 >= rx0 - tol and x1 <= rx1 + tol and y0 >= ry0 - tol and y1 <= ry1 + tol and z1 <= rz1 + tol:
             part = "radiator_if"
         else:
-            part = "car"
+            part = "slat" if (EXIT == "cascade" and x0 >= 600 and x1 <= 880 and y0 >= 130 and y1 <= 176) else "car"
         name_face(face, part)
     first = True
     for face in get(radb, "GetFaces"):

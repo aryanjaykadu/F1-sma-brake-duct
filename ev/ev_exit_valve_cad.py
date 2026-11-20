@@ -197,8 +197,12 @@ def build_parts(sw):
 
 
 def assemble(sw, theta):
+    return assemble_from(sw, placements(theta))
+
+
+def assemble_from(sw, items):
     doc = sw.new_assembly()
-    for stem, rot, t in placements(theta):
+    for stem, rot, t in items:
         path = os.path.join(OUT, stem + ".SLDPRT")
         err, warn = byref_long(), byref_long()
         sw.app.OpenDoc6(path, 1, 1, "", err, warn)

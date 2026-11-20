@@ -150,11 +150,19 @@ On the same car at 100 km/h:
 I found no passive SMA valve at a car radiator exit in the patents and
 papers I checked.
 
-One problem is still open: a single door is pushed open by about ten
-times the spring force at speed. A pressure-balanced slat cascade fixes
-the load (1.6-3.5 N at the crank) and is the next CFD case.
+A single door is pushed open by about ten times the spring force at
+speed, so I redesigned it as a pressure-balanced cascade: six slats that
+each pivot at mid-chord, joined by one link bar, needing only 1.6-3.5 N
+at the crank. Modelled in SOLIDWORKS (zero clashes shut and open) and run
+in the same CFD:
+- 650 N at 100 km/h, **11 % less drag than the baseline**, with **28 % more
+  cooling air**;
+- the slats cost about a quarter of the single door's drag gain;
+- on a 38 °C day it saves 4.8 % battery energy, against 0.1 % for a grille
+  shutter.
 
 ![Exit valve section](ev/EV_Exit_Valve_Section.png)
+![Cascade section](ev/EV_Exit_Cascade_Section.png)
 
 ## Limits (read before quoting numbers)
 
