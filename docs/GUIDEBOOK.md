@@ -411,6 +411,7 @@ exit:
 | Grille shutter shut | 622 N | ~0 |
 | **Exit valve open (single door)** | **620 N** | **1.35 kg/s** |
 | **Exit valve open (six-slat cascade)** | **650 N** | **1.21 kg/s** |
+| **Exit valve shut (six-slat cascade, 3 mm gaps)** | **630 N** | **0.29 kg/s** |
 
 **Results:**
 * **Speed:** the same pattern holds at 130 km/h (1041 N against 1051 N
@@ -422,13 +423,15 @@ exit:
   found.
 
 **Honest gaps:**
-* The shut-valve CFD did not converge, so it is assumed equal to a shut
-  grille.
+* The single door's shut CFD did not converge, so it is assumed equal to a
+  shut grille.
 * A single door is pushed open by about ten times the spring force at
   speed. The buildable version is a pressure-balanced six-slat cascade
-  (1.6-3.5 N at the crank, zero CAD clashes shut and open). It gives up
-  about a quarter of the door's drag gain: on the 38 °C day it saves 4.8 %
-  where the door saves 6.5 % and the grille shutter 0.1 %.
+  (zero CAD clashes shut and open), solved both open and shut. The CFD
+  puts its linkage load at 3-12 N, against 290-635 N for the door, and
+  shut it is within 8 N of a shut grille. It gives up some of the door's
+  gain but beats the grille shutter everywhere: motorway 5.8 % against
+  5.4 %, and on the 38 °C day 4.8 % against 0.1 %.
 * Staged alloys, with louver pairs switching 4 °C apart, were tried and were
   worse than a single alloy.
 
@@ -485,7 +488,8 @@ total cooling drag is written `κ ṁ V`, with κ found by CFD.
 4. Re-target the concept where it is legal and useful (started: the EV
    grille shutter in section 5.10 and the exit valve in 5.11). Next for
    it:
-   * part-open CFD of the slat cascade and a measured slat hinge load;
+   * part-open CFD of the slat cascade, a centred rear-slat pivot, and a
+     measured linkage load;
    * a production-shaped exit as the baseline;
    * a coolant-sleeve bench test;
    * sourcing a 35 / 40 °C NiTi grade.

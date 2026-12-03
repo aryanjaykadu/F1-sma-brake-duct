@@ -25,9 +25,11 @@ On the same car at 100 km/h:
 
 A single door is pushed open by about ten times the force the SMA springs
 can give (section 5.6), so the buildable version is a pressure-balanced
-cascade of six slats. It needs only 2-4 N from the springs. In CFD it keeps
-most of the gain: **11 % less drag than the baseline and 28 % more cooling
-air** (650 N, 1.21 kg/s).
+cascade of six slats. CFD of the cascade both open and shut puts the load
+on its linkage at 3-12 N, against 290-635 N for the door. Open, it gives
+**11 % less drag than the baseline and 28 % more cooling air** (650 N,
+1.21 kg/s). Shut, it is within 8 N of a shut grille. It beats the grille
+shutter on every drive cycle (section 5.7).
 
 ## 1. Concept and sizing (`ev/ev_concept.py`)
 
@@ -309,9 +311,9 @@ close.
   mid-chord.
 * A uniform pressure then gives no moment, and only the chordwise pressure
   gradient is left. Taking that as 20 % of the pressure difference, the
-  crank load is 1.6-3.5 N.
-* That is well inside the 59 N pack, so the same springs work, with
-  margin for friction and icing.
+  crank load is 1.6-3.5 N. The CFD in section 5.7 later put it at 3-12 N.
+* That is well inside the SMA springs' force, so the same springs work,
+  with margin for friction and icing.
 * Open at 40°, the slats act as turning vanes and send the jet rearward,
   as the chute does. Each slat's rear half dips about 12 mm below the floor.
 
@@ -331,34 +333,66 @@ panel re-drilled for six pivots.
 ![Cascade section](../ev/EV_Exit_Cascade_Section.png)
 ![Cascade shut and open](../ev/EV_Exit_Cascade_Shut_vs_Open.png)
 
-**CFD.** The same half car, with the six open slats meshed at 3 mm:
+**CFD, open and shut.** The same half car. Open: the six slats at 40°,
+meshed at 3 mm. Shut: the slats lie flat, recessed 2 mm into the opening,
+with 3 mm gaps between them and at the chute walls, meshed at 1.5 mm
+(880 000 cells). The first shut run diverged on 1 mm slivers in the
+geometry; the gaps were widened to 3 mm, and the solve was started
+first-order for 250 iterations before switching to second order.
 
 | Configuration | Drag, 100 km/h | Drag, 130 km/h | Radiator air, 100 km/h |
 |---|---|---|---|
 | Grille open (baseline) | 727 N | 1233 N | 0.95 kg/s |
 | Single door open | 620 N | 1041 N | 1.35 kg/s |
 | **Cascade open** | **650 N (-10.7 %)** | **1091 N (-11.6 %)** | **1.21 kg/s** |
+| **Cascade shut, 3 mm gaps** | **630 N (-13.4 %)** | **1060 N (-14.0 %)** | **0.29 kg/s** |
 | Grille shutter shut | 622 N | 1051 N | 0.01 kg/s |
 
-* The slats block part of the chute. About a quarter of the cooling drag
-  comes back (r = 0.24, against -0.04 for the clean door), and the air
+* Open, the slats block part of the chute. About a quarter of the cooling
+  drag comes back (r = 0.24, against -0.04 for the clean door), and the air
   through the core drops from 1.35 to 1.21 kg/s.
-* Iteration noise is ±8 N at 100 km/h and ±14 N at 130 km/h, small next to
-  the 30-50 N gap from the door.
+* Shut, the cascade is 8-9 N above a shut grille (r = 0.06). That is inside
+  the iteration noise of this case (±11 N at 100 km/h, ±19 N at 130 km/h),
+  so the shut cascade is as good as a shut grille on drag.
+* The 3 mm gaps leak: 0.29 kg/s, about 30 % of the open-grille flow, still
+  passes the core with the valve shut. A real seal would leak less.
 
-**Drive cycle** (κ = 1, battery energy saved against an always-open grille):
+**Load on the linkage, from the CFD** (`ev/ev_slat_moments.py`). The
+pressure and shear moment on each slat about its pivot, summed over the six
+slats and divided by the 15 mm crank:
+
+| | 100 km/h | 130 km/h |
+|---|---|---|
+| Shut: holds the slats shut | 7.2 N | 11.5 N |
+| Open: pushes the slats open | 3.4 N | 6.1 N |
+| Single door (section 5.6), for comparison | 290-375 N | 490-635 N |
+
+* The shut load is two to four times the 20 % estimate, but it is still
+  only 3-12 N against the two-spring pack's 39 N. The SMA springs must beat
+  the bias spring plus at most 12 N, which leaves margin for friction.
+* Shut, the air holds the valve closed, so a stop on the link bar takes the
+  load and the valve does not creep open at speed. Open, it holds the valve
+  open, so the bias spring must give at least 6 N to shut it.
+* The rear slat carries 57-62 % of the shut moment. It is trimmed to clear
+  the slanted chute wall, so its pivot is 6 mm off its mid-chord. Moving
+  that pivot to the trimmed slat's centre would bring the shut load to about
+  4 N.
+
+**Drive cycle** (κ = 1, battery energy saved against an always-open grille;
+the cascade now uses its own shut CFD):
 
 | Scenario | Grille shutter | Single door | Cascade |
 |---|---|---|---|
-| City 25 °C | 3.4 % | 3.7 % | 3.7 % |
-| Motorway 130 km/h 30 °C | 5.4 % | 6.2 % | 6.1 % |
-| Hot day 38 °C | 0.1 %, 286 s above 40 °C | 6.5 %, 21 s | **4.8 %, 27 s** |
+| City 25 °C | 3.4 % | 3.7 % | 3.5 % |
+| Motorway 130 km/h 30 °C | 5.4 % | 6.2 % | 5.8 % |
+| Hot day 38 °C | 0.1 %, 286 s above 40 °C | 6.5 %, 21 s | **4.8 %, 26 s** |
 
-In normal driving the valve stays shut, so the cascade and the door save
-the same. On the hot day it is open and pays its extra drag, so it saves
-less than the door, but it is still far ahead of the grille shutter, on
-both energy and cooling. At κ = 4.06 the hot-day figures are 0.1 % for the
-shutter, 22.0 % for the door and 16.4 % for the cascade.
+The cascade beats the grille shutter in every scenario. In normal driving
+it is shut and loses a little to the door through its leaking gaps. On the
+hot day it is open and pays its extra drag, but it is still far ahead of
+the grille shutter, on both energy and cooling. At κ = 4.06 the motorway
+figures are 18.1 % for the shutter, 21.3 % for the door and 19.9 % for the
+cascade; the hot-day figures are 0.1 %, 22.0 % and 16.3 %.
 
 **Trade.** The door is the better flow device but cannot be actuated at
 speed. The cascade gives up about a quarter of the door's open-valve drag gain and
@@ -390,9 +424,10 @@ gives smooth control.
   Ni-rich NiTi or a NiTiCu grade that must be sourced and characterised.
 * **Unmodelled real-world issues:** the sleeve lag, the spring fatigue
   life, and the seal on the coolant sleeve all need bench testing.
-* **The exit-valve shut case is assumed,** not solved (section 5.4), and
-  the door's seal leakage is not modelled.
+* **The single door's shut case is assumed,** not solved (section 5.4).
+  The cascade's shut case is solved, with 3 mm leakage gaps; a tighter seal
+  is not modelled.
 * **The single exit door cannot be actuated at speed** (section 5.6). The
-  balanced cascade is simulated open only. Its part-open behaviour and the
-  real chordwise load on the slats (taken as 20 % of the pressure
-  difference) are not computed.
+  cascade is simulated fully open and fully shut only; its part-open
+  behaviour, and the friction and icing loads on the linkage, are not
+  computed.

@@ -32,7 +32,8 @@ for case in sys.argv[1:] or ("ExitRear", "ExitClosed"):
     for speed in ("100", "130"):
         out = os.path.join(D, f"ev_aero_{case}_{speed}.json")
         run("ev_solve.py", {"CASE": case, "SPEED_KMH": speed, "ITER": os.environ.get("ITER", "900"),
-                                     "COURANT": os.environ.get("COURANT", "")}, os.path.join(D, f"solve_{case}_{speed}.log"),
+                                     "COURANT": os.environ.get("COURANT", ""),
+                                     "FIRST_ORDER": os.environ.get("FIRST_ORDER", "")}, os.path.join(D, f"solve_{case}_{speed}.log"),
             lambda t0: os.path.exists(out) and '"COMPLETED"' in open(out).read() and os.path.getmtime(out) > t0)
         time.sleep(45)
 print("EXIT STUDY DONE", flush=True)

@@ -152,14 +152,15 @@ papers I checked.
 
 A single door is pushed open by about ten times the spring force at
 speed, so I redesigned it as a pressure-balanced cascade: six slats that
-each pivot at mid-chord, joined by one link bar, needing only 1.6-3.5 N
-at the crank. Modelled in SOLIDWORKS (zero clashes shut and open) and run
-in the same CFD:
-- 650 N at 100 km/h, **11 % less drag than the baseline**, with **28 % more
-  cooling air**;
-- the slats cost about a quarter of the single door's drag gain;
-- on a 38 °C day it saves 4.8 % battery energy, against 0.1 % for a grille
-  shutter.
+each pivot at mid-chord, joined by one link bar. Modelled in SOLIDWORKS
+(zero clashes shut and open) and run in the same CFD both open and shut:
+- open: 650 N at 100 km/h, **11 % less drag than the baseline**, with
+  **28 % more cooling air**;
+- shut: 630 N, within 8 N of a shut grille;
+- load on the linkage from the CFD: **3-12 N**, against 290-635 N for the
+  single door;
+- it beats the grille shutter on every drive cycle: 5.8 % against 5.4 % on
+  the motorway, and 4.8 % against 0.1 % on a 38 °C day.
 
 ![Exit valve section](ev/EV_Exit_Valve_Section.png)
 ![Cascade section](ev/EV_Exit_Cascade_Section.png)

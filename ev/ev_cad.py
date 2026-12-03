@@ -27,9 +27,14 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cfd")
 # shut), ExitRear (grille open, exit valve open and turning the jet 40 deg rearward). SHUTTER=open|closed still works.
 CASE = os.environ.get("CASE") or ("Open" if os.environ.get("SHUTTER", "open").lower() == "open" else "Closed")
 OPEN = CASE != "Closed"
-EXIT = {"Open": "down", "Closed": "down", "ExitClosed": "shut", "ExitRear": "rear", "ExitCascade": "cascade"}[CASE]
+EXIT = {"Open": "down", "Closed": "down", "ExitClosed": "shut", "ExitRear": "rear", "ExitCascade": "cascade",
+        "CascadeShut": "cascade_shut"}[CASE]
 # ExitCascade: the chute of ExitRear with six pressure-balanced slats across its floor opening, open at 40 deg
 SLAT_N, SLAT_C, SLAT_T, SLAT_X0, SLAT_Y = 6, 39.0, 4.0, 623.0, 152.0
+# CascadeShut: the same slats lying flat in the floor opening, SLAT_GAP apart (the seal leakage of a real valve)
+SLAT_GAP = float(os.environ.get("SLAT_GAP", "3.0"))
+SLAT_RECESS = 2.0           # shut slats sit 2 mm inside the opening: y 152-156, pivot height 154
+SLAT_ANG = 0.0 if EXIT == "cascade_shut" else 40.0
 NAME = f"EV_Front_{CASE}"
 EXIT_ANGLE = 40.0
 MM = 1e-3
@@ -117,13 +122,21 @@ def rear_exit(p, ybot=Y0 - 50):
 
 
 def slat(p, k):
-    """Slat k, pivot at mid-chord on the floor line, rotated EXIT_ANGLE so it lies parallel to the chute walls."""
+    """Slat k, pivot at mid-chord on the floor line. Open: rotated 40 deg, parallel to the chute walls. Shut: flat,
+    SLAT_GAP shorter than the pitch so neighbours do not touch."""
     cx = SLAT_X0 + SLAT_C * (k + 0.5)
-    a = math.radians(EXIT_ANGLE)
+    a = math.radians(SLAT_ANG)
     u, n = (math.cos(a), -math.sin(a)), (math.sin(a), math.cos(a))
-    h, t = SLAT_C / 2, SLAT_T / 2
+    h, t = (SLAT_C - (SLAT_GAP if SLAT_ANG == 0 else 0.0)) / 2, SLAT_T / 2
     pts = [(cx + su * h * u[0] + sn * t * n[0], SLAT_Y + su * h * u[1] + sn * t * n[1])
            for su, sn in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    if SLAT_ANG == 0:
+        # shut: recessed SLAT_RECESS above the floor, so no slat face is coplanar with the car underside and no
+        # gap is thinner than SLAT_GAP (1 mm features gave zero-quality cells); the rear slat stops SLAT_GAP short
+        # of the slanted chute wall (x = 857 at the floor, moving forward as y rises)
+        y0, y1 = Y0 + SLAT_RECESS, Y0 + SLAT_RECESS + SLAT_T
+        x0, x1 = cx - h, min(cx + h, 857.0 - (y1 - Y0) / math.tan(math.radians(EXIT_ANGLE)) - SLAT_GAP)
+        pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
     sk = p.sketch_on(p.plane(1))
     q = [p.to_sketch(sk, x * MM, y * MM, 0) for x, y in pts]
     sm = p.sm
@@ -173,7 +186,7 @@ def main():
     rad_tool = box(p, *RAD_X, *GR_Y, 0, GR_Z, "radiator_tool")
     dom = box(p, *DOM["x"], *DOM["y"], *DOM["z"], "fluid_domain")
     dom = subtract(p, dom, [car], "car")
-    if EXIT == "cascade":
+    if EXIT.startswith("cascade"):
         for k in range(SLAT_N):
             dom = subtract(p, dom, [slat(p, k)], f"slat {k}")
     rad_box = [RAD_X[0], GR_Y[0], 0, RAD_X[1], GR_Y[1], GR_Z]       # body handles go stale after a combine
@@ -231,7 +244,7 @@ def main():
         elif x0 >= rx0 - tol and x1 <= rx1 + tol and y0 >= ry0 - tol and y1 <= ry1 + tol and z1 <= rz1 + tol:
             part = "radiator_if"
         else:
-            part = "slat" if (EXIT == "cascade" and x0 >= 600 and x1 <= 880 and y0 >= 130 and y1 <= 176) else "car"
+            part = "slat" if (EXIT.startswith("cascade") and x0 >= 600 and x1 <= 880 and y0 >= 130 and y1 <= 176) else "car"
         name_face(face, part)
     first = True
     for face in get(radb, "GetFaces"):

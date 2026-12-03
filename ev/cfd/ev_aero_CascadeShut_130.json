@@ -1,0 +1,104 @@
+{
+  "variant": "CascadeShut",
+  "speed_kmh": 130.0,
+  "iter": 900,
+  "interfaces": {
+    "region2-region544_1": 0.07875000000000013,
+    "region2-region544": 0.07875000000000006
+  },
+  "radiator_walls_to_symmetry": [
+    "radiator_1"
+  ],
+  "porous_state": {
+    "porous": true,
+    "dir_spec_cond": "Cartesian",
+    "direction_1_vector": [
+      {
+        "option": "value",
+        "value": 1
+      },
+      {
+        "option": "value",
+        "value": 0
+      },
+      {
+        "option": "value",
+        "value": 0
+      }
+    ],
+    "direction_2_vector": [
+      {
+        "option": "value",
+        "value": 0
+      },
+      {
+        "option": "value",
+        "value": 1
+      },
+      {
+        "option": "value",
+        "value": 0
+      }
+    ],
+    "rel_vel_resistance": true,
+    "viscous_resistance": [
+      {
+        "option": "value",
+        "value": 0.0
+      },
+      {
+        "option": "value",
+        "value": 0.0
+      },
+      {
+        "option": "value",
+        "value": 0.0
+      }
+    ],
+    "alt_inertial_form": false,
+    "inertial_resistance": [
+      {
+        "option": "value",
+        "value": 400.0
+      },
+      {
+        "option": "value",
+        "value": 400000.0
+      },
+      {
+        "option": "value",
+        "value": 400000.0
+      }
+    ],
+    "power_law_model": [
+      0,
+      0
+    ],
+    "porosity": {
+      "option": "value",
+      "value": 1
+    },
+    "relative_viscosity": {
+      "option": "constant",
+      "value": 1.0
+    }
+  },
+  "core_planes": {
+    "front": {
+      "p": 819.6206448299286,
+      "area": 0.07828948291887126,
+      "m": 0.1873171213590254
+    },
+    "back": {
+      "p": 796.193601354635,
+      "area": 0.07828697892567733,
+      "m": 0.1893035256333354
+    }
+  },
+  "drag_walls_half_N": 528.3120164224579,
+  "radiator_force_half_N": 1.8448796736793667,
+  "drag_total_N": 1060.3137921922744,
+  "radiator_mdot_kg_s": 0.3786070512666708,
+  "Cd": 0.5771899737717826,
+  "status": "COMPLETED"
+}

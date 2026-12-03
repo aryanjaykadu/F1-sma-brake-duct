@@ -4,6 +4,8 @@
   Closed      grille shutter shut (inlet control, as on production cars)
   ExitRear    grille open, SMA exit door open: air leaves through a chute angled 40 deg rearward
   ExitClosed  grille open, SMA exit door shut (flush with the floor)
+  ExitCascade grille open, six pressure-balanced exit slats open at 40 deg
+  CascadeShut grille open, the six slats shut, 3 mm gaps between them (seal leakage)
 Writes cfd/ev_exit_results.json and EV_Exit_Valve_CFD.png.
 
 ExitClosed did not give a usable steady solution (three attempts: two diverged near iteration 300, the third stopped
@@ -22,10 +24,10 @@ import numpy as np  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(HERE, "cfd")
 RHO, A_FRONT, A_RAD = 1.225, 2.30, 0.1575
-CASES = ("Open", "Closed", "ExitRear", "ExitCascade", "ExitClosed")
+CASES = ("Open", "Closed", "ExitRear", "ExitClosed", "ExitCascade", "CascadeShut")
 LABEL = {"Open": "Grille open,\nexit straight down", "Closed": "Grille shutter\nshut",
          "ExitRear": "Exit door open\n(jet 40° rearward)", "ExitCascade": "Exit slats open\n(balanced cascade)",
-         "ExitClosed": "Exit valve shut\n(assumed = shutter shut)"}
+         "ExitClosed": "Exit door shut\n(assumed = shutter shut)", "CascadeShut": "Exit slats shut\n(3 mm gaps)"}
 
 
 def hist_band(tag):
@@ -58,9 +60,12 @@ for sp in (100, 130):
 s100, s130 = res["speeds"][100], res["speeds"][130]
 res["exit_cascade"] = {
     "r_open": float(np.mean([s["ExitCascade"]["cooling_drag_share"] for s in (s100, s130)])),
-    "r_shut": float(np.mean([s["ExitClosed"]["cooling_drag_share"] for s in (s100, s130)])),
+    "r_shut": float(np.mean([s["CascadeShut"]["cooling_drag_share"] for s in (s100, s130)])),
     "phi_open": float(np.mean([s["ExitCascade"]["phi"] for s in (s100, s130)])),
-    "phi_shut": float(np.mean([s["ExitClosed"]["phi"] for s in (s100, s130)]))}
+    "phi_shut": float(np.mean([s["CascadeShut"]["phi"] for s in (s100, s130)]))}
+# aerodynamic load on the slat linkage (ev_slat_moments.py): + holds the slats shut, - pushes them open
+res["slat_bar_force_N"] = {f"{c}_{sp}": json.load(open(os.path.join(D, f"slat_moments_{c}_{sp}.json")))["bar_force_N"]
+                           for c in ("CascadeShut", "ExitCascade") for sp in (100, 130)}
 res["exit_valve"] = {
     "r_open": float(np.mean([s["ExitRear"]["cooling_drag_share"] for s in (s100, s130)])),
     "r_shut": float(np.mean([s["ExitClosed"]["cooling_drag_share"] for s in (s100, s130)])),
@@ -72,7 +77,7 @@ json.dump(res, open(os.path.join(D, "ev_exit_results.json"), "w"), indent=2)
 
 fig, ax = plt.subplots(1, 2, figsize=(14, 4.8))
 x = np.arange(len(CASES))
-cols = ["0.55", "tab:blue", "tab:red", "tab:orange", "tab:purple"]
+cols = ["0.55", "tab:blue", "tab:red", "tab:purple", "tab:orange", "tab:brown"]
 for k, sp in enumerate((100, 130)):
     ax[0].bar(x + (k - 0.5) * 0.38, [res["speeds"][sp][c]["drag_N"] for c in CASES], 0.36, color=cols,
               alpha=1.0 if k else 0.55, edgecolor="k", lw=0.4)
@@ -91,4 +96,4 @@ fig.savefig(os.path.join(HERE, "EV_Exit_Valve_CFD.png"), dpi=150)
 for sp, row in res["speeds"].items():
     print(sp, {c: (round(r["drag_N"], 1), round(r["mdot_kg_s"], 3), round(r["vs_open_pct"], 1),
                    round(r["cooling_drag_share"], 3), round(r["noise_half_band_N"], 1)) for c, r in row.items()})
-print(json.dumps({k: res[k] for k in ("exit_valve", "exit_cascade")}, indent=1))
+print(json.dumps({k: res[k] for k in ("exit_valve", "exit_cascade", "slat_bar_force_N")}, indent=1))

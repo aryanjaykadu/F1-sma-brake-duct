@@ -163,7 +163,19 @@ try:
     rf["drag-hist"].report_defs = ["drag-walls"]
     rf["drag-hist"].file_name = os.path.join(D, f"drag_history_{TAG}.out")
     st.solution.initialization.hybrid_initialize()
-    st.solution.run_calculation.iterate(iter_count=ITER)
+    # FIRST_ORDER=n: run the first n iterations first-order upwind (steadies the shut cascade), then second order
+    n1 = min(int(os.environ.get("FIRST_ORDER") or 0), ITER)
+    if n1:
+        disc = st.solution.methods.spatial_discretization.discretization_scheme
+        second = dict(disc.get_state())
+        print("DISCRETISATION", second, flush=True)
+        for eq in second:
+            if eq != "pressure":
+                disc[eq] = "first-order-upwind"
+        st.solution.run_calculation.iterate(iter_count=n1)
+        for eq, sch in second.items():
+            disc[eq] = sch
+    st.solution.run_calculation.iterate(iter_count=ITER - n1)
 
     meas = {k: {"p": value(rd, f"p-{k}"), "area": value(rd, f"a-{k}"), "m": value(rd, f"m-{k}")} for k in planes}
     out["core_planes"] = meas
