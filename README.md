@@ -165,6 +165,38 @@ each pivot at mid-chord, joined by one link bar. Modelled in SOLIDWORKS
 ![Exit valve section](ev/EV_Exit_Valve_Section.png)
 ![Cascade section](ev/EV_Exit_Cascade_Section.png)
 
+## Back to the brake: a self-compensating pad
+
+**The problem.** In a hard stop a vented disc cones, because the hot friction
+ring grows while the cooler hat holds it back. My axisymmetric ANSYS model of
+a 330 mm disc puts the tilt across the pad at **0.10 mm at a 500 °C
+surface**. The pad is held square by the piston, so it lifts off part of its
+face and overloads the rest. That gives hot bands, tapered pad wear and
+judder.
+
+**The design.** 25 NiTi pins sit under the backing plate, with more NiTi
+towards the edge that loses contact.
+- Cold brake applications squash them flush, so the pad is flat.
+- Hot, they recover 3 % of their length and tilt the pad with the disc.
+- No sensor, no power, and about 2 g of NiTi per pad.
+- Modelled in SOLIDWORKS: 55 parts, zero clashes.
+
+| Peak / mean pad pressure (ANSYS contact model) | 300 °C | 500 °C |
+|---|---|---|
+| Plain pad (outboard) | 1.94 | 2.42, with a third of the face lifted off |
+| One SMA grade | 1.32 | 1.35 |
+| **Graded SMA pins** | **1.14** | **1.15**, full contact |
+
+**Prior art.** Coning is only compensated with fixed geometry (a tapered disc
+plate, a shaped pad). I found no pad that adapts with temperature. I first
+looked at a disc with self-adjusting vanes, but temperature-controlled disc
+air inlets are already patented, so I dropped it.
+
+Details, including the limits, are in [docs/PAD.md](docs/PAD.md).
+
+![Pad section](pad/Pad_Section.png)
+![Pad pressure](pad/Pad_Pressure.png)
+
 ## Limits (read before quoting numbers)
 
 - ANSYS Student licence: meshes are capped at 1M cells, so the CFD is coarse.
@@ -200,6 +232,7 @@ Arduino (Uno), C++, gmsh and Python.
 | `electronics/` | KiCad shield: schematic and PCB generators, Gerbers, BOM |
 | `firmware/` | Arduino firmware, lap-profile generator, digital twin and test campaign |
 | `ev/` | EV grille-shutter re-target: sizing, half-car CFD, drive-cycle model, shutter CAD |
+| `pad/` | Self-compensating pad: disc coning and pad contact models (MAPDL), pad CAD, figures |
 | `cad/`, `cfd/`, `fea/`, `bench/`, `report/` | Models, plots and result JSON |
 
 Solver case and data files (several GB) are not included. Re-running needs

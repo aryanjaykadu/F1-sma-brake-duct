@@ -88,7 +88,8 @@ fast.
 | Is it legal in F1? | No: moving aerodynamic parts are banned |
 | Can it be tested? | A bench rig, its electronics, firmware and a digital twin are designed; the twin predicts the rig reproduces the car behaviour |
 | Where does the idea pay off? | An EV grille shutter: closing it cuts drag 14.5 % on a simple CFD car; on a real car about 3-5 % less battery energy, with no motor or wiring |
-| What is new? | An SMA valve at the radiator exit instead of the grille: shut-grille drag with 42 % more cooling air than an open grille (CFD); door load still to be solved |
+| What is new? | An SMA valve at the radiator exit instead of the grille: shut-grille drag with 42 % more cooling air than an open grille (CFD); built as a pressure-balanced slat cascade with a 3-12 N linkage load |
+| What is new for the brake itself? | A pad with graded SMA pins that tilts with the coning disc: full contact from 150 to 500 °C, peak pressure 1.11-1.16x the mean against up to 2.42x for a plain pad (ANSYS) |
 
 ## 4. Tools used and why
 
@@ -439,6 +440,44 @@ Full details are in [EV_COOLING.md](EV_COOLING.md).
 
 ![Exit valve section](../ev/EV_Exit_Valve_Section.png)
 
+### 5.12 Back to the brake - a self-compensating pad (`pad/`)
+
+**The problem.** In a hard stop a ventilated disc cones. The ANSYS disc
+model puts the tilt across the pad at 0.10 mm on the outboard face and
+0.08 mm on the inboard face at a 500 °C surface. The pad is held square by
+the piston, so it cannot follow.
+
+**The device.** 25 NiTi pin stacks sit in a carrier plate under the backing
+plate, with the NiTi share graded across the radius.
+* Cold brake applications squash the pins flush, so the pad is flat.
+* Hot, the pins recover 3 % of their length and tilt the pad by up to
+  0.1 mm, the same shape as the coning.
+* The SOLIDWORKS model has 55 components and zero clashes, and uses about
+  2 g of NiTi per pad.
+
+| Peak / mean pad pressure (ANSYS contact model) | 300 °C | 500 °C |
+|---|---|---|
+| Plain pad, outboard / inboard | 1.94 / 1.75 | 2.42 / 2.19 (32 % / 21 % of the face lifted off) |
+| One SMA grade | 1.32 / 1.28 | 1.35 / 1.28 |
+| **Functionally graded SMA pins** | **1.14 / 1.11** | **1.15 / 1.16** |
+
+* With graded pins both pads stay in full contact from 150 to 500 °C.
+* The radial wear taper falls five- to fifteenfold.
+* **Prior art:** coning is only compensated with fixed geometry; no pad
+  found that adapts with temperature.
+* A self-adjusting disc was checked first and dropped, because
+  temperature-controlled disc air inlets are already patented.
+
+**Honest gaps:**
+* The contact model is a 2D section, with prescribed temperatures.
+* Graded NiTi is research-grade.
+* The pins reset only on a firm cold stop.
+* Nothing is built yet.
+
+Full details are in [PAD.md](PAD.md).
+
+![Pad section](../pad/Pad_Section.png)
+
 ## 6. Key equations
 
 **Wire heat balance** (per unit surface, used for the steady check, the lap
@@ -493,6 +532,11 @@ total cooling drag is written `κ ṁ V`, with κ found by CFD.
    * a production-shaped exit as the baseline;
    * a coolant-sleeve bench test;
    * sourcing a 35 / 40 °C NiTi grade.
+5. Self-compensating pad (section 5.12):
+   * a 3D thermal-structural pad and caliper model;
+   * a sample of graded or single-grade NiTi pins;
+   * a dynamometer test against a plain pad, measuring taper wear and disc
+     thickness variation.
 
 ## 9. Repository map
 
@@ -506,6 +550,7 @@ total cooling drag is written `κ ṁ V`, with κ found by CFD.
 | `rig_cad.py`, `electronics/`, `firmware/` | Bench rig CAD, shield PCB, firmware, digital twin |
 | `product_*.py` | Product CAD, animation, drawing, product sheet |
 | `ev/` | EV re-target: sizing, half-car CFD, drive-cycle model, grille-shutter and exit-valve CAD |
+| `pad/` | Self-compensating pad: disc coning and pad contact models (MAPDL), pad CAD, figures |
 | `cad/`, `cfd/`, `fea/`, `bench/`, `report/` | Models, plots, result files, PDFs |
 | `docs/` | This guidebook, detailed results, rig and product notes |
 

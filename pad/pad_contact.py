@@ -1,0 +1,235 @@
+﻿"""Self-compensating brake pad, step 2: contact pressure across the pad on a coned disc (MAPDL, 2D plane strain).
+
+Section through the pad along the radius (x = r, 110-165 mm), pad pressed down onto the disc face (y = 0):
+  friction material  y 0-10      E 1.5 GPa (typical pad compressibility), nu 0.25
+  steel backing plate y 10-15.5
+  shim layer         y 15.5-19   plain pad: steel; compensating pad: a tapered NiTi shim (3.5 mm thick at its
+                                 thick edge, thinning to zero across the pad) - modelled as a full layer whose
+                                 recovered thickness strain grows linearly across the radius
+  piston             rigid and square to the disc: the top face (r 112-163) moves down as one, force-controlled
+                     to a mean pad pressure of 4 MPa (a hard stop)
+Disc face: rigid line shaped as the coned friction face from pad_coning.py (during a stop, surface 150/300/500 C).
+
+The shim (one-way NiTi, As 90 / Af 120 C, recoverable compression 3 %) is squashed flat by ordinary cold brake
+applications. When the backing plate warms past As it recovers thickness in proportion to its local height, so the
+pad tilts by the shim's stroke S at its thick edge. Backing-plate temperature is taken as 20 + 0.35 (T_disc - 20).
+Run for S from 0 (plain pad) upwards on both pads; writes pad/out/contact.json and Pad_Pressure.png.
+"""
+import json
+import os
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+from ansys.mapdl.core import launch_mapdl  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "out")
+RUN = os.path.join(OUT, "mapdl_contact")
+MM = 1e-3
+R0, R1 = 110.0, 165.0
+Y_FM, Y_BP, Y_SH = 10.0, 15.5, 19.0
+P_MEAN = 4.0e6
+E_FM, E_ST = 1.5e9, 200e9
+EA, EM = 75e9, 28e9
+AS, AF = 90.0, 120.0
+EPS_MAX = 0.03
+STROKES = [float(s) for s in os.environ.get("STROKES", "0,0.03,0.05,0.07,0.09,0.11").split(",")]
+DISC_T = (20.0, 150.0, 300.0, 500.0)
+
+
+def shim_temp(t_disc):
+    return 20.0 + 0.35 * (t_disc - 20.0)
+
+
+def phase(t_disc, a_s=AS, a_f=AF):
+    return min(max((shim_temp(t_disc) - a_s) / (a_f - a_s), 0.0), 1.0)
+
+
+# MODE=designs: the three pads compared in the write-up (stroke at the thick edge, As, Af of the NiTi)
+#   plain   no shim action
+#   single  one alloy grade, As 90 / Af 120 C: full stroke from a disc surface of ~300 C; stroke set between the
+#           300 C and 500 C optima from the stroke sweep (0.07 and 0.105 mm)
+#   graded  functionally graded pins: the transformation temperature varies along each pin (As 30 at one end to
+#           Af 190 C at the other), so the recovered stroke grows with temperature, as the coning does
+DESIGNS = {"plain": (0.0, AS, AF), "single": (0.085, AS, AF), "graded": (0.105, 30.0, 190.0)}
+
+
+def profile(coning, side, t_disc):
+    """Disc face height under the pad, pad-local (pad above, pressing down), mean removed, and its linear slope."""
+    if t_disc <= 20.0:
+        r = np.linspace(R0, R1, 23)
+        return r, np.zeros_like(r)
+    c = coning["cases"][f"braking_{t_disc:.0f}"][side]
+    r, uz = np.array(c["r_mm"]), np.array(c["uz_mm"])
+    s = (uz - uz.mean()) * (1 if side == "outboard" else -1)     # inboard pad looks at the disc from -z
+    keep = np.linspace(0, len(r) - 1, 23).astype(int)
+    return r[keep], s[keep]
+
+
+def solve_case(m, r_prof, s_prof, stroke, ph, thick_at_inner):
+    m.clear()
+    m.prep7()
+    m.et(1, "PLANE183")
+    m.keyopt(1, 3, 2)                               # plane strain
+    m.et(2, "CONTA172")
+    m.et(3, "TARGE169")
+    m.r(2)
+    mats = {1: (E_FM, 0.25, 0.0), 2: (E_ST, 0.29, 0.0), 3: (E_ST, 0.29, 0.0) if stroke == 0 else
+            (EM + ph * (EA - EM), 0.33, stroke / (Y_SH - Y_BP))}
+    for k, (e, nu, ay) in mats.items():
+        m.mp("EX", k, e)
+        m.mp("PRXY", k, nu)
+        m.mp("ALPX", k, 0.0)
+        m.mp("ALPY", k, ay)
+        m.mp("ALPZ", k, 0.0)
+        m.mp("REFT", k, 0.0)
+    layers = [(0.0, Y_FM, 1), (Y_FM, Y_BP, 2), (Y_BP, Y_SH, 3)]
+    for y0, y1, _ in layers:
+        m.rectng(R0 * MM, R1 * MM, y0 * MM, y1 * MM)
+    m.aglue("ALL")
+    m.esize(0.5 * MM)
+    for y0, y1, mat in layers:
+        m.asel("S", "LOC", "Y", (y0 + 0.01) * MM, (y1 - 0.01) * MM)
+        m.mat(mat)
+        m.type(1)
+        m.amesh("ALL")
+    m.allsel()
+    # contact on the friction face
+    m.lsel("S", "LOC", "Y", 0.0)
+    m.nsll("S", 1)
+    m.type(2)
+    m.real(2)
+    m.esurf()
+    m.allsel()
+    # rigid coned disc face as the target, just touching the highest point of the pad face
+    top = s_prof.max()
+    base = 100
+    for i, (r, s) in enumerate(zip(r_prof, s_prof)):
+        m.k(base + i, (r - (0.5 if i == 0 else 0) + (0.5 if i == len(r_prof) - 1 else 0)) * MM,
+            (s - top - 0.001) * MM)                 # 1 um below the pad face
+    # right to left, so the target normal faces up towards the pad
+    lines = [int(m.l(base + i + 1, base + i)) for i in range(len(r_prof) - 1)]
+    m.lsel("NONE")
+    for ln in lines:                                # line numbers fill gaps left by the glue, so select one by one
+        m.lsel("A", "LINE", "", ln)
+    m.type(3)
+    m.real(2)
+    m.esize(0.5 * MM)
+    m.lmesh("ALL")
+    m.allsel()
+    m.esel("S", "TYPE", "", 3)
+    m.nsle("S")
+    m.d("ALL", "ALL", 0)
+    m.allsel()
+    # shim recovery: temperature stands in for recovered strain, growing linearly to the thick edge
+    m.esel("S", "MAT", "", 3)
+    m.nsle("S")
+    ids, xyz = m.mesh.nnum, m.mesh.nodes
+    m.allsel()
+    m.bf("ALL", "TEMP", 0.0)
+    if stroke > 0 and ph > 0:
+        with m.non_interactive:
+            for nid, (x, _y, *_z) in zip(ids, xyz):
+                f = (R1 - x / MM) / (R1 - R0) if thick_at_inner else (x / MM - R0) / (R1 - R0)
+                m.bf(int(nid), "TEMP", round(ph * min(max(f, 0.0), 1.0), 5))
+    m.finish()
+
+    def run(d):
+        m.slashsolu()
+        m.antype("STATIC")
+        m.nlgeom("OFF")
+        m.nsubst(5, 20, 2)
+        m.ddele("ALL", "UY") if False else None
+        m.nsel("S", "LOC", "Y", Y_SH * MM)
+        m.nsel("R", "LOC", "X", 112 * MM, 163 * MM)
+        m.d("ALL", "UY", -d)
+        m.d("ALL", "UX", 0.0)
+        m.allsel()
+        m.solve()
+        m.finish()
+        m.post1()
+        m.set("LAST")
+        m.nsel("S", "LOC", "Y", Y_SH * MM)
+        m.nsel("R", "LOC", "X", 112 * MM, 163 * MM)
+        m.fsum()
+        fy = abs(m.get_value("FSUM", 0, "ITEM", "FY"))
+        m.allsel()
+        return fy
+
+    target = P_MEAN * (R1 - R0) * MM                # per metre of pad length
+    d0, d1 = 20e-6, 80e-6
+    f0, f1 = run(d0), run(d1)
+    for _ in range(8):
+        if abs(f1 - target) < 0.005 * target:
+            break
+        d0, f0, d1 = d1, f1, d1 + (target - f1) * (d1 - d0) / (f1 - f0 if f1 != f0 else 1.0)
+        d1 = max(d1, 1e-6)
+        f1 = run(d1)
+    # contact pressure along the face
+    m.esel("S", "TYPE", "", 2)
+    m.etable("PR", "CONT", "PRES")
+    m.etable("CX", "CENT", "X")
+    pr = np.array(m.get_array("ELEM", 0, "ETAB", "PR"))
+    cx = np.array(m.get_array("ELEM", 0, "ETAB", "CX"))
+    sel = np.array(m.get_array("ELEM", 0, "ESEL")) > 0
+    pr, cx = pr[sel], cx[sel] / MM
+    o = np.argsort(cx)
+    m.allsel()
+    m.finish()
+    return cx[o], pr[o] / 1e6, f1 / target
+
+
+def metrics(r, p):
+    pm = np.trapezoid(p, r) / (R1 - R0)
+    rc = np.trapezoid(p * r, r) / np.trapezoid(p, r)
+    w = p * r                                         # Archard: wear rate ~ pressure x sliding speed (~ r)
+    n = max(1, len(r) // 10)
+    return {"p_max_over_mean": float(p.max() / pm), "centroid_offset_mm": float(rc - 0.5 * (R0 + R1)),
+            "contact_fraction": float(np.mean(p > 0.02 * pm)),
+            "wear_taper": float((w[-n:].mean() - w[:n].mean()) / w.mean())}
+
+
+def main():
+    os.makedirs(RUN, exist_ok=True)
+    coning = json.load(open(os.path.join(OUT, "coning.json")))
+    m = launch_mapdl(nproc=2, run_location=RUN, override=True, loglevel="ERROR")
+    res = {"inputs": {"p_mean_MPa": P_MEAN / 1e6, "E_friction_GPa": E_FM / 1e9, "As_Af_C": [AS, AF],
+                      "shim_max_thickness_mm": Y_SH - Y_BP, "recoverable_strain": EPS_MAX,
+                      "backing_plate_temp": "20 + 0.35 (T_disc - 20)"}, "cases": {}}
+    designs = os.environ.get("MODE") == "designs"
+    res["designs"] = {k: {"stroke_mm": v[0], "As": v[1], "Af": v[2]} for k, v in DESIGNS.items()} if designs else {}
+    out_name = "contact_designs.json" if designs else "contact.json"
+    runs = ([(k, *v) for k, v in DESIGNS.items()] if designs else
+            [(f"S{s:.2f}", s, AS, AF) for s in STROKES if s <= EPS_MAX * (Y_SH - Y_BP) + 1e-9])
+    try:
+        for side in ("outboard", "inboard"):
+            for t in DISC_T:
+                r_p, s_p = profile(coning, side, t)
+                slope = np.polyfit(r_p, s_p, 1)[0] if t > 20 else (1.0 if side == "outboard" else -1.0)
+                thick_inner = slope > 0             # disc face low at the inner edge -> shim thick at the inner edge
+                for tag, stroke, a_s, a_f in runs:
+                    if designs and side == "inboard":
+                        # the inboard face cones less: its pins are shorter in the ratio of the two faces' tilt
+                        c5 = coning["cases"]["braking_500"]
+                        stroke = stroke * c5["inboard"]["tilt_mm_over_pad"] / c5["outboard"]["tilt_mm_over_pad"]
+                    ph = phase(t, a_s, a_f)
+                    r, p, ratio = solve_case(m, r_p, s_p, stroke, ph, thick_inner)
+                    key = f"{side}_{t:.0f}_{tag}"
+                    res["cases"][key] = {"side": side, "disc_T": t, "stroke_mm": stroke, "phase": ph,
+                                         "design": tag,
+                                         "force_ratio": ratio, "shim_thick_edge": "inner" if thick_inner else "outer",
+                                         "r_mm": r.tolist(), "p_MPa": p.tolist(), **metrics(r, p)}
+                    c = res["cases"][key]
+                    print(key, "pmax/pm", round(c["p_max_over_mean"], 2), "offset", round(c["centroid_offset_mm"], 2),
+                          "contact", round(c["contact_fraction"], 2), "wear", round(c["wear_taper"], 2),
+                          "F", round(ratio, 3), flush=True)
+                json.dump(res, open(os.path.join(OUT, out_name), "w"), indent=1)
+    finally:
+        m.exit()
+
+
+if __name__ == "__main__":
+    main()
