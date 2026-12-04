@@ -10,10 +10,15 @@ applications keep them squashed flat. As the pad warms they recover 3 % of
 their length, and more NiTi sits at the edge where the pad must follow the
 disc, so the pad tilts with the disc.
 
-In ANSYS, with functionally graded NiTi pins, the pad stays in full contact
-from 150 to 500 °C. The peak pressure falls from 1.4-2.4 times the mean to
-1.11-1.16 times, and the radial wear taper falls five- to fifteenfold at
-300-500 °C.
+In ANSYS, with the pins at an assumed temperature, functionally graded pins keep
+the pad in full contact from 150 to 500 °C. The peak pressure falls from
+1.4-2.4 times the mean to 1.11-1.16 times.
+
+A transient thermal model then showed the pins run much cooler and slower than
+assumed (section 6). Through a real run of ten hard stops, pins retuned to those
+temperatures cut the peak pressure from 2.1-2.25 to 1.12-1.28 times the mean
+from the fifth stop on. They give no help on the first stops from cold, and
+overcorrect for a few minutes after the run. That is the main open problem.
 There is no sensor, no power and no extra moving part beyond the pins.
 
 ## 1. The problem: coning
@@ -103,7 +108,7 @@ them until the backing plate lands on the carrier, so the pad is flat on a flat
 disc.
 
 **Hot.** The backing plate warms. Its temperature is taken as
-20 + 0.35 (T_disc − 20) °C. The pins recover their length and lift the plate
+20 + 0.35 (T_disc − 20) °C (section 6 checks this and finds the pins far cooler). The pins recover their length and lift the plate
 off the carrier at its inner edge, against the clamp load, so the pad tilts
 with the disc.
 
@@ -179,31 +184,150 @@ its outer edge faster, because that edge slides faster.
   as the coning does. The pressure stays within ±16 % of uniform from cold to
   500 °C.
 
-## 5. Limits
+## 5. 3D check (`pad/pad_contact3d.py`, ANSYS Mechanical APDL)
 
-* **2D section.** The model is a 2D section along the radius. The leading-to-
-  trailing taper, caliper and finger deflection, and the circumferential
-  pressure from the 52° pad are not modelled.
-* **Prescribed temperatures.** The disc and backing-plate temperatures are
-  set, not solved. The backing-plate relation is an estimate.
-* **Simple SMA model.** The NiTi is modelled as a recovered strain that is
-  switched by temperature. Two effects are left out:
-  * 155 MPa of clamp load moves the transformation up by about 20 K
-    (Clausius-Clapeyron), which the alloy choice must absorb;
-  * partial recovery under load.
-* **Reset needs a hard stop.** The pins are reset only by a firm cold
-  application. Light braking (1 MPa pad pressure, 39 MPa on the pins) does not
-  squash them, so after a hot drive the pad may stay slightly tilted until the
-  next firm stop. A small Belleville washer per stack could do the reset
-  instead.
-* **Graded NiTi is research-grade.** Functionally graded NiTi has been made in
-  research, but it is not a catalogue part. The single-grade pad is the
-  buildable fallback. At 300-500 °C it removes 63-76 % of the plain pad's
-  excess peak pressure, against 85-89 % for graded pins.
-* **Simple wear model.** Wear is pressure times speed. Real pad wear also
-  depends on temperature.
-* **Pressure-dependent effects not modelled.** The friction material is
-  linear, and the friction coefficient is not modelled.
-* **Not built.** This is a design and a simulation. A dynamometer test against
-  a plain pad, measuring taper wear and disc thickness variation, is the real
-  proof.
+The 2D section pushes the pad down evenly across its whole radius. A real pad is a 52° sector pushed by
+pistons that cover only part of it, so the 2D result was checked in 3D.
+
+**Model.**
+* **Pad:** the 52° sector, with friction material, backing plate and pin layer, meshed with 2 mm SOLID185
+  bricks (27 000 nodes).
+* **Pistons:** two rigid Ø42 mm pistons at r 137.5 mm, ±12° (a four-piston caliper), square to the caliper and
+  driven down to 4 MPa mean (27.5 kN).
+* **Disc:** the coned face from section 2, swept round the axle as a rigid cone, with frictionless contact
+  (CONTA174/TARGE170).
+* **Pins:** the pin temperature follows the same assumed relation as section 4, so this checks the geometry,
+  not the timing.
+
+| Peak / mean pressure (share of face touching) | Disc 20 °C | 300 °C | 500 °C |
+|---|---|---|---|
+| Plain, outboard | 1.13 | 1.83 (91 %) | 2.25 (76 %) |
+| Plain, inboard | 1.13 | 1.77 (96 %) | 2.19 (83 %) |
+| **Graded pins, outboard** | 1.23 | **1.23** | **1.22** |
+| **Graded pins, inboard** | 1.23 | **1.23** | **1.26** |
+
+All graded cases keep 100 % contact.
+
+![3D contact](../pad/Pad_Contact3D.png)
+
+**What it shows:**
+* **The 2D result holds in 3D.** The plain pad loses a quarter of its face at 500 °C and peaks at 2.2 times
+  the mean. With graded pins the pad stays in full contact and peaks at 1.22-1.26 times the mean.
+* **The radial wear taper falls 7-21 times** at 300-500 °C (outboard 1.73 → 0.25 and 2.14 → 0.10).
+* **Two pistons are not a problem here.** Across the arc the pressure stays at 3.2-4.4 MPa, and the cold
+  plain pad peaks at only 1.13 times the mean. The 5.5 mm backing plate spreads the piston load well.
+* **The pin layer costs a little cold.** The NiTi is softer than steel, so the graded pad peaks at 1.23
+  against 1.13 for a plain pad on a cold disc. It also sets the floor of 1.22-1.26 when hot, a little above the
+  2D figure of 1.11-1.16.
+
+## 6. How hot the pins really get (`pad/pad_thermal.py`, `pad/pad_duty.py`, ANSYS transient)
+
+Sections 3 and 4 assumed the backing plate runs at 20 + 0.35 (T_disc − 20) °C. This model checks that.
+
+**Model.** A transient through the thickness of the disc and the pad, solved together:
+* **Disc:** a 9 mm iron cheek with the vanes, frictional heat into its face, cooled on both sides.
+* **Pad:** 10 mm friction material, steel backing plate, carrier with the pins, and a steel piston cooled by the
+  caliper.
+* **Coupling:** a contact conductance links the pad face to the disc face, high while clamped and low between
+  stops. The pad covers 52° of the ring, so it draws heat from the right share of the disc.
+
+**Duty.** Ten hard stops from 130 to 50 km/h at 0.9 g, 45 s apart, then 5 minutes of driving with no braking.
+The car is 1600 kg with 70 % of the braking at the front.
+
+| Stop | Disc face, peak | Pins at that moment | Assumed in sections 3-4 |
+|---|---|---|---|
+| 1 | 166 °C | 30 °C | 71 °C |
+| 3 | 297 °C | 44 °C | 117 °C |
+| 5 | 344 °C | 65 °C | 133 °C |
+| 10 | 424 °C | 113 °C | 161 °C |
+| 2 min after the last stop | 190 °C | 122 °C | 79 °C |
+
+![Pad temperatures](../pad/Pad_Thermal.png)
+
+**What it shows.** The friction material is a good insulator: heat takes about 2-3 minutes to reach the
+pins (10 mm at about 6 × 10⁻⁷ m²/s). So the pins follow the **average** disc temperature over the last few
+minutes, not the temperature of the stop in progress. This brings two problems:
+* the first hard stops from cold get little or no correction;
+* after a hot run the pins stay hot while the disc cools, so the pad stays tilted for a few minutes.
+
+**Effect on contact pressure.** The contact model (section 4) was rerun at each stop's real disc and pin
+temperatures, on the outboard pad:
+
+| State (outboard pad, 4 MPa) | Disc tilt | Plain | Graded as designed (As 30 / Af 190 °C) | Graded, retuned (As 30 / Af 80 °C, 0.08 mm) |
+|---|---|---|---|---|
+| Stop 1 | 0.034 mm | 1.54 | 1.53 | 1.52 |
+| Stop 3 | 0.061 mm | 1.93 (85 % touching) | 1.80 | 1.62 |
+| Stop 5 | 0.071 mm | 2.06 (81 %) | 1.74 | **1.28** (100 %) |
+| Stop 7 | 0.079 mm | 2.16 (77 %) | 1.66 | **1.12** |
+| Stop 10 | 0.087 mm | 2.25 (74 %) | 1.53 | **1.20** |
+| Light stop 3 min after the run | 0.018 mm | 1.28 | 1.67 | 1.76 (95 %) |
+| Light stop 5 min after the run | 0.011 mm | 1.17 | 1.61 | 1.77 (95 %) |
+
+Values are peak / mean pressure.
+
+![Pad through a run of stops](../pad/Pad_Duty.png)
+
+**This changes the verdict of section 4.** With the pin temperatures the thermal model gives:
+* **Graded pins as designed** never reach full stroke. They remove only about a third of the plain pad's
+  excess peak pressure.
+* **Retuned pins** (transformation 30-80 °C at the real pin temperatures) work once the pad has warmed. From
+  the fifth stop on they hold 1.12-1.28 times the mean in full contact, against 2.06-2.25 for the plain pad.
+  They do nothing for the first two stops from cold.
+* **Retuned pins overcorrect while the disc cools.** For several minutes after a hot run the pins are still
+  hot while the disc has nearly flattened. A stop then sees 1.76 times the mean, worse than the plain pad's
+  1.28.
+
+So the pad helps in sustained hard use: track sessions, mountain descents, towing. It does not help a
+single emergency stop from cold, and it needs the overcorrection after a run fixing. Ways to fix it, left as
+next steps:
+* a thinner or more conductive underlayer between the friction material and the backing plate, so the pins
+  follow the disc faster;
+* a smaller stroke, set for the average of the hot run and the cool-down;
+* two-way pins (section 7), which also give a faster return.
+
+## 7. Pin sizing and reset (`pad/pad_pins.py`)
+
+The 25 pins carry the whole clamp load, so their total area sets their stress. Two needs pull opposite ways:
+* **Hot hold.** Stress raises the temperature NiTi needs to recover, by about 1 K per 6.5 MPa
+  (Clausius-Clapeyron). Big pins keep the shift small.
+* **Cold reset.** A cold pin is squashed back flush only when its stress passes the martensite reorientation
+  stress, about 120 MPa. Small pins reset on lighter stops.
+
+| Pins | Area | Stress at 4 MPa | Recovery shift at 4 MPa | Pad pressure to reset | Stress in a 10 MPa panic stop |
+|---|---|---|---|---|---|
+| 16 × Ø3 | 113 mm² | 243 MPa | +37 K | 2.0 MPa | 607 MPa (too high) |
+| 25 × Ø2.5 | 123 mm² | 224 MPa | +34 K | 2.2 MPa | 559 MPa (too high) |
+| **25 × Ø3 (design)** | 177 mm² | 155 MPa | +24 K | 3.1 MPa | 388 MPa |
+| 25 × Ø4 | 314 mm² | 87 MPa | +13 K | 5.5 MPa | 218 MPa |
+| 49 × Ø3 | 346 mm² | 79 MPa | +12 K | 6.1 MPa | 198 MPa |
+
+![Pin sizing](../pad/Pad_Pins.png)
+
+**What it shows.** No layout resets on an ordinary 1-2 MPa stop and still stays under about 500 MPa in a panic
+stop. The 25 × Ø3 design is a fair compromise, but it needs a firm 3 MPa stop to reset.
+
+A spring per pin is no answer: it would need 850 N per Ø3 pin. Two practical ways out:
+* **Two-way trained pins.** NiTi cycled under load during manufacture also returns on cooling with no load.
+  It recovers about 1.5 % instead of 3 %, so the pins double in length and the carrier grows from 3.5 to 7 mm.
+* **Specify the alloy lower.** At 4 MPa the design's pins recover 24 K higher than their unloaded
+  transformation temperatures, so the alloy must be specified that much lower.
+
+## 8. Limits
+
+* **Caliper not modelled.** The 3D model (section 5) has rigid pistons. Caliper and finger deflection, and
+  the leading-to-trailing taper from friction drag, are not modelled.
+* **1D thermal model.** Heat flows through the thickness only. The disc temperature is a model of one car on
+  one duty, not a measurement. The friction material's conductivity (1.5 W/m K) sets the lag and varies
+  between compounds.
+* **Simple SMA model.** The NiTi is modelled as a recovered strain switched by temperature. Partial recovery
+  under load and hysteresis are left out. The stress shift is estimated (section 7), not modelled in the
+  contact runs.
+* **Reset needs a firm stop.** One-way pins are reset only by a firm cold application of about 3 MPa
+  (section 7). Two-way pins avoid this at the cost of a thicker carrier.
+* **Graded NiTi is research-grade.** Functionally graded NiTi has been made in research, but it is not a
+  catalogue part. The retuned pad of section 6 could use one catalogue grade.
+* **Simple wear model.** Wear is pressure times speed. Real pad wear also depends on temperature.
+* **Pressure-dependent effects not modelled.** The friction material is linear, and the friction
+  coefficient is not modelled.
+* **Not built.** This is a design and a simulation. The build and test plan is in
+  [PAD_BUILD.md](PAD_BUILD.md).

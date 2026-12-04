@@ -25,10 +25,11 @@ On the same car at 100 km/h:
 
 A single door is pushed open by about ten times the force the SMA springs
 can give (section 5.6), so the buildable version is a pressure-balanced
-cascade of six slats. CFD of the cascade both open and shut puts the load
-on its linkage at 3-12 N, against 290-635 N for the door. Open, it gives
+cascade of six slats. CFD of the cascade shut, half-open and open puts the
+load on its linkage at 3-29 N, against 290-635 N for the door. Open, it gives
 **11 % less drag than the baseline and 28 % more cooling air** (650 N,
-1.21 kg/s). Shut, it is within 8 N of a shut grille. It beats the grille
+1.21 kg/s). Shut, it is within 8 N of a shut grille. **Half-open at 20° it
+has the drag of a shut grille with 91 % of the open-grille cooling air.** It beats the grille
 shutter on every drive cycle (section 5.7).
 
 ## 1. Concept and sizing (`ev/ev_concept.py`)
@@ -368,15 +369,57 @@ slats and divided by the 15 mm crank:
 | Single door (section 5.6), for comparison | 290-375 N | 490-635 N |
 
 * The shut load is two to four times the 20 % estimate, but it is still
-  only 3-12 N against the two-spring pack's 39 N. The SMA springs must beat
-  the bias spring plus at most 12 N, which leaves margin for friction.
+  only 7-12 N against the two-spring pack's 39 N. Half-open the load is
+  higher (17-29 N, see the 20° results below), and that sets the spring
+  sizing.
 * Shut, the air holds the valve closed, so a stop on the link bar takes the
   load and the valve does not creep open at speed. Open, it holds the valve
   open, so the bias spring must give at least 6 N to shut it.
 * The rear slat carries 57-62 % of the shut moment. It is trimmed to clear
-  the slanted chute wall, so its pivot is 6 mm off its mid-chord. Moving
-  that pivot to the trimmed slat's centre would bring the shut load to about
-  4 N.
+  the slanted chute wall, so its blade runs 819.5-846.9 mm while its pivot
+  sits on the pitch at 837.5 mm, 4.3 mm behind its mid-chord.
+
+**Centred rear pivot** (`ev/ev_pivot_shift.py`). Moving a pivot needs no new
+flow solution: about the new point the moment is the old moment plus the
+pivot shift times the slat's vertical force. With the rear pivot at the
+trimmed blade's centre (833.2 mm):
+
+| Bar load | 100 km/h | 130 km/h |
+|---|---|---|
+| Shut, pivot on the pitch | 7.2 N | 11.5 N |
+| **Shut, rear pivot centred** | **3.6 N** | **5.3 N** |
+| Open, rear pivot centred (estimate) | 2.7 N | 4.8 N |
+
+* Centring the rear pivot halves the shut load, and the rear slat's share
+  falls to 13-18 %. The air still holds the shut valve closed.
+* The open figure applies the same shift to the solved open slats, so it is
+  an estimate: the open rear blade would also move 4.3 mm.
+
+**Part-open, 20°** (`CASE=Cascade20`, same mesh settings, 900 iterations). The slats were set halfway, at
+20°, and solved at both speeds:
+
+| Valve state | Drag, 100 km/h | Radiator air, 100 km/h | Drag, 130 km/h | Radiator air, 130 km/h |
+|---|---|---|---|---|
+| Open grille, plain exit (baseline) | 727 N | 0.95 kg/s | 1233 N | 1.22 kg/s |
+| Grille shut | 622 N | 0.01 kg/s | 1051 N | 0.02 kg/s |
+| Cascade shut | 630 N | 0.29 kg/s | 1060 N | 0.38 kg/s |
+| **Cascade 20°** | **624 N** | **0.87 kg/s** | **1053 N** | **1.13 kg/s** |
+| Cascade 40° | 650 N | 1.21 kg/s | 1091 N | 1.59 kg/s |
+
+The noise band over the last 200 iterations is ±8 N at 100 km/h and ±14 N at 130 km/h.
+
+* **Half-open is the cruising sweet spot.** At 20° the drag equals a shut grille, within the noise. Yet
+  91-93 % of the open-grille cooling air still passes the radiator, about 0.6 kg/s more than the shut
+  cascade. On a mild motorway day the car can cool with no drag penalty at all.
+* **The linkage load peaks part-open.** At 20° the air pushes the slats shut with 17 N at 100 km/h and
+  29 N at 130 km/h (bar force; the rear slat no longer dominates). That is more than when fully shut
+  (7-12 N), while fully open the air pushes them open (3-6 N).
+  * The SMA pack has to lift the valve through this hump. With two springs (39 N) less the bias spring,
+    there is little margin at 130 km/h. Above that the valve would tend to close itself. That is safe for
+    drag, but the cooling falls back to the shut leakage.
+  * A third spring in the pack, or moving all six pivots about 1 mm forward, helps. The pivot move is
+    estimated from the solved forces, with no new CFD: it lowers the 20° load to about 13 N at 100 km/h,
+    and the shut valve is still held closed, by about 2 N.
 
 **Drive cycle** (κ = 1, battery energy saved against an always-open grille;
 the cascade now uses its own shut CFD):
@@ -428,6 +471,6 @@ gives smooth control.
   The cascade's shut case is solved, with 3 mm leakage gaps; a tighter seal
   is not modelled.
 * **The single exit door cannot be actuated at speed** (section 5.6). The
-  cascade is simulated fully open and fully shut only; its part-open
-  behaviour, and the friction and icing loads on the linkage, are not
+  cascade is solved shut, at 20° and at 40°. Other angles, the transient
+  while it moves, and the friction and icing loads on the linkage are not
   computed.

@@ -1,0 +1,357 @@
+{
+ "pads": {
+  "plain": {
+   "stroke_mm": 0.0,
+   "As": 30.0,
+   "Af": 190.0
+  },
+  "graded": {
+   "stroke_mm": 0.105,
+   "As": 30.0,
+   "Af": 190.0
+  },
+  "retuned": {
+   "stroke_mm": 0.08,
+   "As": 30.0,
+   "Af": 80.0
+  }
+ },
+ "states": [
+  {
+   "state": "stop 1",
+   "field": "braking",
+   "disc_C": 166.443576765,
+   "pins_C": 30.4980482765,
+   "plain": {
+    "phase": 0.0,
+    "stroke_mm": 0.0,
+    "p_max_over_mean": 1.5419962619273597,
+    "contact_fraction": 0.9818181818181818,
+    "wear_taper": 1.3898204351067809
+   },
+   "graded": {
+    "phase": 0.003112801728125003,
+    "stroke_mm": 0.00032684418145312533,
+    "p_max_over_mean": 1.5281153344855936,
+    "contact_fraction": 0.9818181818181818,
+    "wear_taper": 1.3602591566527604
+   },
+   "retuned": {
+    "phase": 0.00996096553000001,
+    "stroke_mm": 0.0007968772424000008,
+    "p_max_over_mean": 1.5213128303936023,
+    "contact_fraction": 0.990909090909091,
+    "wear_taper": 1.3466520258388266
+   },
+   "disc_tilt_mm": 0.03419573373589007
+  },
+  {
+   "state": "stop 2",
+   "field": "braking",
+   "disc_C": 226.408678777,
+   "pins_C": 35.8961890908,
+   "plain": {
+    "phase": 0.0,
+    "stroke_mm": 0.0,
+    "p_max_over_mean": 1.7290582421895577,
+    "contact_fraction": 0.9181818181818182,
+    "wear_taper": 1.704827564568681
+   },
+   "graded": {
+    "phase": 0.0368511818175,
+    "stroke_mm": 0.0038693740908375,
+    "p_max_over_mean": 1.6643084920489901,
+    "contact_fraction": 0.9363636363636364,
+    "wear_taper": 1.594803978539221
+   },
+   "retuned": {
+    "phase": 0.117923781816,
+    "stroke_mm": 0.00943390254528,
+    "p_max_over_mean": 1.5826987343655567,
+    "contact_fraction": 0.9636363636363636,
+    "wear_taper": 1.4382535236450726
+   },
+   "disc_tilt_mm": 0.04651553596562775
+  },
+  {
+   "state": "stop 3",
+   "field": "braking",
+   "disc_C": 297.041509209,
+   "pins_C": 43.580738363,
+   "plain": {
+    "phase": 0.0,
+    "stroke_mm": 0.0,
+    "p_max_over_mean": 1.9298857496489155,
+    "contact_fraction": 0.8545454545454545,
+    "wear_taper": 1.9018170355713753
+   },
+   "graded": {
+    "phase": 0.08487961476875001,
+    "stroke_mm": 0.008912359550718752,
+    "p_max_over_mean": 1.7992508654180257,
+    "contact_fraction": 0.8909090909090909,
+    "wear_taper": 1.7498308778395688
+   },
+   "retuned": {
+    "phase": 0.27161476726000006,
+    "stroke_mm": 0.021729181380800006,
+    "p_max_over_mean": 1.6229035526980546,
+    "contact_fraction": 0.9454545454545454,
+    "wear_taper": 1.4746890518930413
+   },
+   "disc_tilt_mm": 0.06102701802188607
+  },
+  {
+   "state": "stop 4",
+   "field": "braking",
+   "disc_C": 313.840267482,
+   "pins_C": 54.0310184588,
+   "plain": {
+    "phase": 0.0,
+    "stroke_mm": 0.0,
+    "p_max_over_mean": 1.9747760394142053,
+    "contact_fraction": 0.8363636363636363,
+    "wear_taper": 1.9410491638866292
+   },
+   "graded": {
+    "phase": 0.15019386536749998,
+    "stroke_mm": 0.015770355863587496,
+    "p_max_over_mean": 1.7547674973949858,
+    "contact_fraction": 0.9090909090909091,
+    "wear_taper": 1.6823500252230728
+   },
+   "retuned": {
+    "phase": 0.480620369176,
+    "stroke_mm": 0.03844962953408,
+    "p_max_over_mean": 1.4300535876359053,
+    "contact_fraction": 0.9818181818181818,
+    "wear_taper": 1.0811341060455764
+   },
+   "disc_tilt_mm": 0.06447831203167338
+  },
+  {
+   "state": "stop 5",
+   "field": "braking",
+   "disc_C": 344.014993978,
+   "pins_C": 65.3150032362,
+   "plain": {
+    "phase": 0.0,
+    "stroke_mm": 0.0,
+    "p_max_over_mean": 2.0552633959274944,
+    "contact_fraction": 0.8090909090909091,
+    "wear_taper": 2.0091937578819454
+   },
+   "graded": {
+    "phase": 0.22071877022625,
+    "stroke_mm": 0.023175470873756248,
+    "p_max_over_mean": 1.7404941865026695,
+    "contact_fraction": 0.9090909090909091,
+    "wear_taper": 1.6392550111162714
+   },
+   "retuned": {
+    "phase": 0.706300064724,
+    "stroke_mm": 0.05650400517792,
+    "p_max_over_mean": 1.2766977615170914,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.6971620574207751
+   },
+   "disc_tilt_mm": 0.0706776888847479
+  },
+  {
+   "state": "stop 6",
+   "field": "braking",
+   "disc_C": 375.534683077,
+   "pins_C": 76.266504262,
+   "plain": {
+    "phase": 0.0,
+    "stroke_mm": 0.0,
+    "p_max_over_mean": 2.1363906140092093,
+    "contact_fraction": 0.7727272727272727,
+    "wear_taper": 2.0776701384673757
+   },
+   "graded": {
+    "phase": 0.28916565163749997,
+    "stroke_mm": 0.030362393421937497,
+    "p_max_over_mean": 1.736323404300648,
+    "contact_fraction": 0.9090909090909091,
+    "wear_taper": 1.608719242605319
+   },
+   "retuned": {
+    "phase": 0.9253300852399999,
+    "stroke_mm": 0.0740264068192,
+    "p_max_over_mean": 1.1478177011171316,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.3210037848949703
+   },
+   "disc_tilt_mm": 0.07715338738171183
+  },
+  {
+   "state": "stop 7",
+   "field": "braking",
+   "disc_C": 383.720381429,
+   "pins_C": 86.9529163283,
+   "plain": {
+    "phase": 0.0,
+    "stroke_mm": 0.0,
+    "p_max_over_mean": 2.1562545778627005,
+    "contact_fraction": 0.7727272727272727,
+    "wear_taper": 2.0944377009034283
+   },
+   "graded": {
+    "phase": 0.35595572705187506,
+    "stroke_mm": 0.03737535134044688,
+    "p_max_over_mean": 1.661075503441881,
+    "contact_fraction": 0.9272727272727272,
+    "wear_taper": 1.4858789080500374
+   },
+   "retuned": {
+    "phase": 1.0,
+    "stroke_mm": 0.08,
+    "p_max_over_mean": 1.1248689306016748,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.17276895153234262
+   },
+   "disc_tilt_mm": 0.07883513349120404
+  },
+  {
+   "state": "stop 8",
+   "field": "braking",
+   "disc_C": 397.367524887,
+   "pins_C": 96.7183535685,
+   "plain": {
+    "phase": 0.0,
+    "stroke_mm": 0.0,
+    "p_max_over_mean": 2.19002054736593,
+    "contact_fraction": 0.7545454545454545,
+    "wear_taper": 2.122848960029922
+   },
+   "graded": {
+    "phase": 0.41698970980312505,
+    "stroke_mm": 0.04378391952932813,
+    "p_max_over_mean": 1.6104192969689355,
+    "contact_fraction": 0.9363636363636364,
+    "wear_taper": 1.3886057207802822
+   },
+   "retuned": {
+    "phase": 1.0,
+    "stroke_mm": 0.08,
+    "p_max_over_mean": 1.1354659055233491,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.2643641908362818
+   },
+   "disc_tilt_mm": 0.08163892975014703
+  },
+  {
+   "state": "stop 9",
+   "field": "braking",
+   "disc_C": 414.367642132,
+   "pins_C": 105.457393311,
+   "plain": {
+    "phase": 0.0,
+    "stroke_mm": 0.0,
+    "p_max_over_mean": 2.230269093726109,
+    "contact_fraction": 0.7454545454545455,
+    "wear_taper": 2.156736835315351
+   },
+   "graded": {
+    "phase": 0.47160870819375,
+    "stroke_mm": 0.049518914360343745,
+    "p_max_over_mean": 1.5789935422027537,
+    "contact_fraction": 0.9454545454545454,
+    "wear_taper": 1.3179663589404238
+   },
+   "retuned": {
+    "phase": 1.0,
+    "stroke_mm": 0.08,
+    "p_max_over_mean": 1.1784722168676207,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.377511501717981
+   },
+   "disc_tilt_mm": 0.08513159217285948
+  },
+  {
+   "state": "stop 10",
+   "field": "braking",
+   "disc_C": 424.220688064,
+   "pins_C": 113.429126886,
+   "plain": {
+    "phase": 0.0,
+    "stroke_mm": 0.0,
+    "p_max_over_mean": 2.2535882236067075,
+    "contact_fraction": 0.7363636363636363,
+    "wear_taper": 2.1763348113705376
+   },
+   "graded": {
+    "phase": 0.5214320430375,
+    "stroke_mm": 0.0547503645189375,
+    "p_max_over_mean": 1.5341655590451881,
+    "contact_fraction": 0.9545454545454546,
+    "wear_taper": 1.2296106449534177
+   },
+   "retuned": {
+    "phase": 1.0,
+    "stroke_mm": 0.08,
+    "p_max_over_mean": 1.2033898073303835,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.442612034153299
+   },
+   "disc_tilt_mm": 0.08715589369854918
+  },
+  {
+   "state": "cool 600 s",
+   "field": "soak",
+   "disc_C": 189.416913286,
+   "pins_C": 121.498991935,
+   "plain": {
+    "phase": 0.0,
+    "stroke_mm": 0.0,
+    "p_max_over_mean": 1.2753433233155786,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.910542258583826
+   },
+   "graded": {
+    "phase": 0.5718686995937501,
+    "stroke_mm": 0.060046213457343754,
+    "p_max_over_mean": 1.6690633554614205,
+    "contact_fraction": 0.990909090909091,
+    "wear_taper": -1.196704804073499
+   },
+   "retuned": {
+    "phase": 1.0,
+    "stroke_mm": 0.08,
+    "p_max_over_mean": 1.762090797439929,
+    "contact_fraction": 0.9545454545454546,
+    "wear_taper": -1.402732391277728
+   },
+   "disc_tilt_mm": 0.017814872054567565
+  },
+  {
+   "state": "cool 750 s",
+   "field": "soak",
+   "disc_C": 117.642677319,
+   "pins_C": 105.099526436,
+   "plain": {
+    "phase": 0.0,
+    "stroke_mm": 0.0,
+    "p_max_over_mean": 1.1696331773175217,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.6746251887530953
+   },
+   "graded": {
+    "phase": 0.469372040225,
+    "stroke_mm": 0.049284064223624996,
+    "p_max_over_mean": 1.6104830531065792,
+    "contact_fraction": 1.0,
+    "wear_taper": -1.0603542171457732
+   },
+   "retuned": {
+    "phase": 1.0,
+    "stroke_mm": 0.08,
+    "p_max_over_mean": 1.7663151385175808,
+    "contact_fraction": 0.9545454545454546,
+    "wear_taper": -1.4098040224147976
+   },
+   "disc_tilt_mm": 0.010596232251533827
+  }
+ ]
+}

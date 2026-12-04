@@ -157,8 +157,11 @@ each pivot at mid-chord, joined by one link bar. Modelled in SOLIDWORKS
 - open: 650 N at 100 km/h, **11 % less drag than the baseline**, with
   **28 % more cooling air**;
 - shut: 630 N, within 8 N of a shut grille;
-- load on the linkage from the CFD: **3-12 N**, against 290-635 N for the
-  single door;
+- half-open at 20°: **624 N, the drag of a shut grille, with 91 % of the
+  open-grille cooling air**: the cruising sweet spot;
+- load on the linkage from the CFD: **3-29 N**, against 290-635 N for the
+  single door. It peaks half-open, so the spring pack needs a third spring
+  or pivots moved about 1 mm forward;
 - it beats the grille shutter on every drive cycle: 5.8 % against 5.4 % on
   the motorway, and 4.8 % against 0.1 % on a 38 °C day.
 
@@ -181,11 +184,19 @@ towards the edge that loses contact.
 - No sensor, no power, and about 2 g of NiTi per pad.
 - Modelled in SOLIDWORKS: 55 parts, zero clashes.
 
-| Peak / mean pad pressure (ANSYS contact model) | 300 °C | 500 °C |
+| Peak / mean pad pressure (3D ANSYS contact model, two pistons) | 300 °C | 500 °C |
 |---|---|---|
-| Plain pad (outboard) | 1.94 | 2.42, with a third of the face lifted off |
-| One SMA grade | 1.32 | 1.35 |
-| **Graded SMA pins** | **1.14** | **1.15**, full contact |
+| Plain pad (outboard) | 1.83 | 2.25, with a quarter of the face lifted off |
+| **Graded SMA pins** | **1.23** | **1.22**, full contact |
+
+**The catch I found next.** A transient thermal model shows the pins run much
+cooler and slower than I first assumed: over ten hard stops the disc face
+reaches 424 °C but the pins only 113 °C, because the friction material
+insulates them. Pins retuned to those temperatures cut the peak from 2.1-2.25
+to 1.12-1.28 times the mean from the fifth stop on. They do not help the
+first stops from cold, and for a few minutes after a hot run they
+overcorrect. That is the open problem. The build and test plan is in
+[docs/PAD_BUILD.md](docs/PAD_BUILD.md).
 
 **Prior art.** Coning is only compensated with fixed geometry (a tapered disc
 plate, a shaped pad). I found no pad that adapts with temperature. I first
@@ -195,7 +206,8 @@ air inlets are already patented, so I dropped it.
 Details, including the limits, are in [docs/PAD.md](docs/PAD.md).
 
 ![Pad section](pad/Pad_Section.png)
-![Pad pressure](pad/Pad_Pressure.png)
+![Pad 3D contact](pad/Pad_Contact3D.png)
+![Pad through a run of stops](pad/Pad_Duty.png)
 
 ## Limits (read before quoting numbers)
 
@@ -232,7 +244,7 @@ Arduino (Uno), C++, gmsh and Python.
 | `electronics/` | KiCad shield: schematic and PCB generators, Gerbers, BOM |
 | `firmware/` | Arduino firmware, lap-profile generator, digital twin and test campaign |
 | `ev/` | EV grille-shutter re-target: sizing, half-car CFD, drive-cycle model, shutter CAD |
-| `pad/` | Self-compensating pad: disc coning and pad contact models (MAPDL), pad CAD, figures |
+| `pad/` | Self-compensating pad: disc coning, 2D and 3D pad contact, transient thermal, duty-cycle and pin sizing models (MAPDL), pad CAD, figures |
 | `cad/`, `cfd/`, `fea/`, `bench/`, `report/` | Models, plots and result JSON |
 
 Solver case and data files (several GB) are not included. Re-running needs

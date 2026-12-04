@@ -28,13 +28,13 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cfd")
 CASE = os.environ.get("CASE") or ("Open" if os.environ.get("SHUTTER", "open").lower() == "open" else "Closed")
 OPEN = CASE != "Closed"
 EXIT = {"Open": "down", "Closed": "down", "ExitClosed": "shut", "ExitRear": "rear", "ExitCascade": "cascade",
-        "CascadeShut": "cascade_shut"}[CASE]
+        "CascadeShut": "cascade_shut", "Cascade20": "cascade"}[CASE]
 # ExitCascade: the chute of ExitRear with six pressure-balanced slats across its floor opening, open at 40 deg
 SLAT_N, SLAT_C, SLAT_T, SLAT_X0, SLAT_Y = 6, 39.0, 4.0, 623.0, 152.0
 # CascadeShut: the same slats lying flat in the floor opening, SLAT_GAP apart (the seal leakage of a real valve)
 SLAT_GAP = float(os.environ.get("SLAT_GAP", "3.0"))
 SLAT_RECESS = 2.0           # shut slats sit 2 mm inside the opening: y 152-156, pivot height 154
-SLAT_ANG = 0.0 if EXIT == "cascade_shut" else 40.0
+SLAT_ANG = 0.0 if EXIT == "cascade_shut" else (20.0 if CASE == "Cascade20" else 40.0)   # Cascade20: part-open
 NAME = f"EV_Front_{CASE}"
 EXIT_ANGLE = 40.0
 MM = 1e-3

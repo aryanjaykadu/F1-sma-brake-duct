@@ -88,8 +88,8 @@ fast.
 | Is it legal in F1? | No: moving aerodynamic parts are banned |
 | Can it be tested? | A bench rig, its electronics, firmware and a digital twin are designed; the twin predicts the rig reproduces the car behaviour |
 | Where does the idea pay off? | An EV grille shutter: closing it cuts drag 14.5 % on a simple CFD car; on a real car about 3-5 % less battery energy, with no motor or wiring |
-| What is new? | An SMA valve at the radiator exit instead of the grille: shut-grille drag with 42 % more cooling air than an open grille (CFD); built as a pressure-balanced slat cascade with a 3-12 N linkage load |
-| What is new for the brake itself? | A pad with graded SMA pins that tilts with the coning disc: full contact from 150 to 500 °C, peak pressure 1.11-1.16x the mean against up to 2.42x for a plain pad (ANSYS) |
+| What is new? | An SMA valve at the radiator exit instead of the grille: shut-grille drag with 42 % more cooling air than an open grille (CFD); built as a pressure-balanced slat cascade (3-29 N linkage load); half-open it cools with no drag penalty |
+| What is new for the brake itself? | A pad with SMA pins that tilts with the coning disc. In 3D ANSYS it holds full contact at 1.22-1.26x the mean against 2.2x for a plain pad. Through a real run of stops it helps from the fifth stop on, but overcorrects for a few minutes after (open problem) |
 
 ## 4. Tools used and why
 
@@ -413,6 +413,7 @@ exit:
 | **Exit valve open (single door)** | **620 N** | **1.35 kg/s** |
 | **Exit valve open (six-slat cascade)** | **650 N** | **1.21 kg/s** |
 | **Exit valve shut (six-slat cascade, 3 mm gaps)** | **630 N** | **0.29 kg/s** |
+| **Exit valve half-open (cascade at 20°)** | **624 N** | **0.87 kg/s** |
 
 **Results:**
 * **Speed:** the same pattern holds at 130 km/h (1041 N against 1051 N
@@ -429,8 +430,11 @@ exit:
 * A single door is pushed open by about ten times the spring force at
   speed. The buildable version is a pressure-balanced six-slat cascade
   (zero CAD clashes shut and open), solved both open and shut. The CFD
-  puts its linkage load at 3-12 N, against 290-635 N for the door, and
-  shut it is within 8 N of a shut grille. It gives up some of the door's
+  puts its linkage load at 3-29 N, against 290-635 N for the door. Shut,
+  it is within 8 N of a shut grille. Half-open at 20° it has shut-grille
+  drag with 91 % of the open-grille cooling air, but that is also where the
+  linkage load peaks (17-29 N, closing). The spring pack needs a third
+  spring, or the pivots must move about 1 mm forward. It gives up some of the door's
   gain but beats the grille shutter everywhere: motorway 5.8 % against
   5.4 %, and on the 38 °C day 4.8 % against 0.1 %.
 * Staged alloys, with louver pairs switching 4 °C apart, were tried and were
@@ -468,11 +472,23 @@ plate, with the NiTi share graded across the radius.
 * A self-adjusting disc was checked first and dropped, because
   temperature-controlled disc air inlets are already patented.
 
+**Checks added after the first result:**
+* **3D contact model** (two pistons, the full 52° pad): it confirms the 2D result. Plain pads peak at
+  2.2 times the mean at 500 °C with a quarter of the face off the disc. Graded pins hold 1.22-1.26 times the
+  mean in full contact.
+* **Transient thermal model:** the pins run much cooler and slower than assumed. Over ten hard stops the disc
+  face reaches 424 °C but the pins only 113 °C, and they stay hot for minutes after.
+  * Pins retuned to those temperatures cut the peak from 2.1-2.25 to 1.12-1.28 times the mean from the
+    fifth stop on.
+  * They do not help the first stops from cold.
+  * For a few minutes after a hot run they overcorrect (1.76 against 1.28 for a plain pad).
+* **Pin sizing:** no pin layout resets on an ordinary stop and also survives a panic stop. Two-way trained
+  NiTi is the fix.
+
 **Honest gaps:**
-* The contact model is a 2D section, with prescribed temperatures.
+* The overcorrection after a hot run is not solved yet.
 * Graded NiTi is research-grade.
-* The pins reset only on a firm cold stop.
-* Nothing is built yet.
+* Nothing is built yet. The build and test plan is in [PAD_BUILD.md](PAD_BUILD.md).
 
 Full details are in [PAD.md](PAD.md).
 
@@ -527,16 +543,15 @@ total cooling drag is written `κ ṁ V`, with κ found by CFD.
 4. Re-target the concept where it is legal and useful (started: the EV
    grille shutter in section 5.10 and the exit valve in 5.11). Next for
    it:
-   * part-open CFD of the slat cascade, a centred rear-slat pivot, and a
-     measured linkage load;
+   * a measured linkage load on the slat cascade;
    * a production-shaped exit as the baseline;
    * a coolant-sleeve bench test;
    * sourcing a 35 / 40 °C NiTi grade.
 5. Self-compensating pad (section 5.12):
-   * a 3D thermal-structural pad and caliper model;
-   * a sample of graded or single-grade NiTi pins;
-   * a dynamometer test against a plain pad, measuring taper wear and disc
-     thickness variation.
+   * fix the overcorrection after a hot run: a more conductive underlayer, a
+     smaller stroke, or two-way pins;
+   * a sample of single-grade and two-way NiTi pins (stage A of PAD_BUILD.md);
+   * a dynamometer test against a plain pad (stage D).
 
 ## 9. Repository map
 
@@ -550,7 +565,7 @@ total cooling drag is written `κ ṁ V`, with κ found by CFD.
 | `rig_cad.py`, `electronics/`, `firmware/` | Bench rig CAD, shield PCB, firmware, digital twin |
 | `product_*.py` | Product CAD, animation, drawing, product sheet |
 | `ev/` | EV re-target: sizing, half-car CFD, drive-cycle model, grille-shutter and exit-valve CAD |
-| `pad/` | Self-compensating pad: disc coning and pad contact models (MAPDL), pad CAD, figures |
+| `pad/` | Self-compensating pad: disc coning, 2D and 3D pad contact, transient thermal, duty-cycle and pin sizing models (MAPDL), pad CAD, figures |
 | `cad/`, `cfd/`, `fea/`, `bench/`, `report/` | Models, plots, result files, PDFs |
 | `docs/` | This guidebook, detailed results, rig and product notes |
 
