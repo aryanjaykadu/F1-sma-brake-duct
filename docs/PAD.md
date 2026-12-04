@@ -17,9 +17,15 @@ the pad in full contact from 150 to 500 °C. The peak pressure falls from
 A transient thermal model then showed the pins run much cooler and slower than
 assumed (section 6). Through a real run of ten hard stops, pins retuned to those
 temperatures cut the peak pressure from 2.1-2.25 to 1.12-1.28 times the mean
-from the fifth stop on. They give no help on the first stops from cold, and
-overcorrect for a few minutes after the run. That is the main open problem.
-There is no sensor, no power and no extra moving part beyond the pins.
+from the fifth stop on. They give no help on the first stops from cold.
+
+On their own, the pins overcorrect for a few minutes after a run: a light stop
+then loads the pad edge up to 4.2 times the mean. Setting each pin stack on a
+pair of small disc springs fixes this (section 7). The springs go flat at 2 MPa,
+so a light stop floats the pad on them and a hard stop is set by the pins. Over
+the whole run the worst case falls to 1.61 times the mean, against 2.61 for a
+plain pad. There is no sensor, no power and no extra moving part beyond the pins
+and springs.
 
 ## 1. The problem: coning
 
@@ -260,10 +266,13 @@ temperatures, on the outboard pad:
 | Stop 5 | 0.071 mm | 2.06 (81 %) | 1.74 | **1.28** (100 %) |
 | Stop 7 | 0.079 mm | 2.16 (77 %) | 1.66 | **1.12** |
 | Stop 10 | 0.087 mm | 2.25 (74 %) | 1.53 | **1.20** |
-| Light stop 3 min after the run | 0.018 mm | 1.28 | 1.67 | 1.76 (95 %) |
-| Light stop 5 min after the run | 0.011 mm | 1.17 | 1.61 | 1.77 (95 %) |
+| Stop 3 min after the run | 0.018 mm | 1.28 | 1.67 | 1.98 (86 %) |
+| Stop 5 min after the run | 0.011 mm | 1.17 | 1.61 | 2.09 (81 %) |
 
-Values are peak / mean pressure.
+Values are peak / mean pressure, all at 4 MPa. An earlier version of this table gave 1.76 for the last two
+rows. The contact solver then could not pull the piston back far enough for an overcorrected pad, so those
+cases were solved at the wrong clamp force. The solver now starts the piston behind the pin stroke and checks
+the force, and every case here is within 0.5 % of its target.
 
 ![Pad through a run of stops](../pad/Pad_Duty.png)
 
@@ -274,18 +283,90 @@ Values are peak / mean pressure.
   the fifth stop on they hold 1.12-1.28 times the mean in full contact, against 2.06-2.25 for the plain pad.
   They do nothing for the first two stops from cold.
 * **Retuned pins overcorrect while the disc cools.** For several minutes after a hot run the pins are still
-  hot while the disc has nearly flattened. A stop then sees 1.76 times the mean, worse than the plain pad's
-  1.28.
+  hot while the disc has nearly flattened. A stop then sees 1.98-2.09 times the mean, worse than the plain
+  pad's 1.17-1.28. Section 7 shows it is worse still in the light stops that usually follow a hot run, and
+  fixes it.
 
 So the pad helps in sustained hard use: track sessions, mountain descents, towing. It does not help a
-single emergency stop from cold, and it needs the overcorrection after a run fixing. Ways to fix it, left as
-next steps:
-* a thinner or more conductive underlayer between the friction material and the backing plate, so the pins
-  follow the disc faster;
-* a smaller stroke, set for the average of the hot run and the cool-down;
-* two-way pins (section 7), which also give a faster return.
+single emergency stop from cold.
 
-## 7. Pin sizing and reset (`pad/pad_pins.py`)
+## 7. Fixing the overcorrection (`pad/pad_light.py`, `pad/pad_fix.py`, `pad/pad_springfix.py`)
+
+**Why the pins cannot get it right.** The disc's coning depends on how hard it is being braked, not only on
+its temperature. During a hard stop the heat goes in at the friction face, so the face is much hotter than
+the vanes and the cheek bends. After the stop the heat spreads through the disc and the bend relaxes. At the
+same 330 °C surface the disc tilts 0.068 mm across the pad at the peak of a stop, but only 0.031 mm when
+soaked. The pins follow a slow average temperature, so no choice of alloy can match both.
+
+**Light stops are the problem.** After a hot run the next stops are usually light: a lap's slow corners, the
+pit lane, traffic. At 1 MPa the pad is barely compressed and cannot soak up a mismatch. On the soaked disc at
+200 °C (`pad/pad_light.py`, peak / mean pressure):
+
+| Pin stroke | 0 | 0.02 mm | 0.045 mm | 0.08 mm |
+|---|---|---|---|---|
+| 1 MPa | 2.15 | 1.11 | 2.52 | 3.87 (43 % touching) |
+| 4 MPa | 1.29 | 1.06 | 1.41 | 1.97 |
+
+Across all cases the peak / mean pressure falls on one curve of the mismatch, disc tilt minus pin stroke, for
+each pad pressure.
+
+**Faster heat paths do not fix it** (`pad/pad_fix.py`). The thermal model was rerun with copper studs through
+the friction material plus an insulating shim, and with copper probe rods that carry disc heat straight to
+the pins. Both make the pins follow the disc faster: the probes put the pins at 187 °C by the tenth stop
+instead of 113 °C. A search over As, Af and stroke for each construction then minimised the worst case over
+the run and the cool-down. In every construction the best alloy was one whose stroke hardly changes, a fixed
+taper, so the pins gave almost nothing. (The search used a fit to the earlier, faulty cool-down values, so its
+numbers are not quoted; the reason it fails does not depend on them.) A faster pin still sees temperature,
+not braking power.
+
+**The fix: a second signal from brake pressure.** Each pin stack sits on a pair of nested disc springs that
+are soft until they go flat at 2 MPa of pad pressure, after 0.15 mm of travel:
+* **Light stop:** the springs are soft. The pad floats on them and follows the disc whatever the pins do.
+* **Hard stop:** the springs are flat and solid. The pins set the tilt, as before.
+
+In the ANSYS contact model the springs are a 1 mm soft layer between the backing plate and the pins, with a
+contact stop (CONTA172/TARGE169) that closes after the spring travel. The run of section 6 was then solved
+with a cold stop, the ten hard stops at 4 MPa, light stops at 1 MPa every minute of the cool-down, and two
+2 MPa stops where the springs are just going flat:
+
+| Pad | Worst | Mean | Worst hard stop | Light stops after the run |
+|---|---|---|---|---|
+| Plain | 2.61 | 1.95 | 2.25 | 1.76-2.61 |
+| Plain + springs | 2.06 | 1.55 | 2.06 | 1.09-1.13 |
+| SMA pins (As 30 / Af 80 °C, 0.08 mm) | 4.17 | 2.17 | 1.62 | 3.51-4.17 |
+| **SMA pins + springs, 0.15 mm travel** | **1.61** | **1.32** | **1.61** | **1.25-1.31** |
+| SMA pins + springs, 0.08 mm travel | 1.86 | 1.41 | 1.61 | 1.43-1.55 |
+
+Values are peak / mean pressure on the outboard pad; every case is within 2 % of its target clamp force.
+
+![Spring fix through a run](../pad/Pad_SpringFix.png)
+
+**What it shows:**
+* The springs remove the overcorrection. In the light stops after the run the pad with springs holds
+  1.25-1.31 times the mean, against 3.51-4.17 without springs and 1.76-2.61 for a plain pad.
+* The hard stops are unchanged: from the fifth stop on, 1.13-1.28 in full contact.
+* At 2 MPa, where the springs are just flat, the pad gives 1.50-1.57, level with the plain pad's 1.46-1.70.
+* The pad with springs is never much worse than a plain pad, and is usually far better. The first two or
+  three hard stops from cold (1.52-1.61) are still weak, because the pins have not warmed yet.
+* Springs alone help light stops too, but leave the hard stops at 2.06.
+* Shorter spring travel (0.08 mm) saves pedal travel but lets part of the overcorrection through.
+
+**Hardware.** At 2 MPa each of the 25 pin stacks carries 549 N. Two nested disc springs,
+8 × 4.2 × 0.45 mm with 0.15 mm free cone height, go flat at about 570 N (Almen-Laszlo). Their inner-edge
+stress when flat is about 2200 MPa, inside the usual static limit for disc springs. The pins and springs
+reach about 125-200 °C, so the springs should be a heat-resistant spring steel such as 17-7PH rather than
+51CrV4. The carrier grows by about 1 mm.
+
+**Cost: pedal travel.** Every pad face moves 0.15 mm further before the springs go flat. With 4-piston
+front calipers (Ø38 + Ø42 mm pairs), a Ø22.2 mm master cylinder and a 3.5:1 pedal, that is about 14 mm of
+extra pedal travel at the front, or 7 mm with 0.08 mm springs. It is soft travel at the top of the pedal,
+before the firm part. It would need checking with drivers, and may suit a race car better with a smaller
+spring travel and a fast-reacting alloy.
+
+**Effect on the pins.** The springs are in series with the pins, so they change neither the pin stress in a
+hard stop nor the 3 MPa needed to reset them (section 8). The thermal path is unchanged.
+
+## 8. Pin sizing and reset (`pad/pad_pins.py`)
 
 The 25 pins carry the whole clamp load, so their total area sets their stress. Two needs pull opposite ways:
 * **Hot hold.** Stress raises the temperature NiTi needs to recover, by about 1 K per 6.5 MPa
@@ -312,7 +393,7 @@ A spring per pin is no answer: it would need 850 N per Ø3 pin. Two practical wa
 * **Specify the alloy lower.** At 4 MPa the design's pins recover 24 K higher than their unloaded
   transformation temperatures, so the alloy must be specified that much lower.
 
-## 8. Limits
+## 9. Limits
 
 * **Caliper not modelled.** The 3D model (section 5) has rigid pistons. Caliper and finger deflection, and
   the leading-to-trailing taper from friction drag, are not modelled.
@@ -320,12 +401,17 @@ A spring per pin is no answer: it would need 850 N per Ø3 pin. Two practical wa
   one duty, not a measurement. The friction material's conductivity (1.5 W/m K) sets the lag and varies
   between compounds.
 * **Simple SMA model.** The NiTi is modelled as a recovered strain switched by temperature. Partial recovery
-  under load and hysteresis are left out. The stress shift is estimated (section 7), not modelled in the
+  under load and hysteresis are left out. The stress shift is estimated (section 8), not modelled in the
   contact runs.
 * **Reset needs a firm stop.** One-way pins are reset only by a firm cold application of about 3 MPa
-  (section 7). Two-way pins avoid this at the cost of a thicker carrier.
+  (section 8). Two-way pins avoid this at the cost of a thicker carrier.
 * **Graded NiTi is research-grade.** Functionally graded NiTi has been made in research, but it is not a
   catalogue part. The retuned pad of section 6 could use one catalogue grade.
+* **Springs modelled as a smeared layer.** The disc springs of section 7 are a uniform soft layer with a hard
+  stop, not 25 separate springs, and their hysteresis and friction are left out. Their fatigue life, being
+  pressed flat in every hard stop, is not checked. The extra pedal travel is estimated, not measured.
+* **First stops from cold.** Neither the pins nor the springs help the first two or three hard stops from
+  cold (1.52-1.61 times the mean).
 * **Simple wear model.** Wear is pressure times speed. Real pad wear also depends on temperature.
 * **Pressure-dependent effects not modelled.** The friction material is linear, and the friction
   coefficient is not modelled.

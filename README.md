@@ -194,8 +194,23 @@ cooler and slower than I first assumed: over ten hard stops the disc face
 reaches 424 °C but the pins only 113 °C, because the friction material
 insulates them. Pins retuned to those temperatures cut the peak from 2.1-2.25
 to 1.12-1.28 times the mean from the fifth stop on. They do not help the
-first stops from cold, and for a few minutes after a hot run they
-overcorrect. That is the open problem. The build and test plan is in
+first stops from cold, and after a hot run they overcorrect.
+
+**Fixing the overcorrection.** The disc's coning depends on how hard it is
+being braked, not only on its temperature, so no pin alloy can match both a
+hard stop and a soaked disc. The worst case is a light stop after a hot run:
+up to 4.2 times the mean. The fix is a second signal from brake pressure. Each
+pin stack sits on two small nested disc springs that go flat at 2 MPa. In a
+light stop the pad floats on the springs; in a hard stop the pins set the tilt.
+
+| Peak / mean, cold stop + 10 hard stops + cool-down (ANSYS) | Worst | Light stops after the run |
+|---|---|---|
+| Plain pad | 2.61 | 1.76-2.61 |
+| SMA pins alone | 4.17 | 3.51-4.17 |
+| **SMA pins on disc springs** | **1.61** | **1.25-1.31** |
+
+The cost is about 14 mm of extra soft pedal travel, and the first two or three
+stops from cold are still not helped. The build and test plan is in
 [docs/PAD_BUILD.md](docs/PAD_BUILD.md).
 
 **Prior art.** Coning is only compensated with fixed geometry (a tapered disc

@@ -130,7 +130,7 @@ def build(m, r_prof, s_prof, stroke, ph, thick_inner, flip):
     return pist
 
 
-def solve(m, pist, target):
+def solve(m, pist, target, stroke_push=0.0):
     m.slashsolu()
     m.antype("STATIC")
     m.nlgeom("OFF")
@@ -161,13 +161,15 @@ def solve(m, pist, target):
         m.finish()
         return fz
 
-    d0, d1 = 20e-6, 80e-6
+    d0, d1 = 20e-6 - stroke_push, 80e-6 - stroke_push       # the pins' own push may need the piston to back off
     f0, f1 = run(d0), run(d1)
-    for _ in range(8):
+    for _ in range(14):
         if abs(f1 - target) < 0.005 * target:
             break
-        d0, f0, d1 = d1, f1, d1 + (target - f1) * (d1 - d0) / (f1 - f0 if f1 != f0 else 1.0)
-        d1 = max(d1, 1e-6)
+        if f1 <= 1e-9 * target or f1 == f0:
+            d0, f0, d1 = d1, f1, d1 + 30e-6           # no contact yet: step the piston forward
+        else:
+            d0, f0, d1 = d1, f1, d1 + (target - f1) * (d1 - d0) / (f1 - f0)
         f1 = run(d1)
     m.post1()
     m.set("LAST")
@@ -222,7 +224,7 @@ def main():
                     for attempt in range(2):
                         pist = build(m, r_p, s_p, stroke, ph, thick_inner, flip)
                         try:
-                            p, r, th, f = solve(m, pist, pc.P_MEAN * A_PAD * MM * MM)
+                            p, r, th, f = solve(m, pist, pc.P_MEAN * A_PAD * MM * MM, stroke * ph * MM)
                             if f > 0.5 * pc.P_MEAN * A_PAD * MM * MM:
                                 break
                         except Exception as exc:  # noqa: BLE001

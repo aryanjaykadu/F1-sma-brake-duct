@@ -89,7 +89,7 @@ fast.
 | Can it be tested? | A bench rig, its electronics, firmware and a digital twin are designed; the twin predicts the rig reproduces the car behaviour |
 | Where does the idea pay off? | An EV grille shutter: closing it cuts drag 14.5 % on a simple CFD car; on a real car about 3-5 % less battery energy, with no motor or wiring |
 | What is new? | An SMA valve at the radiator exit instead of the grille: shut-grille drag with 42 % more cooling air than an open grille (CFD); built as a pressure-balanced slat cascade (3-29 N linkage load); half-open it cools with no drag penalty |
-| What is new for the brake itself? | A pad with SMA pins that tilts with the coning disc. In 3D ANSYS it holds full contact at 1.22-1.26x the mean against 2.2x for a plain pad. Through a real run of stops it helps from the fifth stop on, but overcorrects for a few minutes after (open problem) |
+| What is new for the brake itself? | A pad with SMA pins that tilts with the coning disc. In 3D ANSYS it holds full contact at 1.22-1.26x the mean against 2.2x for a plain pad. Through a real run of stops it helps from the fifth stop on. Pins alone overcorrect after a hot run; small disc springs under the pins fix that, for a worst case of 1.61x against 2.61x for a plain pad |
 
 ## 4. Tools used and why
 
@@ -481,12 +481,20 @@ plate, with the NiTi share graded across the radius.
   * Pins retuned to those temperatures cut the peak from 2.1-2.25 to 1.12-1.28 times the mean from the
     fifth stop on.
   * They do not help the first stops from cold.
-  * For a few minutes after a hot run they overcorrect (1.76 against 1.28 for a plain pad).
+  * On their own they overcorrect after a hot run, worst in the light stops that follow: up to 4.2 times
+    the mean.
+* **Overcorrection fixed with disc springs:** the disc's coning depends on braking power as well as
+  temperature, so no pin alloy can match both a hard stop and a soaked disc. Each pin stack now sits on two
+  nested disc springs that go flat at 2 MPa. In a light stop the pad floats on the springs; in a hard stop the
+  pins set the tilt. Over a cold stop, ten hard stops and the cool-down the worst case is 1.61 times the mean
+  (light stops 1.25-1.31), against 2.61 for a plain pad. The cost is about 14 mm of extra soft pedal travel.
+  The same check found and fixed a contact-solver fault that had understated the overcorrection.
 * **Pin sizing:** no pin layout resets on an ordinary stop and also survives a panic stop. Two-way trained
   NiTi is the fix.
 
 **Honest gaps:**
-* The overcorrection after a hot run is not solved yet.
+* The first two or three hard stops from cold are still not helped (1.52-1.61).
+* The disc springs are modelled as a smeared layer, and their fatigue and the pedal feel are not checked.
 * Graded NiTi is research-grade.
 * Nothing is built yet. The build and test plan is in [PAD_BUILD.md](PAD_BUILD.md).
 
@@ -548,8 +556,7 @@ total cooling drag is written `κ ṁ V`, with κ found by CFD.
    * a coolant-sleeve bench test;
    * sourcing a 35 / 40 °C NiTi grade.
 5. Self-compensating pad (section 5.12):
-   * fix the overcorrection after a hot run: a more conductive underlayer, a
-     smaller stroke, or two-way pins;
+   * a static test of the spring-mounted pin stack on a wedge platen at 1 and 4 MPa (stage B);
    * a sample of single-grade and two-way NiTi pins (stage A of PAD_BUILD.md);
    * a dynamometer test against a plain pad (stage D).
 

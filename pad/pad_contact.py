@@ -38,6 +38,14 @@ AS, AF = 90.0, 120.0
 EPS_MAX = 0.03
 STROKES = [float(s) for s in os.environ.get("STROKES", "0,0.03,0.05,0.07,0.09,0.11").split(",")]
 DISC_T = (20.0, 150.0, 300.0, 500.0)
+# Two-stage pin support (optional): each pin stack sits on a small disc spring that is soft until it goes flat at
+# SPRING_P [MPa] of pad pressure after SPRING_D [mm] of travel, then nearly rigid. Light stops float the pad on the
+# springs; hard stops flatten them and the pins set the tilt. Modelled as a 1 mm layer between the backing plate
+# and the NiTi: a soft linear layer (the springs) plus a contact stop between the backing plate and the NiTi that
+# closes after SPRING_D of compression (the springs flat). SPRING_P = 0: no springs.
+SPRING_P = float(os.environ.get("SPRING_P", "0"))
+SPRING_D = float(os.environ.get("SPRING_D", "0.15"))
+T_SPRING = 1.0
 
 
 def shim_temp(t_disc):
@@ -77,8 +85,9 @@ def solve_case(m, r_prof, s_prof, stroke, ph, thick_at_inner):
     m.et(2, "CONTA172")
     m.et(3, "TARGE169")
     m.r(2)
+    y_ni = Y_BP + (T_SPRING if SPRING_P > 0 else 0.0)  # bottom of the NiTi layer
     mats = {1: (E_FM, 0.25, 0.0), 2: (E_ST, 0.29, 0.0), 3: (E_ST, 0.29, 0.0) if stroke == 0 else
-            (EM + ph * (EA - EM), 0.33, stroke / (Y_SH - Y_BP))}
+            (EM + ph * (EA - EM), 0.33, stroke / (Y_SH - y_ni))}
     for k, (e, nu, ay) in mats.items():
         m.mp("EX", k, e)
         m.mp("PRXY", k, nu)
@@ -86,7 +95,16 @@ def solve_case(m, r_prof, s_prof, stroke, ph, thick_at_inner):
         m.mp("ALPY", k, ay)
         m.mp("ALPZ", k, 0.0)
         m.mp("REFT", k, 0.0)
-    layers = [(0.0, Y_FM, 1), (Y_FM, Y_BP, 2), (Y_BP, Y_SH, 3)]
+    layers = [(0.0, Y_FM, 1), (Y_FM, Y_BP, 2), (y_ni, Y_SH, 3)]
+    if SPRING_P > 0:
+        eps1 = SPRING_D / T_SPRING                  # strain at which the springs go flat
+        e_soft = SPRING_P * 1e6 / eps1
+        m.mp("EX", 4, e_soft)
+        m.mp("PRXY", 4, 0.0)                        # separate springs: no lateral coupling through Poisson
+        for a in ("ALPX", "ALPY", "ALPZ"):
+            m.mp(a, 4, 0.0)
+        m.mp("REFT", 4, 0.0)
+        layers.append((Y_BP, y_ni, 4))
     for y0, y1, _ in layers:
         m.rectng(R0 * MM, R1 * MM, y0 * MM, y1 * MM)
     m.aglue("ALL")
@@ -97,6 +115,22 @@ def solve_case(m, r_prof, s_prof, stroke, ph, thick_at_inner):
         m.type(1)
         m.amesh("ALL")
     m.allsel()
+    if SPRING_P > 0:
+        # the stop: backing-plate top (contact) against the NiTi bottom (target), 1 mm apart, closing after
+        # SPRING_D of spring compression (contact offset)
+        m.et(4, "CONTA172")
+        m.et(5, "TARGE169")
+        m.r(3)
+        m.rmodif(3, 6, 3.0 * MM)                     # pinball wider than the 1 mm gap
+        m.rmodif(3, 10, (T_SPRING - SPRING_D) * MM)  # offset: the gap left is the spring travel
+        for y, mat, et in ((Y_BP, 2, 4), (y_ni, 3, 5)):
+            m.lsel("S", "LOC", "Y", y * MM)
+            m.nsll("S", 1)
+            m.esel("S", "MAT", "", mat)
+            m.type(et)
+            m.real(3)
+            m.esurf()
+            m.allsel()
     # contact on the friction face
     m.lsel("S", "LOC", "Y", 0.0)
     m.nsll("S", 1)
@@ -157,16 +191,23 @@ def solve_case(m, r_prof, s_prof, stroke, ph, thick_at_inner):
         m.fsum()
         fy = abs(m.get_value("FSUM", 0, "ITEM", "FY"))
         m.allsel()
+        if os.environ.get("CONTACT_DEBUG"):
+            print(f"    d {d * 1e6:8.2f} um  force {fy:10.1f}", flush=True)
         return fy
 
     target = P_MEAN * (R1 - R0) * MM                # per metre of pad length
-    d0, d1 = 20e-6, 80e-6
+    # start below the pins' own push: recovered pins already press the pad into the disc, so the piston may
+    # have to back off (negative d) to reach the target force
+    d0 = 20e-6 - stroke * ph * MM                  # stroke is in mm, d in m
+    d1 = d0 + 60e-6
     f0, f1 = run(d0), run(d1)
-    for _ in range(8):
+    for _ in range(14):
         if abs(f1 - target) < 0.005 * target:
             break
-        d0, f0, d1 = d1, f1, d1 + (target - f1) * (d1 - d0) / (f1 - f0 if f1 != f0 else 1.0)
-        d1 = max(d1, 1e-6)
+        if f1 <= 1e-9 * target or f1 == f0:
+            d0, f0, d1 = d1, f1, d1 + 30e-6           # no contact yet: step the piston forward
+        else:
+            d0, f0, d1 = d1, f1, d1 + (target - f1) * (d1 - d0) / (f1 - f0)
         f1 = run(d1)
     # contact pressure along the face
     m.esel("S", "TYPE", "", 2)

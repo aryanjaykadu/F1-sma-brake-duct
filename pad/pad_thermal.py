@@ -44,12 +44,66 @@ H_FACE, H_VANE = 60.0, 150.0                             # disc face (incl. radi
 H_CLAMP, H_GAP = 2.0e4, 300.0                            # pad-disc conductance clamped / between stops
 H_PISTON, T_CALIPER = 150.0, 60.0                        # piston crown to the caliper body
 H_EDGE = 60.0 * 360.0 * W_PAD / (2 * 6864.0)             # pad edges (360 mm perimeter) folded onto the strip sides
-LAYERS = [  # name, y0, y1 [mm], k [W/m K], rho [kg/m3], c [J/kg K]
-    ("friction", 0.0, 10.0, 1.5, 2400.0, 1000.0),
-    ("backing", 10.0, 15.5, 45.0, 7850.0, 470.0),
-    ("carrier", 15.5, 19.0, 16.0, 7900.0, 500.0),
-    ("piston", 19.0, 25.0, 45.0, 7850.0, 470.0),
-]
+# Variants (environment), used to look for a faster heat path to the pins:
+#   FM       friction material left [mm] (10 new, down to ~3 worn)
+#   STUD_K   conductivity of the friction layer where copper studs run through it, homogenised [W/m K]
+#            (5 % copper by area: 0.95 x 1.5 + 0.05 x 390 = 21); 0 = no studs
+#   STUD_GAP plain friction material kept between the stud tips and the disc [mm]
+#   INSUL    insulating shim between the carrier and the piston [mm], k 0.5 (keeps the brake fluid cool)
+#   TAG      output name: out/thermal_<TAG>.json (no TAG: out/thermal.json and the figure)
+FM = float(os.environ.get("FM", "10"))
+STUD_K = float(os.environ.get("STUD_K", "0"))
+STUD_GAP = float(os.environ.get("STUD_GAP", "2"))
+INSUL = float(os.environ.get("INSUL", "0"))
+TAG = os.environ.get("TAG", "")
+#   PROBE_D  thermal probe pins: each NiTi pin sits on a copper-alloy rod (CuCrZr) whose tip is PROBE_D mm under
+#            the friction face, in an insulating sleeve through the friction material and backing plate, so the
+#            pin reads the near-face temperature instead of the backing plate's; 0 = none. Modelled as a narrow
+#            third strip, insulated at its sides (an ideal sleeve).
+PROBE_D = float(os.environ.get("PROBE_D", "0"))
+W_PROBE = 0.05                                           # mm: the probe draws a negligible share of the disc heat
+PROBE_X0 = 25.0                                          # mm, beside the pad strip
+
+
+def stack():
+    """Layers from the disc face up: name, y0, y1 [mm], k [W/m K], rho [kg/m3], c [J/kg K]."""
+    ls, y = [], 0.0
+    if STUD_K > 0:
+        ls.append(("friction", 0.0, STUD_GAP, 1.5, 2400.0, 1000.0))
+        ls.append(("friction_studs", STUD_GAP, FM, STUD_K, 2500.0, 990.0))
+    else:
+        ls.append(("friction", 0.0, FM, 1.5, 2400.0, 1000.0))
+    y = FM
+    for name, t, k, r, c in (("backing", 5.5, 45.0, 7850.0, 470.0), ("carrier", 3.5, 16.0, 7900.0, 500.0),
+                             ("insulator", INSUL, 0.5, 2700.0, 900.0), ("piston", 6.0, 45.0, 7850.0, 470.0)):
+        if t > 0:
+            ls.append((name, y, y + t, k, r, c))
+            y += t
+    return ls
+
+
+LAYERS = stack()
+
+
+def probe_stack():
+    if PROBE_D <= 0:
+        return []
+    ls = [("probe_friction", 0.0, PROBE_D, 1.5, 2400.0, 1000.0),
+          ("probe_rod", PROBE_D, FM + 5.5, 320.0, 8900.0, 385.0),
+          ("probe_niti", FM + 5.5, FM + 9.0, 18.0, 6450.0, 837.0)]
+    y = FM + 9.0
+    for name, t, k, r, c in (("probe_insulator", INSUL, 0.5, 2700.0, 900.0), ("probe_piston", 6.0, 45.0, 7850.0, 470.0)):
+        if t > 0:
+            ls.append((name, y, y + t, k, r, c))
+            y += t
+    return ls
+
+
+PROBE = probe_stack()
+Y_TOP = LAYERS[-1][2]
+Y_BACK = FM + 2.75
+Y_PINS = FM + 5.5 + 1.75
+Y_PISTON = FM + 9.0 + INSUL
 IRON = (50.0, 7200.0, 500.0)
 
 
@@ -85,7 +139,7 @@ def build(m):
     m.et(2, "SURF151")
     m.keyopt(2, 5, 1)                                    # extra node: bulk temperature from the disc face
     m.keyopt(2, 8, 2)                                    # convection on (film coefficient at the surface temperature)
-    mats = [IRON] + [(k, r, c) for _, _, _, k, r, c in LAYERS]
+    mats = [IRON] + [(k, r, c) for _, _, _, k, r, c in LAYERS] + [(k, r, c) for _, _, _, k, r, c in PROBE]
     for i, (k, r, c) in enumerate(mats, start=1):
         m.mp("KXX", i, k)
         m.mp("DENS", i, r)
@@ -94,11 +148,21 @@ def build(m):
     m.rectng(0, W_DISC * MM, -10.5 * MM, 0)
     for _, y0, y1, *_ in LAYERS:
         m.rectng(PAD_X0 * MM, (PAD_X0 + W_PAD) * MM, y0 * MM, y1 * MM)
+    for _, y0, y1, *_ in PROBE:
+        m.rectng(PROBE_X0 * MM, (PROBE_X0 + W_PROBE) * MM, y0 * MM, y1 * MM)
     m.aglue("ALL")
     m.lsel("S", "LOC", "Y", -10.5 * MM, 0)
     m.lsel("R", "LOC", "X", 0, W_DISC * MM)
     m.lesize("ALL", 0.25 * MM)
     m.allsel()
+    if PROBE:
+        # one element across the narrow probe strip, 0.25 mm along it
+        m.lsel("S", "LOC", "X", (PROBE_X0 + 0.25 * W_PROBE) * MM, (PROBE_X0 + 0.75 * W_PROBE) * MM)
+        m.lesize("ALL", "", "", 1)
+        m.lsel("S", "LOC", "X", PROBE_X0 * MM)
+        m.lsel("A", "LOC", "X", (PROBE_X0 + W_PROBE) * MM)
+        m.lesize("ALL", 0.25 * MM)
+        m.allsel()
     m.esize(0.25 * MM)
     m.mshkey(1)
     m.asel("S", "LOC", "X", 0, W_DISC * MM)
@@ -109,8 +173,13 @@ def build(m):
         m.asel("R", "LOC", "Y", (y0 + 0.01) * MM, (y1 - 0.01) * MM)
         m.mat(i)
         m.amesh("ALL")
+    for i, (_, y0, y1, *_) in enumerate(PROBE, start=2 + len(LAYERS)):
+        m.asel("S", "LOC", "X", PROBE_X0 * MM, (PROBE_X0 + W_PROBE) * MM)
+        m.asel("R", "LOC", "Y", (y0 + 0.01) * MM, (y1 - 0.01) * MM)
+        m.mat(i)
+        m.amesh("ALL")
     m.allsel()
-    m.nummrg("NODE")                                     # join the pad layers (disc strip is apart)
+    m.nummrg("NODE", 1e-7)                               # join the pad layers (tight tolerance: the probe strip is 0.05 mm)
     # disc face node (bulk node for the pad face)
     m.nsel("S", "LOC", "Y", 0)
     m.nsel("R", "LOC", "X", 0.5 * W_DISC * MM)
@@ -139,7 +208,7 @@ def main():
             m.run(f"HT({i},1)={H_CLAMP if clamped(t) else H_GAP}")
         # pad face SURF151 with the disc face node as bulk node
         m.lsel("S", "LOC", "Y", 0)
-        m.lsel("R", "LOC", "X", PAD_X0 * MM, (PAD_X0 + W_PAD) * MM)
+        m.lsel("R", "LOC", "X", PAD_X0 * MM, PROBE_X0 * MM + W_PROBE * MM if PROBE else (PAD_X0 + W_PAD) * MM)
         m.nsll("S", 1)
         m.esln("S")
         m.type(2)
@@ -163,7 +232,7 @@ def main():
         m.sfl("ALL", "CONV", H_VANE, "", T_AMB)
         m.allsel()
         # piston crown to the caliper; pad edges to air
-        m.lsel("S", "LOC", "Y", 25.0 * MM)
+        m.lsel("S", "LOC", "Y", Y_TOP * MM)
         m.sfl("ALL", "CONV", H_PISTON, "", T_CALIPER)
         m.lsel("S", "LOC", "X", PAD_X0 * MM)
         m.lsel("A", "LOC", "X", (PAD_X0 + W_PAD) * MM)
@@ -179,8 +248,11 @@ def main():
         print("solved", flush=True)
         # histories
         probes = {"disc_face": (0.5 * W_DISC, 0.0), "pad_face": (PAD_X0 + 0.5 * W_PAD, 0.0),
-                  "backing_mid": (PAD_X0 + 0.5 * W_PAD, 12.75), "pins_mid": (PAD_X0 + 0.5 * W_PAD, 17.25),
-                  "piston_face": (PAD_X0 + 0.5 * W_PAD, 19.0)}
+                  "backing_mid": (PAD_X0 + 0.5 * W_PAD, Y_BACK), "pins_mid": (PAD_X0 + 0.5 * W_PAD, Y_PINS),
+                  "piston_face": (PAD_X0 + 0.5 * W_PAD, Y_PISTON)}
+        if PROBE:
+            probes["probe_pins"] = (PROBE_X0 + 0.5 * W_PROBE, FM + 7.25)
+            probes["probe_piston"] = (PROBE_X0 + 0.5 * W_PROBE, FM + 9.0 + INSUL)
         hist = {}
         m.post1()
         nsets = int(m.get("NS", "ACTIVE", 0, "SET", "NSET"))
@@ -201,6 +273,9 @@ def main():
         m.exit()
 
     t = np.array(hist["time_s"])
+    if PROBE:
+        hist["pins_backing_mid"] = hist["pins_mid"]
+        hist["pins_mid"] = hist["probe_pins"]                 # the pins now sit on the probe rods
     Td, Tb, Tp = (np.array(hist[k]) for k in ("disc_face", "backing_mid", "pins_mid"))
     # the assumed relation and what the model gives
     ratio_b = (Tb - 20.0) / np.maximum(Td - 20.0, 1.0)
@@ -222,7 +297,12 @@ def main():
                      "k_W_mK": {n: k for n, _, _, k, _, _ in LAYERS}, "h_clamp": H_CLAMP, "h_gap": H_GAP,
                      "h_face": H_FACE, "h_vane": H_VANE, "h_piston": H_PISTON},
            "stops": stops, "history": hist}
-    json.dump(res, open(os.path.join(OUT, "thermal.json"), "w"), indent=1)
+    res["variant"] = {"FM_mm": FM, "stud_k": STUD_K, "stud_gap_mm": STUD_GAP, "insulator_mm": INSUL,
+                      "probe_depth_mm": PROBE_D}
+    json.dump(res, open(os.path.join(OUT, f"thermal_{TAG}.json" if TAG else "thermal.json"), "w"), indent=1)
+    if TAG:
+        print(json.dumps(stops[-1]), "piston max", max(hist["piston_face"]), flush=True)
+        return
 
     fig, ax = plt.subplots(1, 2, figsize=(13, 4.4))
     for k, lab, c in (("disc_face", "disc friction face", "tab:red"), ("pad_face", "pad friction face", "tab:orange"),

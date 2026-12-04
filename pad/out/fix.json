@@ -1,0 +1,1472 @@
+{
+ "curve_fit": {
+  "rms_error": 0.030998099956346746,
+  "max_error": 0.09749532496107127,
+  "points": 36
+ },
+ "constructions": {
+  "standard pad": {
+   "tags": [
+    "base_new",
+    "base_worn"
+   ],
+   "design": {
+    "As": 20.0,
+    "Af": 40.0,
+    "stroke_mm": 0.05500000000000001,
+    "worst": 1.5909,
+    "mean": 1.4142387271462877,
+    "plain_worst": 2.2906982100831135,
+    "plain_mean": 1.636942198255798
+   },
+   "pads": {
+    "base_new": {
+     "worst": 1.590739459724187,
+     "mean": 1.4169183083502814,
+     "plain_worst": 2.2688293143060125,
+     "states": [
+      {
+       "state": "cold stop",
+       "field": "braking",
+       "disc_C": 20.0,
+       "pins_C": 30.0007552788,
+       "tilt_mm": 0.0,
+       "pad": "base_new",
+       "stroke_mm": 0.027502077016700002,
+       "p_est": 1.4190245173286304
+      },
+      {
+       "state": "stop 1",
+       "field": "braking",
+       "disc_C": 166.443576765,
+       "pins_C": 30.4980482765,
+       "tilt_mm": 0.03419573373589007,
+       "pad": "base_new",
+       "stroke_mm": 0.028869632760375005,
+       "p_est": 1.157989463945072
+      },
+      {
+       "state": "stop 2",
+       "field": "braking",
+       "disc_C": 226.408678777,
+       "pins_C": 35.8961890908,
+       "tilt_mm": 0.04651553596562775,
+       "pad": "base_new",
+       "stroke_mm": 0.043714519999700004,
+       "p_est": 1.123523304030355
+      },
+      {
+       "state": "stop 3",
+       "field": "braking",
+       "disc_C": 297.041509209,
+       "pins_C": 43.580738363,
+       "tilt_mm": 0.06102701802188607,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.1675546375325105
+      },
+      {
+       "state": "stop 4",
+       "field": "braking",
+       "disc_C": 313.840267482,
+       "pins_C": 54.0310184588,
+       "tilt_mm": 0.06447831203167338,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.2146406022389356
+      },
+      {
+       "state": "stop 5",
+       "field": "braking",
+       "disc_C": 344.014993978,
+       "pins_C": 65.3150032362,
+       "tilt_mm": 0.0706776888847479,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.2991657913087422
+      },
+      {
+       "state": "stop 6",
+       "field": "braking",
+       "disc_C": 375.534683077,
+       "pins_C": 76.266504262,
+       "tilt_mm": 0.07715338738171183,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.3873859876780203
+      },
+      {
+       "state": "stop 7",
+       "field": "braking",
+       "disc_C": 383.720381429,
+       "pins_C": 86.9529163283,
+       "tilt_mm": 0.07883513349120404,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.4102847549035942
+      },
+      {
+       "state": "stop 8",
+       "field": "braking",
+       "disc_C": 397.367524887,
+       "pins_C": 96.7183535685,
+       "tilt_mm": 0.08163892975014703,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.4484503245898241
+      },
+      {
+       "state": "stop 9",
+       "field": "braking",
+       "disc_C": 414.367642132,
+       "pins_C": 105.457393311,
+       "tilt_mm": 0.08513159217285948,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.4959733908232022
+      },
+      {
+       "state": "stop 10",
+       "field": "braking",
+       "disc_C": 424.220688064,
+       "pins_C": 113.429126886,
+       "tilt_mm": 0.08715589369854918,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5235072761116908
+      },
+      {
+       "state": "cool 30 s",
+       "field": "soak",
+       "disc_C": 334.50034179,
+       "pins_C": 118.46556315,
+       "tilt_mm": 0.03146013790558077,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.3779898690024401
+      },
+      {
+       "state": "cool 60 s",
+       "field": "soak",
+       "disc_C": 298.88812285,
+       "pins_C": 122.393704115,
+       "tilt_mm": 0.028110767744437156,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.412677595279956
+      },
+      {
+       "state": "cool 90 s",
+       "field": "soak",
+       "disc_C": 267.610642774,
+       "pins_C": 124.364898242,
+       "tilt_mm": 0.025169084048906207,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.4431431198162967
+      },
+      {
+       "state": "cool 120 s",
+       "field": "soak",
+       "disc_C": 240.118133562,
+       "pins_C": 124.748275605,
+       "tilt_mm": 0.02258338130361914,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.469921930383151
+      },
+      {
+       "state": "cool 150 s",
+       "field": "soak",
+       "disc_C": 215.935653325,
+       "pins_C": 123.895599497,
+       "tilt_mm": 0.020308990666719085,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.4934766394971764
+      },
+      {
+       "state": "cool 180 s",
+       "field": "soak",
+       "disc_C": 194.650570602,
+       "pins_C": 122.1033449,
+       "tilt_mm": 0.018307103665204473,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.514209166810116
+      },
+      {
+       "state": "cool 210 s",
+       "field": "soak",
+       "disc_C": 175.903641262,
+       "pins_C": 119.61554031,
+       "tilt_mm": 0.016543932967093642,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5324694305654134
+      },
+      {
+       "state": "cool 240 s",
+       "field": "soak",
+       "disc_C": 159.381729515,
+       "pins_C": 116.630581999,
+       "tilt_mm": 0.014990027783969725,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5485624376264817
+      },
+      {
+       "state": "cool 270 s",
+       "field": "soak",
+       "disc_C": 144.811656437,
+       "pins_C": 113.308330919,
+       "tilt_mm": 0.013544623474265915,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5635317562276327
+      },
+      {
+       "state": "cool 300 s",
+       "field": "soak",
+       "disc_C": 131.954926872,
+       "pins_C": 109.776521549,
+       "tilt_mm": 0.012149404741981186,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5779813282827653
+      },
+      {
+       "state": "cool 330 s",
+       "field": "soak",
+       "disc_C": 120.603182677,
+       "pins_C": 106.13628466,
+       "tilt_mm": 0.010917507775890779,
+       "pad": "base_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.590739459724187
+      }
+     ],
+     "piston_max_C": 123.553800014,
+     "pins_max_C": 124.78142891,
+     "disc_max_C": 424.220688064
+    },
+    "base_worn": {
+     "worst": 1.5909015531406905,
+     "mean": 1.4115591459422936,
+     "plain_worst": 2.2906982100831135,
+     "states": [
+      {
+       "state": "cold stop",
+       "field": "braking",
+       "disc_C": 20.0,
+       "pins_C": 30.0007552788,
+       "tilt_mm": 0.0,
+       "pad": "base_worn",
+       "stroke_mm": 0.027502077016700002,
+       "p_est": 1.4190245173286304
+      },
+      {
+       "state": "stop 1",
+       "field": "braking",
+       "disc_C": 166.465716134,
+       "pins_C": 30.5679227378,
+       "tilt_mm": 0.034200282258921286,
+       "pad": "base_worn",
+       "stroke_mm": 0.029061787528950004,
+       "p_est": 1.155429118892078
+      },
+      {
+       "state": "stop 2",
+       "field": "braking",
+       "disc_C": 222.640355247,
+       "pins_C": 41.9991740985,
+       "tilt_mm": 0.045741335654620574,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.2300867545062435
+      },
+      {
+       "state": "stop 3",
+       "field": "braking",
+       "disc_C": 288.491868242,
+       "pins_C": 56.7516080512,
+       "tilt_mm": 0.059270498274323145,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.1435823797911453
+      },
+      {
+       "state": "stop 4",
+       "field": "braking",
+       "disc_C": 302.1284081,
+       "pins_C": 76.5675204991,
+       "tilt_mm": 0.0620721185581763,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.1818151531180783
+      },
+      {
+       "state": "stop 5",
+       "field": "braking",
+       "disc_C": 331.450826096,
+       "pins_C": 93.4788912872,
+       "tilt_mm": 0.0680963892147695,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.2639793985564505
+      },
+      {
+       "state": "stop 6",
+       "field": "braking",
+       "disc_C": 364.522660679,
+       "pins_C": 109.468237447,
+       "tilt_mm": 0.074890974936358,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.356572948078594
+      },
+      {
+       "state": "stop 7",
+       "field": "braking",
+       "disc_C": 363.368146604,
+       "pins_C": 124.678147768,
+       "tilt_mm": 0.0746537808118627,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.3533419471969352
+      },
+      {
+       "state": "stop 8",
+       "field": "braking",
+       "disc_C": 366.912366218,
+       "pins_C": 136.635208214,
+       "tilt_mm": 0.07538193829955879,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.3632604162986441
+      },
+      {
+       "state": "stop 9",
+       "field": "braking",
+       "disc_C": 420.926683405,
+       "pins_C": 146.114561025,
+       "tilt_mm": 0.08647914270166338,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5143031364700683
+      },
+      {
+       "state": "stop 10",
+       "field": "braking",
+       "disc_C": 432.10468442,
+       "pins_C": 157.705129285,
+       "tilt_mm": 0.08877565533998737,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.545533529677521
+      },
+      {
+       "state": "cool 30 s",
+       "field": "soak",
+       "disc_C": 335.427565282,
+       "pins_C": 167.040665611,
+       "tilt_mm": 0.031547344341041686,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.3770867162252405
+      },
+      {
+       "state": "cool 60 s",
+       "field": "soak",
+       "disc_C": 299.083297646,
+       "pins_C": 168.485830444,
+       "tilt_mm": 0.0281291241629778,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.4124874871727182
+      },
+      {
+       "state": "cool 90 s",
+       "field": "soak",
+       "disc_C": 267.358396284,
+       "pins_C": 167.063019298,
+       "tilt_mm": 0.025145359970589,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.4433888180506695
+      },
+      {
+       "state": "cool 120 s",
+       "field": "soak",
+       "disc_C": 239.621696562,
+       "pins_C": 163.650848037,
+       "tilt_mm": 0.022536690821354906,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.4704054800031172
+      },
+      {
+       "state": "cool 150 s",
+       "field": "soak",
+       "disc_C": 215.336086819,
+       "pins_C": 158.852511909,
+       "tilt_mm": 0.02025260073342519,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.4940606414070272
+      },
+      {
+       "state": "cool 180 s",
+       "field": "soak",
+       "disc_C": 194.042314959,
+       "pins_C": 153.134151043,
+       "tilt_mm": 0.01824989650838174,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5148016322891495
+      },
+      {
+       "state": "cool 210 s",
+       "field": "soak",
+       "disc_C": 175.346888037,
+       "pins_C": 146.85416769,
+       "tilt_mm": 0.016491569673105846,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5330117306163036
+      },
+      {
+       "state": "cool 240 s",
+       "field": "soak",
+       "disc_C": 158.911980541,
+       "pins_C": 140.285327268,
+       "tilt_mm": 0.014945847341860887,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5490199920349106
+      },
+      {
+       "state": "cool 270 s",
+       "field": "soak",
+       "disc_C": 144.446983108,
+       "pins_C": 133.632539039,
+       "tilt_mm": 0.013505048941939244,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5639416095668766
+      },
+      {
+       "state": "cool 300 s",
+       "field": "soak",
+       "disc_C": 131.701413105,
+       "pins_C": 127.047161785,
+       "tilt_mm": 0.01212189330100219,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5782662503093752
+      },
+      {
+       "state": "cool 330 s",
+       "field": "soak",
+       "disc_C": 120.45895756,
+       "pins_C": 120.638493837,
+       "tilt_mm": 0.010901856393952082,
+       "pad": "base_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5909015531406905
+      }
+     ],
+     "piston_max_C": 166.461417702,
+     "pins_max_C": 168.491751196,
+     "disc_max_C": 432.10468442
+    }
+   }
+  },
+  "copper studs + 1 mm insulating shim": {
+   "tags": [
+    "studs_new",
+    "studs_worn"
+   ],
+   "design": {
+    "As": 25.0,
+    "Af": 35.0,
+    "stroke_mm": 0.05500000000000001,
+    "worst": 1.5942,
+    "mean": 1.4289872269013146,
+    "plain_worst": 2.3104950522847334,
+    "plain_mean": 1.65617121362615
+   },
+   "pads": {
+    "studs_new": {
+     "worst": 1.5892762491654708,
+     "mean": 1.4425349284421682,
+     "plain_worst": 2.3104950522847334,
+     "states": [
+      {
+       "state": "cold stop",
+       "field": "braking",
+       "disc_C": 20.0,
+       "pins_C": 30.0007193847,
+       "tilt_mm": 0.0,
+       "pad": "studs_new",
+       "stroke_mm": 0.027503956615850013,
+       "p_est": 1.419043983382751
+      },
+      {
+       "state": "stop 1",
+       "field": "braking",
+       "disc_C": 166.260266685,
+       "pins_C": 30.1989258458,
+       "tilt_mm": 0.03415807276548323,
+       "pad": "studs_new",
+       "stroke_mm": 0.028594092151900015,
+       "p_est": 1.1612358227362087
+      },
+      {
+       "state": "stop 2",
+       "field": "braking",
+       "disc_C": 268.671012919,
+       "pins_C": 41.8495919268,
+       "tilt_mm": 0.05519831279626397,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.0879859077801923
+      },
+      {
+       "state": "stop 3",
+       "field": "braking",
+       "disc_C": 335.460308447,
+       "pins_C": 64.2563724065,
+       "tilt_mm": 0.06892013461252466,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.2752093731183198
+      },
+      {
+       "state": "stop 4",
+       "field": "braking",
+       "disc_C": 323.532828342,
+       "pins_C": 89.1426264939,
+       "tilt_mm": 0.06646964200944354,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.2417987224999254
+      },
+      {
+       "state": "stop 5",
+       "field": "braking",
+       "disc_C": 394.430234857,
+       "pins_C": 107.559741043,
+       "tilt_mm": 0.08103546552901608,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.4402370788091985
+      },
+      {
+       "state": "stop 6",
+       "field": "braking",
+       "disc_C": 427.576745635,
+       "pins_C": 128.90526763,
+       "tilt_mm": 0.0878453934236254,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5328839726270573
+      },
+      {
+       "state": "stop 7",
+       "field": "braking",
+       "disc_C": 439.243122057,
+       "pins_C": 149.240282214,
+       "tilt_mm": 0.09024224245420032,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5654728489568583
+      },
+      {
+       "state": "stop 8",
+       "field": "braking",
+       "disc_C": 412.686780797,
+       "pins_C": 166.141526415,
+       "tilt_mm": 0.08478626036497025,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.4912755781501308
+      },
+      {
+       "state": "stop 9",
+       "field": "braking",
+       "disc_C": 401.631237635,
+       "pins_C": 177.243747785,
+       "tilt_mm": 0.08251490660851603,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.46037136694672
+      },
+      {
+       "state": "stop 10",
+       "field": "braking",
+       "disc_C": 431.064097972,
+       "pins_C": 184.572181987,
+       "tilt_mm": 0.08856186756828346,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5426266120416006
+      },
+      {
+       "state": "cool 30 s",
+       "field": "soak",
+       "disc_C": 335.839730557,
+       "pins_C": 193.083327604,
+       "tilt_mm": 0.031586108959026055,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.3766852507576448
+      },
+      {
+       "state": "cool 60 s",
+       "field": "soak",
+       "disc_C": 299.478339554,
+       "pins_C": 192.207035354,
+       "tilt_mm": 0.028166278317883858,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.4121027004535895
+      },
+      {
+       "state": "cool 90 s",
+       "field": "soak",
+       "disc_C": 267.806401445,
+       "pins_C": 188.920616552,
+       "tilt_mm": 0.025187495381575605,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.4429524429913076
+      },
+      {
+       "state": "cool 120 s",
+       "field": "soak",
+       "disc_C": 240.169607788,
+       "pins_C": 183.927640867,
+       "tilt_mm": 0.022588222514963417,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.4698717924151503
+      },
+      {
+       "state": "cool 150 s",
+       "field": "soak",
+       "disc_C": 216.0119789,
+       "pins_C": 177.755686475,
+       "tilt_mm": 0.02031616917659213,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.493402295314964
+      },
+      {
+       "state": "cool 180 s",
+       "field": "soak",
+       "disc_C": 194.859890971,
+       "pins_C": 170.814863694,
+       "tilt_mm": 0.0183267904914812,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5140052803454065
+      },
+      {
+       "state": "cool 210 s",
+       "field": "soak",
+       "disc_C": 176.309111774,
+       "pins_C": 163.422547871,
+       "tilt_mm": 0.01658206794444062,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5320744859662296
+      },
+      {
+       "state": "cool 240 s",
+       "field": "soak",
+       "disc_C": 160.013993837,
+       "pins_C": 155.822274988,
+       "tilt_mm": 0.01504949298521912,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5479465867277349
+      },
+      {
+       "state": "cool 270 s",
+       "field": "soak",
+       "disc_C": 145.678436145,
+       "pins_C": 148.198675391,
+       "tilt_mm": 0.013638686842344996,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5625575896805843
+      },
+      {
+       "state": "cool 300 s",
+       "field": "soak",
+       "disc_C": 133.048309257,
+       "pins_C": 140.689454015,
+       "tilt_mm": 0.012268059146072804,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5767524848606496
+      },
+      {
+       "state": "cool 330 s",
+       "field": "soak",
+       "disc_C": 121.905096836,
+       "pins_C": 133.395059286,
+       "tilt_mm": 0.01105879215254971,
+       "pad": "studs_new",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5892762491654708
+      }
+     ],
+     "piston_max_C": 155.685542774,
+     "pins_max_C": 193.150813589,
+     "disc_max_C": 439.243122057
+    },
+    "studs_worn": {
+     "worst": 1.5941862944911005,
+     "mean": 1.4154395253604612,
+     "plain_worst": 2.215525052558107,
+     "states": [
+      {
+       "state": "cold stop",
+       "field": "braking",
+       "disc_C": 20.0,
+       "pins_C": 30.0007193843,
+       "tilt_mm": 0.0,
+       "pad": "studs_worn",
+       "stroke_mm": 0.027503956613650016,
+       "p_est": 1.4190439833599668
+      },
+      {
+       "state": "stop 1",
+       "field": "braking",
+       "disc_C": 166.280976144,
+       "pins_C": 30.6465326129,
+       "tilt_mm": 0.034162327514172114,
+       "pad": "studs_worn",
+       "stroke_mm": 0.03105592937095,
+       "p_est": 1.1276922181836058
+      },
+      {
+       "state": "stop 2",
+       "field": "braking",
+       "disc_C": 265.877072813,
+       "pins_C": 47.0133263714,
+       "tilt_mm": 0.054624299105088,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.1380904119467865
+      },
+      {
+       "state": "stop 3",
+       "field": "braking",
+       "disc_C": 330.065969099,
+       "pins_C": 75.2040955785,
+       "tilt_mm": 0.0678118712950078,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.2601003378560902
+      },
+      {
+       "state": "stop 4",
+       "field": "braking",
+       "disc_C": 313.86258888,
+       "pins_C": 103.280615401,
+       "tilt_mm": 0.0644828979475758,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.2147031538403341
+      },
+      {
+       "state": "stop 5",
+       "field": "braking",
+       "disc_C": 342.981420069,
+       "pins_C": 122.076533972,
+       "tilt_mm": 0.07046534183436963,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.29627167560141
+      },
+      {
+       "state": "stop 6",
+       "field": "braking",
+       "disc_C": 361.03748649,
+       "pins_C": 140.092137546,
+       "tilt_mm": 0.07417494829071188,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.34681910383431
+      },
+      {
+       "state": "stop 7",
+       "field": "braking",
+       "disc_C": 374.897159154,
+       "pins_C": 155.880731288,
+       "tilt_mm": 0.07702240852919262,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.385602361193868
+      },
+      {
+       "state": "stop 8",
+       "field": "braking",
+       "disc_C": 387.124797875,
+       "pins_C": 169.436791978,
+       "tilt_mm": 0.07953456851396576,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.4198068379330018
+      },
+      {
+       "state": "stop 9",
+       "field": "braking",
+       "disc_C": 396.665936652,
+       "pins_C": 181.113099965,
+       "tilt_mm": 0.08149478892868758,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.4464886031384323
+      },
+      {
+       "state": "stop 10",
+       "field": "braking",
+       "disc_C": 405.010864028,
+       "pins_C": 191.037976507,
+       "tilt_mm": 0.08320924853189954,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.469819602792333
+      },
+      {
+       "state": "cool 30 s",
+       "field": "soak",
+       "disc_C": 319.799205182,
+       "pins_C": 200.03948968,
+       "tilt_mm": 0.03007747910555159,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.3923093642159028
+      },
+      {
+       "state": "cool 60 s",
+       "field": "soak",
+       "disc_C": 285.54568264,
+       "pins_C": 197.544792142,
+       "tilt_mm": 0.026855895589487866,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.425673669087843
+      },
+      {
+       "state": "cool 90 s",
+       "field": "soak",
+       "disc_C": 255.694902809,
+       "pins_C": 192.597736071,
+       "tilt_mm": 0.024048394725787646,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.454749530159786
+      },
+      {
+       "state": "cool 120 s",
+       "field": "soak",
+       "disc_C": 229.625597038,
+       "pins_C": 185.978362444,
+       "tilt_mm": 0.021596545933812678,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.4801420832900873
+      },
+      {
+       "state": "cool 150 s",
+       "field": "soak",
+       "disc_C": 206.812850546,
+       "pins_C": 178.284501299,
+       "tilt_mm": 0.0194509803625859,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5023626166036594
+      },
+      {
+       "state": "cool 180 s",
+       "field": "soak",
+       "disc_C": 186.811916359,
+       "pins_C": 169.969952091,
+       "tilt_mm": 0.01756986903743051,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.521844331554582
+      },
+      {
+       "state": "cool 210 s",
+       "field": "soak",
+       "disc_C": 169.244915142,
+       "pins_C": 161.375046923,
+       "tilt_mm": 0.015917671963566044,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5389552978250747
+      },
+      {
+       "state": "cool 240 s",
+       "field": "soak",
+       "disc_C": 153.789877557,
+       "pins_C": 152.751218621,
+       "tilt_mm": 0.01446410754702284,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5540091265098601
+      },
+      {
+       "state": "cool 270 s",
+       "field": "soak",
+       "disc_C": 140.17170243,
+       "pins_C": 144.280603616,
+       "tilt_mm": 0.013041093341289516,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.568746562171686
+      },
+      {
+       "state": "cool 300 s",
+       "field": "soak",
+       "disc_C": 128.154681762,
+       "pins_C": 136.091617502,
+       "tilt_mm": 0.011737000239114491,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.582252392340424
+      },
+      {
+       "state": "cool 330 s",
+       "field": "soak",
+       "disc_C": 117.536308289,
+       "pins_C": 128.271292884,
+       "tilt_mm": 0.010584689031118354,
+       "pad": "studs_worn",
+       "stroke_mm": 0.05500000000000001,
+       "p_est": 1.5941862944911005
+      }
+     ],
+     "piston_max_C": 160.152675673,
+     "pins_max_C": 200.158883975,
+     "disc_max_C": 405.010864028
+    }
+   }
+  },
+  "thermal probe pins": {
+   "tags": [
+    "probe_new",
+    "probe_worn"
+   ],
+   "design": {
+    "As": 25.0,
+    "Af": 35.0,
+    "stroke_mm": 0.05,
+    "worst": 1.5804,
+    "mean": 1.4062785389417893,
+    "plain_worst": 2.257863869993596,
+    "plain_mean": 1.6245276058841573
+   },
+   "pads": {
+    "probe_new": {
+     "worst": 1.5804474556792305,
+     "mean": 1.4105796857614572,
+     "plain_worst": 2.257863869993596,
+     "states": [
+      {
+       "state": "cold stop",
+       "field": "braking",
+       "disc_C": 20.0,
+       "pins_C": 30.0000000199,
+       "tilt_mm": 0.0,
+       "pad": "probe_new",
+       "stroke_mm": 0.0250000000995,
+       "p_est": 1.3931117770062857
+      },
+      {
+       "state": "stop 1",
+       "field": "braking",
+       "disc_C": 166.176856992,
+       "pins_C": 30.5623597028,
+       "tilt_mm": 0.03414093628297382,
+       "pad": "probe_new",
+       "stroke_mm": 0.027811798513999994,
+       "p_est": 1.1716772940596802
+      },
+      {
+       "state": "stop 2",
+       "field": "braking",
+       "disc_C": 223.456323924,
+       "pins_C": 41.578313839,
+       "tilt_mm": 0.045908976038594056,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.1765681266700463
+      },
+      {
+       "state": "stop 3",
+       "field": "braking",
+       "disc_C": 291.100795527,
+       "pins_C": 57.425850649,
+       "tilt_mm": 0.0598065011677483,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.2191169873977772
+      },
+      {
+       "state": "stop 4",
+       "field": "braking",
+       "disc_C": 305.751596651,
+       "pins_C": 79.856123149,
+       "tilt_mm": 0.06281650015979155,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.2601634480216382
+      },
+      {
+       "state": "stop 5",
+       "field": "braking",
+       "disc_C": 330.647760072,
+       "pins_C": 99.6176458838,
+       "tilt_mm": 0.0679313998511928,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.3298771103380085
+      },
+      {
+       "state": "stop 6",
+       "field": "braking",
+       "disc_C": 356.130255251,
+       "pins_C": 118.636495125,
+       "tilt_mm": 0.07316676099994146,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.4011847486526738
+      },
+      {
+       "state": "stop 7",
+       "field": "braking",
+       "disc_C": 383.80620454,
+       "pins_C": 137.17898068,
+       "tilt_mm": 0.07885276579046821,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.4785754832601972
+      },
+      {
+       "state": "stop 8",
+       "field": "braking",
+       "disc_C": 393.015570662,
+       "pins_C": 155.480558872,
+       "tilt_mm": 0.0807448237408786,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.5043151296616724
+      },
+      {
+       "state": "stop 9",
+       "field": "braking",
+       "disc_C": 409.478908689,
+       "pins_C": 171.613817065,
+       "tilt_mm": 0.08412720524158433,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.5503134526618094
+      },
+      {
+       "state": "stop 10",
+       "field": "braking",
+       "disc_C": 420.268144053,
+       "pins_C": 186.71736104,
+       "tilt_mm": 0.08634384624367661,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.5804474556792305
+      },
+      {
+       "state": "cool 30 s",
+       "field": "soak",
+       "disc_C": 332.339756469,
+       "pins_C": 198.224100515,
+       "tilt_mm": 0.03125693237209373,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.3283119040542206
+      },
+      {
+       "state": "cool 60 s",
+       "field": "soak",
+       "disc_C": 296.92073713,
+       "pins_C": 200.813744971,
+       "tilt_mm": 0.027925732809356656,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.3628114466692864
+      },
+      {
+       "state": "cool 90 s",
+       "field": "soak",
+       "disc_C": 265.859191415,
+       "pins_C": 200.822540005,
+       "tilt_mm": 0.02500435799380949,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.3930666424464913
+      },
+      {
+       "state": "cool 120 s",
+       "field": "soak",
+       "disc_C": 238.591253166,
+       "pins_C": 198.820272395,
+       "tilt_mm": 0.022439776411056662,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.419626711856232
+      },
+      {
+       "state": "cool 150 s",
+       "field": "soak",
+       "disc_C": 214.632210765,
+       "pins_C": 195.271921893,
+       "tilt_mm": 0.02018640036476713,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.4429637835244509
+      },
+      {
+       "state": "cool 180 s",
+       "field": "soak",
+       "disc_C": 193.563083066,
+       "pins_C": 190.558580169,
+       "tilt_mm": 0.018204824186615693,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.463485961951661
+      },
+      {
+       "state": "cool 210 s",
+       "field": "soak",
+       "disc_C": 175.020580549,
+       "pins_C": 184.992380297,
+       "tilt_mm": 0.016460880071039227,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.4815471057530214
+      },
+      {
+       "state": "cool 240 s",
+       "field": "soak",
+       "disc_C": 158.689062031,
+       "pins_C": 178.828124956,
+       "tilt_mm": 0.014924881594469927,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.4974546621455718
+      },
+      {
+       "state": "cool 270 s",
+       "field": "soak",
+       "disc_C": 144.293907041,
+       "pins_C": 172.272752131,
+       "tilt_mm": 0.013488437050473125,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.512331189002185
+      },
+      {
+       "state": "cool 300 s",
+       "field": "soak",
+       "disc_C": 131.5959386,
+       "pins_C": 165.493208843,
+       "tilt_mm": 0.012110447154887778,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.5266023307427343
+      },
+      {
+       "state": "cool 330 s",
+       "field": "soak",
+       "disc_C": 120.386669861,
+       "pins_C": 158.623064381,
+       "tilt_mm": 0.010894011696647946,
+       "pad": "probe_new",
+       "stroke_mm": 0.05,
+       "p_est": 1.539200335197184
+      }
+     ],
+     "piston_max_C": 111.157705646,
+     "pins_max_C": 201.102372657,
+     "disc_max_C": 420.268144053
+    },
+    "probe_worn": {
+     "worst": 1.560562457462837,
+     "mean": 1.4019773921221215,
+     "plain_worst": 2.2381080620483162,
+     "states": [
+      {
+       "state": "cold stop",
+       "field": "braking",
+       "disc_C": 20.0,
+       "pins_C": 30.0000000199,
+       "tilt_mm": 0.0,
+       "pad": "probe_worn",
+       "stroke_mm": 0.0250000000995,
+       "p_est": 1.3931117770062857
+      },
+      {
+       "state": "stop 1",
+       "field": "braking",
+       "disc_C": 166.197429035,
+       "pins_C": 31.0476860429,
+       "tilt_mm": 0.03414516279960963,
+       "pad": "probe_worn",
+       "stroke_mm": 0.0302384302145,
+       "p_est": 1.138617174376447
+      },
+      {
+       "state": "stop 2",
+       "field": "braking",
+       "disc_C": 220.401316425,
+       "pins_C": 45.5005238933,
+       "tilt_mm": 0.04528132617333555,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.1830683776655269
+      },
+      {
+       "state": "stop 3",
+       "field": "braking",
+       "disc_C": 283.410022261,
+       "pins_C": 64.9264632589,
+       "tilt_mm": 0.05822643538862375,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.197563695234694
+      },
+      {
+       "state": "stop 4",
+       "field": "braking",
+       "disc_C": 304.530588316,
+       "pins_C": 87.6444899254,
+       "tilt_mm": 0.0625656448352068,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.2567432198854056
+      },
+      {
+       "state": "stop 5",
+       "field": "braking",
+       "disc_C": 328.24941758,
+       "pins_C": 110.431223232,
+       "tilt_mm": 0.06743866203192474,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.323163338467875
+      },
+      {
+       "state": "stop 6",
+       "field": "braking",
+       "disc_C": 360.648972697,
+       "pins_C": 132.687801152,
+       "tilt_mm": 0.07409512839853348,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.4138244170453738
+      },
+      {
+       "state": "stop 7",
+       "field": "braking",
+       "disc_C": 363.567285023,
+       "pins_C": 153.050663034,
+       "tilt_mm": 0.07469469366339991,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.4219866543521238
+      },
+      {
+       "state": "stop 8",
+       "field": "braking",
+       "disc_C": 371.1507557,
+       "pins_C": 169.807936013,
+       "tilt_mm": 0.07625271251030462,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.4431939195096724
+      },
+      {
+       "state": "stop 9",
+       "field": "braking",
+       "disc_C": 371.705630946,
+       "pins_C": 183.824166223,
+       "tilt_mm": 0.0763667112488467,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.4447454663378756
+      },
+      {
+       "state": "stop 10",
+       "field": "braking",
+       "disc_C": 413.148133036,
+       "pins_C": 195.516492194,
+       "tilt_mm": 0.08488104486589852,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.560562457462837
+      },
+      {
+       "state": "cool 30 s",
+       "field": "soak",
+       "disc_C": 317.187570899,
+       "pins_C": 207.426426152,
+       "tilt_mm": 0.02983185189861286,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.3430707390020602
+      },
+      {
+       "state": "cool 60 s",
+       "field": "soak",
+       "disc_C": 283.174884915,
+       "pins_C": 207.866631548,
+       "tilt_mm": 0.026632919282058742,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.3762004600076831
+      },
+      {
+       "state": "cool 90 s",
+       "field": "soak",
+       "disc_C": 253.498711342,
+       "pins_C": 205.45000876,
+       "tilt_mm": 0.023841840341769494,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.4051062475562996
+      },
+      {
+       "state": "cool 120 s",
+       "field": "soak",
+       "disc_C": 227.560935084,
+       "pins_C": 200.951873018,
+       "tilt_mm": 0.021402362054801106,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.4303706856467762
+      },
+      {
+       "state": "cool 150 s",
+       "field": "soak",
+       "disc_C": 204.853943991,
+       "pins_C": 194.970224663,
+       "tilt_mm": 0.0192667429029213,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.4524882089449873
+      },
+      {
+       "state": "cool 180 s",
+       "field": "soak",
+       "disc_C": 184.944545172,
+       "pins_C": 187.972436105,
+       "tilt_mm": 0.017394240586514564,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.4718807647631098
+      },
+      {
+       "state": "cool 210 s",
+       "field": "soak",
+       "disc_C": 167.462224125,
+       "pins_C": 180.324355312,
+       "tilt_mm": 0.01575000778198441,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.4889092491395814
+      },
+      {
+       "state": "cool 240 s",
+       "field": "soak",
+       "disc_C": 152.089418938,
+       "pins_C": 172.311045207,
+       "tilt_mm": 0.01430417741894722,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.5038829801587983
+      },
+      {
+       "state": "cool 270 s",
+       "field": "soak",
+       "disc_C": 138.55340323,
+       "pins_C": 164.152711495,
+       "tilt_mm": 0.012865474701505106,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.5187828937713057
+      },
+      {
+       "state": "cool 300 s",
+       "field": "soak",
+       "disc_C": 126.619489613,
+       "pins_C": 156.017387324,
+       "tilt_mm": 0.011570400418132629,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.5321953206125767
+      },
+      {
+       "state": "cool 330 s",
+       "field": "soak",
+       "disc_C": 116.08532623,
+       "pins_C": 148.031195533,
+       "tilt_mm": 0.01042722773128383,
+       "pad": "probe_worn",
+       "stroke_mm": 0.05,
+       "p_est": 1.5440345797393744
+      }
+     ],
+     "piston_max_C": 141.846405064,
+     "pins_max_C": 208.084982208,
+     "disc_max_C": 413.148133036
+    }
+   }
+  }
+ },
+ "extra": {
+  "studs40_new": {
+   "label": "copper studs (10 %), new pad only",
+   "design": {
+    "As": 25.0,
+    "Af": 35.0,
+    "stroke_mm": 0.05,
+    "worst": 1.5445,
+    "mean": 1.4258760588655026,
+    "plain_worst": 2.222189399806105,
+    "plain_mean": 1.6472140690431623
+   },
+   "piston_max_C": 151.350467737,
+   "pins_max_C": 187.2754748,
+   "disc_max_C": 407.412023551
+  },
+  "studs_new_noins": {
+   "label": "copper studs, no shim, new pad",
+   "design": {
+    "As": 25.0,
+    "Af": 45.0,
+    "stroke_mm": 0.05,
+    "worst": 1.5496,
+    "mean": 1.3872083729767026,
+    "plain_worst": 2.1709112674008835,
+    "plain_mean": 1.5882140277216137
+   },
+   "piston_max_C": 156.471948352,
+   "pins_max_C": 158.31460991,
+   "disc_max_C": 388.940536283
+  }
+ }
+}

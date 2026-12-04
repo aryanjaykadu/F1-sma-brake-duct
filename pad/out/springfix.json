@@ -1,0 +1,906 @@
+{
+ "thermal": "thermal.json",
+ "pads": {
+  "plain": {
+   "stroke_mm": 0.0,
+   "As": 30.0,
+   "Af": 80.0,
+   "spring_flat_MPa": 0.0,
+   "spring_travel_mm": 0.15
+  },
+  "plain + springs": {
+   "stroke_mm": 0.0,
+   "As": 30.0,
+   "Af": 80.0,
+   "spring_flat_MPa": 2.0,
+   "spring_travel_mm": 0.15
+  },
+  "SMA pins": {
+   "stroke_mm": 0.08,
+   "As": 30.0,
+   "Af": 80.0,
+   "spring_flat_MPa": 0.0,
+   "spring_travel_mm": 0.15
+  },
+  "SMA pins + springs 0.15 mm": {
+   "stroke_mm": 0.08,
+   "As": 30.0,
+   "Af": 80.0,
+   "spring_flat_MPa": 2.0,
+   "spring_travel_mm": 0.15
+  },
+  "SMA pins + springs 0.08 mm": {
+   "stroke_mm": 0.08,
+   "As": 30.0,
+   "Af": 80.0,
+   "spring_flat_MPa": 2.0,
+   "spring_travel_mm": 0.08
+  }
+ },
+ "states": [
+  {
+   "state": "cold stop",
+   "field": "soak",
+   "disc_C": 20.0,
+   "pins_C": 30.0007552788,
+   "p_mean_MPa": 1.0,
+   "disc_tilt_mm": 0.0,
+   "plain": {
+    "stroke_mm": 0.0,
+    "force_ratio": 0.9999999642112039,
+    "p_peak_MPa": 1.0366680625,
+    "p_max_over_mean": 1.0440980194345266,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.320151578948348
+   },
+   "plain + springs": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0000000061035157,
+    "p_peak_MPa": 1.068956125,
+    "p_max_over_mean": 1.0761205030266567,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.30477876963160905
+   },
+   "SMA pins": {
+    "stroke_mm": 1.2084460799997033e-06,
+    "force_ratio": 0.9999999969482422,
+    "p_peak_MPa": 1.038416125,
+    "p_max_over_mean": 1.0458210254145692,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.3186935703902733
+   },
+   "SMA pins + springs 0.15 mm": {
+    "stroke_mm": 1.2084460799997033e-06,
+    "force_ratio": 0.9999999950062145,
+    "p_peak_MPa": 1.0691425,
+    "p_max_over_mean": 1.0763054691449163,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.3046853487330652
+   },
+   "SMA pins + springs 0.08 mm": {
+    "stroke_mm": 1.2084460799997033e-06,
+    "force_ratio": 1.0000000032598322,
+    "p_peak_MPa": 1.0680773125,
+    "p_max_over_mean": 1.0752482839739599,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.3051431697705994
+   }
+  },
+  {
+   "state": "stop 1",
+   "field": "braking",
+   "disc_C": 166.443576765,
+   "pins_C": 30.4980482765,
+   "p_mean_MPa": 4.0,
+   "disc_tilt_mm": 0.03419573373589007,
+   "plain": {
+    "stroke_mm": 0.0,
+    "force_ratio": 0.9997561480088667,
+    "p_peak_MPa": 6.13448325,
+    "p_max_over_mean": 1.5419962619273597,
+    "contact_fraction": 0.9818181818181818,
+    "wear_taper": 1.3898204351067809
+   },
+   "plain + springs": {
+    "stroke_mm": 0.0,
+    "force_ratio": 0.999083621042425,
+    "p_peak_MPa": 6.127776,
+    "p_max_over_mean": 1.5414929801847126,
+    "contact_fraction": 0.9818181818181818,
+    "wear_taper": 1.3836880161252867
+   },
+   "SMA pins": {
+    "stroke_mm": 0.0007968772424000008,
+    "force_ratio": 0.9998894866249778,
+    "p_peak_MPa": 6.0539575,
+    "p_max_over_mean": 1.5213177472015684,
+    "contact_fraction": 0.990909090909091,
+    "wear_taper": 1.3466609792311615
+   },
+   "SMA pins + springs 0.15 mm": {
+    "stroke_mm": 0.0007968772424000008,
+    "force_ratio": 0.999180769070712,
+    "p_peak_MPa": 6.04865425,
+    "p_max_over_mean": 1.5212413787056398,
+    "contact_fraction": 0.9818181818181818,
+    "wear_taper": 1.3399908915999066
+   },
+   "SMA pins + springs 0.08 mm": {
+    "stroke_mm": 0.0007968772424000008,
+    "force_ratio": 0.998975925653631,
+    "p_peak_MPa": 6.047951,
+    "p_max_over_mean": 1.521381244037597,
+    "contact_fraction": 0.9818181818181818,
+    "wear_taper": 1.3403367854724897
+   }
+  },
+  {
+   "state": "stop 2",
+   "field": "braking",
+   "disc_C": 226.408678777,
+   "pins_C": 35.8961890908,
+   "p_mean_MPa": 4.0,
+   "disc_tilt_mm": 0.04651553596562775,
+   "plain": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0001083036422729,
+    "p_peak_MPa": 6.876114,
+    "p_max_over_mean": 1.7290582421895577,
+    "contact_fraction": 0.9181818181818182,
+    "wear_taper": 1.704827564568681
+   },
+   "plain + springs": {
+    "stroke_mm": 0.0,
+    "force_ratio": 0.9996039595864036,
+    "p_peak_MPa": 6.71606175,
+    "p_max_over_mean": 1.689419476837378,
+    "contact_fraction": 0.9545454545454546,
+    "wear_taper": 1.5997485622679262
+   },
+   "SMA pins": {
+    "stroke_mm": 0.00943390254528,
+    "force_ratio": 0.9970506014737216,
+    "p_peak_MPa": 6.2873705,
+    "p_max_over_mean": 1.583849429216333,
+    "contact_fraction": 0.9636363636363636,
+    "wear_taper": 1.440155974289887
+   },
+   "SMA pins + springs 0.15 mm": {
+    "stroke_mm": 0.00943390254528,
+    "force_ratio": 0.9976082311456854,
+    "p_peak_MPa": 6.25718625,
+    "p_max_over_mean": 1.5759840600937824,
+    "contact_fraction": 0.9636363636363636,
+    "wear_taper": 1.4083610618730877
+   },
+   "SMA pins + springs 0.08 mm": {
+    "stroke_mm": 0.00943390254528,
+    "force_ratio": 1.0001788655714554,
+    "p_peak_MPa": 6.27042375,
+    "p_max_over_mean": 1.575269066725143,
+    "contact_fraction": 0.9636363636363636,
+    "wear_taper": 1.4083310665733377
+   }
+  },
+  {
+   "state": "stop 3",
+   "field": "braking",
+   "disc_C": 297.041509209,
+   "pins_C": 43.580738363,
+   "p_mean_MPa": 4.0,
+   "disc_tilt_mm": 0.06102701802188607,
+   "plain": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0008276391354474,
+    "p_peak_MPa": 7.676747,
+    "p_max_over_mean": 1.9298857496489155,
+    "contact_fraction": 0.8545454545454545,
+    "wear_taper": 1.9018170355713753
+   },
+   "plain + springs": {
+    "stroke_mm": 0.0,
+    "force_ratio": 0.9996303256294944,
+    "p_peak_MPa": 7.28203025,
+    "p_max_over_mean": 1.8324910385056865,
+    "contact_fraction": 0.9363636363636364,
+    "wear_taper": 1.7800159259557728
+   },
+   "SMA pins": {
+    "stroke_mm": 0.021729181380800006,
+    "force_ratio": 1.0001921609011564,
+    "p_peak_MPa": 6.45936825,
+    "p_max_over_mean": 1.6217868163456748,
+    "contact_fraction": 0.9454545454545454,
+    "wear_taper": 1.4730666924131584
+   },
+   "SMA pins + springs 0.15 mm": {
+    "stroke_mm": 0.021729181380800006,
+    "force_ratio": 0.999100367494063,
+    "p_peak_MPa": 6.394869,
+    "p_max_over_mean": 1.6078187171685805,
+    "contact_fraction": 0.9545454545454546,
+    "wear_taper": 1.423907168016276
+   },
+   "SMA pins + springs 0.08 mm": {
+    "stroke_mm": 0.021729181380800006,
+    "force_ratio": 1.0022732345581056,
+    "p_peak_MPa": 6.41606625,
+    "p_max_over_mean": 1.6077970925059326,
+    "contact_fraction": 0.9545454545454546,
+    "wear_taper": 1.4258024002969805
+   }
+  },
+  {
+   "state": "stop 4",
+   "field": "braking",
+   "disc_C": 313.840267482,
+   "pins_C": 54.0310184588,
+   "p_mean_MPa": 4.0,
+   "disc_tilt_mm": 0.06447831203167338,
+   "plain": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0009354146865281,
+    "p_peak_MPa": 7.8564675,
+    "p_max_over_mean": 1.9747760394142053,
+    "contact_fraction": 0.8363636363636363,
+    "wear_taper": 1.9410491638866292
+   },
+   "plain + springs": {
+    "stroke_mm": 0.0,
+    "force_ratio": 0.9997021444494074,
+    "p_peak_MPa": 7.41208975,
+    "p_max_over_mean": 1.8652464169293552,
+    "contact_fraction": 0.9272727272727272,
+    "wear_taper": 1.8164214178938596
+   },
+   "SMA pins": {
+    "stroke_mm": 0.03844962953408,
+    "force_ratio": 0.9970859917380593,
+    "p_peak_MPa": 5.689705,
+    "p_max_over_mean": 1.4312341051877382,
+    "contact_fraction": 0.9818181818181818,
+    "wear_taper": 1.0830311300717574
+   },
+   "SMA pins + springs 0.15 mm": {
+    "stroke_mm": 0.03844962953408,
+    "force_ratio": 0.999532040197199,
+    "p_peak_MPa": 5.70230175,
+    "p_max_over_mean": 1.431308136330033,
+    "contact_fraction": 0.9818181818181818,
+    "wear_taper": 1.0818984813593138
+   },
+   "SMA pins + springs 0.08 mm": {
+    "stroke_mm": 0.03844962953408,
+    "force_ratio": 0.9998047844973478,
+    "p_peak_MPa": 5.7035525,
+    "p_max_over_mean": 1.4312085150351672,
+    "contact_fraction": 0.9818181818181818,
+    "wear_taper": 1.0818310433783673
+   }
+  },
+  {
+   "state": "stop 5",
+   "field": "braking",
+   "disc_C": 344.014993978,
+   "pins_C": 65.3150032362,
+   "p_mean_MPa": 4.0,
+   "disc_tilt_mm": 0.0706776888847479,
+   "plain": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.001406550533934,
+    "p_peak_MPa": 8.17846725,
+    "p_max_over_mean": 2.0552633959274944,
+    "contact_fraction": 0.8090909090909091,
+    "wear_taper": 2.0091937578819454
+   },
+   "plain + springs": {
+    "stroke_mm": 0.0,
+    "force_ratio": 0.9998208007118918,
+    "p_peak_MPa": 7.63779525,
+    "p_max_over_mean": 1.9220961997952632,
+    "contact_fraction": 0.9181818181818182,
+    "wear_taper": 1.877099051298116
+   },
+   "SMA pins": {
+    "stroke_mm": 0.05650400517792,
+    "force_ratio": 1.0000000011790882,
+    "p_peak_MPa": 5.09239325,
+    "p_max_over_mean": 1.276666183226507,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.6971145619898341
+   },
+   "SMA pins + springs 0.15 mm": {
+    "stroke_mm": 0.05650400517792,
+    "force_ratio": 0.9997323639609597,
+    "p_peak_MPa": 5.09419975,
+    "p_max_over_mean": 1.2771854653843426,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.69365277540407
+   },
+   "SMA pins + springs 0.08 mm": {
+    "stroke_mm": 0.05650400517792,
+    "force_ratio": 0.999936068240079,
+    "p_peak_MPa": 5.09503075,
+    "p_max_over_mean": 1.277132161676783,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.6935539629731124
+   }
+  },
+  {
+   "state": "stop 6",
+   "field": "braking",
+   "disc_C": 375.534683077,
+   "pins_C": 76.266504262,
+   "p_mean_MPa": 4.0,
+   "disc_tilt_mm": 0.07715338738171183,
+   "plain": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0016416948535225,
+    "p_peak_MPa": 8.4980125,
+    "p_max_over_mean": 2.1363906140092093,
+    "contact_fraction": 0.7727272727272727,
+    "wear_taper": 2.0776701384673757
+   },
+   "plain + springs": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.004833210997148,
+    "p_peak_MPa": 7.896039,
+    "p_max_over_mean": 1.9774521149331934,
+    "contact_fraction": 0.9090909090909091,
+    "wear_taper": 1.9336884852595264
+   },
+   "SMA pins": {
+    "stroke_mm": 0.0740264068192,
+    "force_ratio": 0.9993506577231668,
+    "p_peak_MPa": 4.57757675,
+    "p_max_over_mean": 1.1478901443290648,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.3210040860039584
+   },
+   "SMA pins + springs 0.15 mm": {
+    "stroke_mm": 0.0740264068192,
+    "force_ratio": 0.9996159934997558,
+    "p_peak_MPa": 4.57938975,
+    "p_max_over_mean": 1.148049985800916,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.32122839785821594
+   },
+   "SMA pins + springs 0.08 mm": {
+    "stroke_mm": 0.0740264068192,
+    "force_ratio": 0.9996404630487615,
+    "p_peak_MPa": 4.57949125,
+    "p_max_over_mean": 1.148046633977491,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.32122417639342593
+   }
+  },
+  {
+   "state": "stop 7",
+   "field": "braking",
+   "disc_C": 383.720381429,
+   "pins_C": 86.9529163283,
+   "p_mean_MPa": 4.0,
+   "disc_tilt_mm": 0.07883513349120404,
+   "plain": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0015570087816228,
+    "p_peak_MPa": 8.578808,
+    "p_max_over_mean": 2.1562545778627005,
+    "contact_fraction": 0.7727272727272727,
+    "wear_taper": 2.0944377009034283
+   },
+   "plain + springs": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0044228853052313,
+    "p_peak_MPa": 7.951079,
+    "p_max_over_mean": 1.9921185092259013,
+    "contact_fraction": 0.9090909090909091,
+    "wear_taper": 1.9481786544874302
+   },
+   "SMA pins": {
+    "stroke_mm": 0.08,
+    "force_ratio": 0.996810774230957,
+    "p_peak_MPa": 4.47602,
+    "p_max_over_mean": 1.1251539598377733,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.17229492956864034
+   },
+   "SMA pins + springs 0.15 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 0.9960359810569069,
+    "p_peak_MPa": 4.4733405,
+    "p_max_over_mean": 1.1253603312544669,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.1725153593425167
+   },
+   "SMA pins + springs 0.08 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 0.9999999195445668,
+    "p_peak_MPa": 4.48965025,
+    "p_max_over_mean": 1.1250068833449238,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.17309927381596502
+   }
+  },
+  {
+   "state": "stop 8",
+   "field": "braking",
+   "disc_C": 397.367524887,
+   "pins_C": 96.7183535685,
+   "p_mean_MPa": 4.0,
+   "disc_tilt_mm": 0.08163892975014703,
+   "plain": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.001914683416215,
+    "p_peak_MPa": 8.712298,
+    "p_max_over_mean": 2.19002054736593,
+    "contact_fraction": 0.7545454545454545,
+    "wear_taper": 2.122848960029922
+   },
+   "plain + springs": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0036031162608754,
+    "p_peak_MPa": 8.0402185,
+    "p_max_over_mean": 2.0162129111875777,
+    "contact_fraction": 0.9090909090909091,
+    "wear_taper": 1.9710256358664002
+   },
+   "SMA pins": {
+    "stroke_mm": 0.08,
+    "force_ratio": 0.995040559387207,
+    "p_peak_MPa": 4.51179725,
+    "p_max_over_mean": 1.135960120779077,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.26408411980926044
+   },
+   "SMA pins + springs 0.15 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 1.0001568922563033,
+    "p_peak_MPa": 4.53338025,
+    "p_max_over_mean": 1.135593356400812,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.26464990337659866
+   },
+   "SMA pins + springs 0.08 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 0.9999998234141957,
+    "p_peak_MPa": 4.53273525,
+    "p_max_over_mean": 1.1356082163918013,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.26463571286806686
+   }
+  },
+  {
+   "state": "stop 9",
+   "field": "braking",
+   "disc_C": 414.367642132,
+   "pins_C": 105.457393311,
+   "p_mean_MPa": 4.0,
+   "disc_tilt_mm": 0.08513159217285948,
+   "plain": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.001817321046916,
+    "p_peak_MPa": 8.8734145,
+    "p_max_over_mean": 2.230269093726109,
+    "contact_fraction": 0.7454545454545455,
+    "wear_taper": 2.156736835315351
+   },
+   "plain + springs": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0030738934603605,
+    "p_peak_MPa": 8.15184525,
+    "p_max_over_mean": 2.045425239274941,
+    "contact_fraction": 0.9,
+    "wear_taper": 1.9977576881272059
+   },
+   "SMA pins": {
+    "stroke_mm": 0.08,
+    "force_ratio": 0.9999999969482422,
+    "p_peak_MPa": 4.7048605,
+    "p_max_over_mean": 1.178472218398046,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.37751149988246874
+   },
+   "SMA pins + springs 0.15 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 1.0016570080843838,
+    "p_peak_MPa": 4.7123575,
+    "p_max_over_mean": 1.1784158687586155,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.37759372581438005
+   },
+   "SMA pins + springs 0.08 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 0.9999992339394309,
+    "p_peak_MPa": 4.70553675,
+    "p_max_over_mean": 1.1786497276928578,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.37768188216087617
+   }
+  },
+  {
+   "state": "stop 10",
+   "field": "braking",
+   "disc_C": 424.220688064,
+   "pins_C": 113.429126886,
+   "p_mean_MPa": 4.0,
+   "disc_tilt_mm": 0.08715589369854918,
+   "plain": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0017973113260485,
+    "p_peak_MPa": 8.9647685,
+    "p_max_over_mean": 2.2535882236067075,
+    "contact_fraction": 0.7363636363636363,
+    "wear_taper": 2.1763348113705376
+   },
+   "plain + springs": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0024637098832563,
+    "p_peak_MPa": 8.2141665,
+    "p_max_over_mean": 2.062397992898924,
+    "contact_fraction": 0.9,
+    "wear_taper": 2.012218272699297
+   },
+   "SMA pins": {
+    "stroke_mm": 0.08,
+    "force_ratio": 1.0000000003467906,
+    "p_peak_MPa": 4.80493275,
+    "p_max_over_mean": 1.2033898073303835,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.442612034153299
+   },
+   "SMA pins + springs 0.15 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 1.0039199679287998,
+    "p_peak_MPa": 4.822589,
+    "p_max_over_mean": 1.2034853593946322,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.4400211809499885
+   },
+   "SMA pins + springs 0.08 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 0.9999969759854404,
+    "p_peak_MPa": 4.80599175,
+    "p_max_over_mean": 1.2039877036056883,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.44043216545243835
+   }
+  },
+  {
+   "state": "light 60 s",
+   "field": "soak",
+   "disc_C": 298.88812285,
+   "pins_C": 122.393704115,
+   "p_mean_MPa": 1.0,
+   "disc_tilt_mm": 0.028110767744437156,
+   "plain": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0002513656887142,
+    "p_peak_MPa": 2.582849125,
+    "p_max_over_mean": 2.609546939640019,
+    "contact_fraction": 0.6454545454545455,
+    "wear_taper": 2.691584999379021
+   },
+   "plain + springs": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0028132127935236,
+    "p_peak_MPa": 1.1313289375,
+    "p_max_over_mean": 1.134019668977571,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.6077635651793039
+   },
+   "SMA pins": {
+    "stroke_mm": 0.08,
+    "force_ratio": 1.000349014824595,
+    "p_peak_MPa": 3.465077125,
+    "p_max_over_mean": 3.5106105969119503,
+    "contact_fraction": 0.4727272727272727,
+    "wear_taper": -3.19399247282484
+   },
+   "SMA pins + springs 0.15 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 0.9999999977458607,
+    "p_peak_MPa": 1.2455360625,
+    "p_max_over_mean": 1.2520041149402572,
+    "contact_fraction": 1.0,
+    "wear_taper": -0.23167245116988394
+   },
+   "SMA pins + springs 0.08 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 1.0000000048550692,
+    "p_peak_MPa": 1.419288,
+    "p_max_over_mean": 1.4266670072214105,
+    "contact_fraction": 1.0,
+    "wear_taper": -0.6664565248023777
+   }
+  },
+  {
+   "state": "light 120 s",
+   "field": "soak",
+   "disc_C": 240.118133562,
+   "pins_C": 124.748275605,
+   "p_mean_MPa": 1.0,
+   "disc_tilt_mm": 0.02258338130361914,
+   "plain": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0002193668232722,
+    "p_peak_MPa": 2.324525875,
+    "p_max_over_mean": 2.345972704311886,
+    "contact_fraction": 0.7181818181818181,
+    "wear_taper": 2.447410828451432
+   },
+   "plain + springs": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0003896460793236,
+    "p_peak_MPa": 1.112356625,
+    "p_max_over_mean": 1.1180285469970916,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.5493313003067511
+   },
+   "SMA pins": {
+    "stroke_mm": 0.08,
+    "force_ratio": 1.000237329208038,
+    "p_peak_MPa": 3.655207125,
+    "p_max_over_mean": 3.7102115478334072,
+    "contact_fraction": 0.44545454545454544,
+    "wear_taper": -3.387305477903731
+   },
+   "SMA pins + springs 0.15 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 1.0000000014218418,
+    "p_peak_MPa": 1.2642968125,
+    "p_max_over_mean": 1.271236725369177,
+    "contact_fraction": 1.0,
+    "wear_taper": -0.2947473628363105
+   },
+   "SMA pins + springs 0.08 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 0.9976186368768866,
+    "p_peak_MPa": 1.4589960625,
+    "p_max_over_mean": 1.4705136575874695,
+    "contact_fraction": 1.0,
+    "wear_taper": -0.7811152857739423
+   }
+  },
+  {
+   "state": "light 180 s",
+   "field": "soak",
+   "disc_C": 194.650570602,
+   "pins_C": 122.1033449,
+   "p_mean_MPa": 1.0,
+   "disc_tilt_mm": 0.018307103665204473,
+   "plain": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0001552749167788,
+    "p_peak_MPa": 2.1010601875,
+    "p_max_over_mean": 2.118895606436696,
+    "contact_fraction": 0.7909090909090909,
+    "wear_taper": 2.236270365305729
+   },
+   "plain + springs": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0000584154996004,
+    "p_peak_MPa": 1.1006685625,
+    "p_max_over_mean": 1.1068991335747853,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.5034422033618181
+   },
+   "SMA pins": {
+    "stroke_mm": 0.08,
+    "force_ratio": 0.9984937926336107,
+    "p_peak_MPa": 3.8246335,
+    "p_max_over_mean": 3.89327728623139,
+    "contact_fraction": 0.42727272727272725,
+    "wear_taper": -3.532553766065412
+   },
+   "SMA pins + springs 0.15 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 0.9969100864757191,
+    "p_peak_MPa": 1.275858875,
+    "p_max_over_mean": 1.2871280123112319,
+    "contact_fraction": 1.0,
+    "wear_taper": -0.3458137000049313
+   },
+   "SMA pins + springs 0.08 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 0.9952250529202548,
+    "p_peak_MPa": 1.48962775,
+    "p_max_over_mean": 1.5053405213845739,
+    "contact_fraction": 1.0,
+    "wear_taper": -0.871557299084578
+   }
+  },
+  {
+   "state": "light 240 s",
+   "field": "soak",
+   "disc_C": 159.381729515,
+   "pins_C": 116.630581999,
+   "p_mean_MPa": 1.0,
+   "disc_tilt_mm": 0.014990027783969725,
+   "plain": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.001435729781064,
+    "p_peak_MPa": 1.9158764375,
+    "p_max_over_mean": 1.9277551237905464,
+    "contact_fraction": 0.8636363636363636,
+    "wear_taper": 2.0530353469440343
+   },
+   "plain + springs": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0000090126037597,
+    "p_peak_MPa": 1.092580875,
+    "p_max_over_mean": 1.099014249645945,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.4676792181930256
+   },
+   "SMA pins": {
+    "stroke_mm": 0.08,
+    "force_ratio": 0.9991832560959653,
+    "p_peak_MPa": 3.972834375,
+    "p_max_over_mean": 4.044480782381968,
+    "contact_fraction": 0.41818181818181815,
+    "wear_taper": -3.637767619008286
+   },
+   "SMA pins + springs 0.15 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 1.0000000917954879,
+    "p_peak_MPa": 1.2917144375,
+    "p_max_over_mean": 1.2993307555968414,
+    "contact_fraction": 1.0,
+    "wear_taper": -0.38188689079148536
+   },
+   "SMA pins + springs 0.08 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 1.000000177418102,
+    "p_peak_MPa": 1.519892375,
+    "p_max_over_mean": 1.528869398560717,
+    "contact_fraction": 1.0,
+    "wear_taper": -0.9337517904215561
+   }
+  },
+  {
+   "state": "light 300 s",
+   "field": "soak",
+   "disc_C": 131.954926872,
+   "pins_C": 109.776521549,
+   "p_mean_MPa": 1.0,
+   "disc_tilt_mm": 0.012149404741981186,
+   "plain": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.002218289011175,
+    "p_peak_MPa": 1.747230375,
+    "p_max_over_mean": 1.7551939106835033,
+    "contact_fraction": 0.9363636363636364,
+    "wear_taper": 1.845711959839354
+   },
+   "plain + springs": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0000015796314585,
+    "p_peak_MPa": 1.0863684375,
+    "p_max_over_mean": 1.0929389166025696,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.43696697464420536
+   },
+   "SMA pins": {
+    "stroke_mm": 0.08,
+    "force_ratio": 0.9998933967704122,
+    "p_peak_MPa": 4.0981535,
+    "p_max_over_mean": 4.171105419394534,
+    "contact_fraction": 0.4090909090909091,
+    "wear_taper": -3.7248784955421668
+   },
+   "SMA pins + springs 0.15 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 1.0000000497644599,
+    "p_peak_MPa": 1.3031531875,
+    "p_max_over_mean": 1.3110356723433993,
+    "contact_fraction": 1.0,
+    "wear_taper": -0.41463175127189517
+   },
+   "SMA pins + springs 0.08 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 0.9999783844687722,
+    "p_peak_MPa": 1.5418111875,
+    "p_max_over_mean": 1.5511878823135168,
+    "contact_fraction": 1.0,
+    "wear_taper": -0.9923520904108003
+   }
+  },
+  {
+   "state": "medium 120 s",
+   "field": "soak",
+   "disc_C": 240.118133562,
+   "pins_C": 124.748275605,
+   "p_mean_MPa": 2.0,
+   "disc_tilt_mm": 0.02258338130361914,
+   "plain": {
+    "stroke_mm": 0.0,
+    "force_ratio": 0.9999094690322876,
+    "p_peak_MPa": 3.382377625,
+    "p_max_over_mean": 1.7029130551520246,
+    "contact_fraction": 0.9636363636363636,
+    "wear_taper": 1.7587219467992983
+   },
+   "plain + springs": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.0005307708425955,
+    "p_peak_MPa": 2.332365125,
+    "p_max_over_mean": 1.1735014660280336,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.6989148116533228
+   },
+   "SMA pins": {
+    "stroke_mm": 0.08,
+    "force_ratio": 0.9967213490307331,
+    "p_peak_MPa": 5.22971775,
+    "p_max_over_mean": 2.649644159106871,
+    "contact_fraction": 0.6272727272727273,
+    "wear_taper": -2.380298284507783
+   },
+   "SMA pins + springs 0.15 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 1.0018535300601612,
+    "p_peak_MPa": 2.975001625,
+    "p_max_over_mean": 1.4962447540932302,
+    "contact_fraction": 1.0,
+    "wear_taper": -0.5687400835073536
+   },
+   "SMA pins + springs 0.08 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 1.003211830035123,
+    "p_peak_MPa": 3.478146,
+    "p_max_over_mean": 1.747875731331169,
+    "contact_fraction": 1.0,
+    "wear_taper": -1.020217209923599
+   }
+  },
+  {
+   "state": "medium 240 s",
+   "field": "soak",
+   "disc_C": 159.381729515,
+   "pins_C": 116.630581999,
+   "p_mean_MPa": 2.0,
+   "disc_tilt_mm": 0.014990027783969725,
+   "plain": {
+    "stroke_mm": 0.0,
+    "force_ratio": 0.9999999998612837,
+    "p_peak_MPa": 2.903932,
+    "p_max_over_mean": 1.4616871349744918,
+    "contact_fraction": 1.0,
+    "wear_taper": 1.2980623622542713
+   },
+   "plain + springs": {
+    "stroke_mm": 0.0,
+    "force_ratio": 1.000173013236306,
+    "p_peak_MPa": 2.219974625,
+    "p_max_over_mean": 1.1173299340881107,
+    "contact_fraction": 1.0,
+    "wear_taper": 0.5737533947944569
+   },
+   "SMA pins": {
+    "stroke_mm": 0.08,
+    "force_ratio": 0.9981003507410261,
+    "p_peak_MPa": 5.570597,
+    "p_max_over_mean": 2.8238664213840408,
+    "contact_fraction": 0.5909090909090909,
+    "wear_taper": -2.556733836394762
+   },
+   "SMA pins + springs 0.15 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 1.0012818386598066,
+    "p_peak_MPa": 3.115302875,
+    "p_max_over_mean": 1.5683502073311733,
+    "contact_fraction": 1.0,
+    "wear_taper": -0.688697282157186
+   },
+   "SMA pins + springs 0.08 mm": {
+    "stroke_mm": 0.08,
+    "force_ratio": 1.0013249733621423,
+    "p_peak_MPa": 3.701431125,
+    "p_max_over_mean": 1.864481204610959,
+    "contact_fraction": 1.0,
+    "wear_taper": -1.203861506192564
+   }
+  }
+ ]
+}
