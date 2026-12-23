@@ -1,0 +1,38 @@
+{
+ "rows_r_mm": [
+  116.0,
+  126.0,
+  137.5,
+  149.0,
+  159.0
+ ],
+ "cols_deg": [
+  -18.0,
+  -9.0,
+  0.0,
+  9.0,
+  18.0
+ ],
+ "stack_mm": 3.5,
+ "recovery_strain": 0.03,
+ "pin_len_mm": [
+  1.93,
+  1.536,
+  1.083,
+  0.63,
+  0.236
+ ],
+ "stroke_mm": [
+  0.0579,
+  0.0461,
+  0.0325,
+  0.0189,
+  0.0071
+ ],
+ "springs": true,
+ "taper_mm": 0.01,
+ "pin_stroke_mm": 0.065,
+ "carrier_mm": 4.55,
+ "components": 105,
+ "interferences": []
+}

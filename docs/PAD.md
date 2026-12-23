@@ -366,6 +366,41 @@ spring travel and a fast-reacting alloy.
 **Effect on the pins.** The springs are in series with the pins, so they change neither the pin stress in a
 hard stop nor the 3 MPa needed to reset them (section 8). The thermal path is unchanged.
 
+### 7a. Evolving it: a fixed carrier taper (`pad/pad_evolve.py`)
+
+The cold stops are weak because the pins have not warmed yet. A fixed taper does not need to warm: the carrier
+is made very slightly thicker at the inner edge, so the pad starts with part of the correction built in and the
+pins only add the rest when hot. Ten tapered designs were run through the same 18 states as above (taper at the inner
+edge, falling to zero at the outer edge, plus the hot pin stroke):
+
+| Design | Stops 1-3 from cold | Stops 6-10 | Medium stops | Mean | Worst |
+|---|---|---|---|---|---|
+| No taper, 0.08 mm pins (above) | 1.52 / 1.58 / 1.61 | 1.13-1.20 | 1.50 / 1.57 | 1.32 | 1.61 |
+| **0.01 mm taper, 0.065 mm pins** | **1.38 / 1.47 / 1.54** | 1.16-1.27 | **1.45 / 1.52** | **1.30** | **1.54** |
+| 0.01 mm taper, 0.07 mm pins | 1.38 / 1.46 / 1.52 | 1.13-1.20 | 1.50 / 1.57 | 1.29 | 1.57 |
+| 0.015 mm taper, 0.065 mm pins | 1.31 / 1.39 / 1.47 | 1.13-1.20 | 1.50 / 1.57 | 1.28 | 1.57 |
+| 0.02 mm taper, 0.065 mm pins | 1.24 / 1.32 / 1.39 | 1.12-1.18 | 1.54 / 1.62 | 1.27 | 1.62 |
+| 0.02 mm taper, 0.08 mm pins | 1.24 / 1.29 / 1.34 | lifts off | 1.69 / 1.77 | - | 1.77 |
+| 0.03-0.04 mm taper | 1.09-1.26 | lifts off | 1.64-1.98 | - | 1.71-1.98 |
+
+"Lifts off" means part of the pad face left the disc in some states after the run, so the taper plus the hot
+pins were too much. One more run, with no taper and the pin stroke cut to 0.05 mm, was worse (worst 1.70).
+
+![Pad evolution](../pad/Pad_Evolve.png)
+
+**What it shows:**
+* A taper trades the cold stops against the hot ones. More taper helps the first stops from cold and hurts
+  the last stops of the run, and from 0.02 mm with full pin stroke the pad starts to lift off.
+* 0.01 mm of taper with 0.065 mm of pin stroke is the best balance found. It lowers the worst case from 1.61 to
+  1.54, the first stops from cold from 1.52-1.61 to 1.38-1.54, and the hottest stops from 1.57 to 1.52.
+* It is slightly worse in stops 6-10 (up to 1.27 against 1.20), where the pad is already in good contact.
+* The pins do less work: 0.065 mm of stroke instead of 0.08 mm, so the NiTi is about 20 % shorter.
+
+**Hardware.** The taper is 0.01 mm across the 55 mm pad face, which is within a ground carrier's flatness
+tolerance, so it has to be ground in on purpose and checked. In the model it is built into the spacers
+(`pad/cad_v3`, `SPRINGS=1 TAPER=0.01 PIN_STROKE=0.065 python pad/pad_cad.py`; 105 parts, no interferences).
+A cut-away (`pad/pad_cutaway.py`) hides the carrier to show the disc springs under each pin stack.
+
 ## 8. Pin sizing and reset (`pad/pad_pins.py`)
 
 The 25 pins carry the whole clamp load, so their total area sets their stress. Two needs pull opposite ways:
@@ -410,8 +445,10 @@ A spring per pin is no answer: it would need 850 N per Ø3 pin. Two practical wa
 * **Springs modelled as a smeared layer.** The disc springs of section 7 are a uniform soft layer with a hard
   stop, not 25 separate springs, and their hysteresis and friction are left out. Their fatigue life, being
   pressed flat in every hard stop, is not checked. The extra pedal travel is estimated, not measured.
-* **First stops from cold.** Neither the pins nor the springs help the first two or three hard stops from
-  cold (1.52-1.61 times the mean).
+* **First stops from cold.** The pins cannot help the first two or three hard stops from cold. The 0.01 mm
+  taper of section 7a brings them from 1.52-1.61 to 1.38-1.54 times the mean, but does not remove the problem.
+* **Taper tolerance.** The taper of section 7a is 0.01 mm, the same size as normal grinding error, and its
+  sensitivity to manufacturing scatter is not checked.
 * **Simple wear model.** Wear is pressure times speed. Real pad wear also depends on temperature.
 * **Pressure-dependent effects not modelled.** The friction material is linear, and the friction
   coefficient is not modelled.

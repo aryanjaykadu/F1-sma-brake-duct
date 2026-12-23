@@ -11,6 +11,10 @@ The outboard pad of a 330 mm vented front disc, pressed onto the disc face at z 
   piston           54 mm cup on the carrier, for context
   disc segment     r 100-170, +-40 deg, z -28-0, grey iron, for context
 The inboard pad is the mirror: its pins are longest at the outer row.
+With SPRINGS=1 (the overcorrection fix, PAD.md section 7) each pin stack sits on two nested disc springs,
+8 x 4.2 x 0.45 mm, in a 1.05 mm counterbore under the carrier (drawn flat, as at 2 MPa), and the carrier grows by
+1.05 mm. TAPER (mm) adds a fixed taper: each spacer is longer by TAPER x (165 - r) / 55, so the stack tops stand
+proud of the carrier by up to TAPER at the inner edge.
 Writes pad/cad/*.SLDPRT, Pad_Assembly.SLDASM/.STEP, renders and pad_layout.json.
 """
 from __future__ import annotations
@@ -26,19 +30,26 @@ from product_cad import interferences, render  # noqa: E402
 from rig_cad import MM, along, cyl, sketch_plane, subtract  # noqa: E402
 from swlib import SW, byref_long, call, dbl_array, get, nothing  # noqa: E402
 
-OUT = os.path.join(HERE, "cad")
+OUT = os.path.join(HERE, os.environ.get("OUT_DIR") or ("cad_v2" if os.environ.get("SPRINGS") == "1" else "cad"))
 R0, R1 = 110.0, 165.0
 STACK, EPS = 3.5, 0.03
 ROWS_R = (116.0, 126.0, 137.5, 149.0, 159.0)
 COLS_DEG = (-18.0, -9.0, 0.0, 9.0, 18.0)
 PIN_R, HOLE_R = 1.5, 1.6
-L_MAX = 3.4
+L_MAX = float(os.environ.get("PIN_STROKE", "0.102")) / EPS  # NiTi at the inner row (stroke / 3 %)
+SPRINGS = os.environ.get("SPRINGS") == "1"
+TAPER = float(os.environ.get("TAPER", "0"))
+DS_OD, DS_ID, DS_T, DS_N = 8.0, 4.2, 0.45, 2      # disc springs, nested pair, drawn flat
+DS_H = DS_N * DS_T + (0.15 if SPRINGS else 0.0)  # pocket depth: flat pair plus the spring travel
+Z_PIN = 15.5 + (DS_H if SPRINGS else 0.0)        # bottom of the NiTi pins
+Z_TOP = Z_PIN + STACK                            # carrier top, where the piston bears
 COLOURS = {  # rgb, ambient, diffuse, specular, shininess, transparency
     "friction": (0.36, 0.27, 0.20, 0.5, 0.9, 0.2, 0.2, 0.0),
     "steel": (0.72, 0.72, 0.74, 0.5, 0.8, 0.9, 0.8, 0.0),
     "stainless": (0.82, 0.83, 0.85, 0.5, 0.8, 0.9, 0.9, 0.0),
     "niti": (0.06, 0.06, 0.07, 0.4, 0.9, 0.3, 0.3, 0.0),
     "piston": (0.80, 0.55, 0.15, 0.5, 0.8, 0.7, 0.6, 0.0),
+    "spring": (0.20, 0.35, 0.65, 0.5, 0.9, 0.8, 0.7, 0.0),
     "iron": (0.35, 0.35, 0.37, 0.5, 0.8, 0.4, 0.3, 0.55),
 }
 
@@ -46,6 +57,10 @@ COLOURS = {  # rgb, ambient, diffuse, specular, shininess, transparency
 def pin_len(r):
     """NiTi length in the stack at radius r: longest at the inner edge (outboard pad)."""
     return L_MAX * (R1 - r) / (R1 - R0)
+
+
+def taper_at(r):
+    return TAPER * (R1 - r) / (R1 - R0)
 
 
 def sector(p, r0, r1, half_deg, z0, z1, name, n=24):
@@ -79,13 +94,17 @@ def backing_plate(p):
 
 
 def carrier(p):
-    body = sector(p, 112.0, 163.0, 24.0, 15.5, 19.0, "carrier")
+    body = sector(p, 112.0, 163.0, 24.0, 15.5, Z_TOP, "carrier")
     for i, r in enumerate(ROWS_R):
         for j, a in enumerate(COLS_DEG):
             x, y = r * math.sin(math.radians(a)), r * math.cos(math.radians(a))
-            h = cyl(p, "z", (x, y), HOLE_R, 15.0, 19.5, f"hole_{i}_{j}")
+            h = cyl(p, "z", (x, y), HOLE_R, 15.0, Z_TOP + 0.5, f"hole_{i}_{j}")
             body = [b for b in p.bodies() if abs(get(b, "GetBodyBox")[3] - get(b, "GetBodyBox")[0]) > 0.05][0]
             subtract(p, body, [h], f"hole {i} {j}")
+            if SPRINGS:
+                cb = cyl(p, "z", (x, y), DS_OD / 2 + 0.2, 15.0, 15.5 + DS_H, f"cbore_{i}_{j}")
+                body = [b for b in p.bodies() if abs(get(b, "GetBodyBox")[3] - get(b, "GetBodyBox")[0]) > 0.05][0]
+                subtract(p, body, [cb], f"counterbore {i} {j}")
     return "stainless"
 
 
@@ -103,10 +122,18 @@ def make_spacer(length):
     return fn
 
 
+def disc_spring(p):
+    body = cyl(p, "z", (0, 0), DS_OD / 2, 0.0, DS_T, "spring")
+    hole = cyl(p, "z", (0, 0), DS_ID / 2, -0.1, DS_T + 0.1, "spring hole")
+    subtract(p, body, [hole], "spring bore")
+    return "spring"
+
+
 def piston(p):
     c = 0.5 * (R0 + R1)
-    body = cyl(p, "z", (0, c), 27.0, 19.0, 49.0, "piston")
-    bore = cyl(p, "z", (0, c), 22.0, 23.0, 50.0, "bore")
+    z0 = Z_TOP + TAPER
+    body = cyl(p, "z", (0, c), 27.0, z0, z0 + 30.0, "piston")
+    bore = cyl(p, "z", (0, c), 22.0, z0 + 4.0, z0 + 31.0, "bore")
     subtract(p, body, [bore], "piston bore")
     return "piston"
 
@@ -122,7 +149,9 @@ def part_list():
     for i, r in enumerate(ROWS_R):
         L = pin_len(r)
         parts.append((f"Pad_NiTi_Pin_row{i + 1}", make_pin(L)))
-        parts.append((f"Pad_Spacer_row{i + 1}", make_spacer(STACK - L)))
+        parts.append((f"Pad_Spacer_row{i + 1}", make_spacer(STACK - L + taper_at(r))))
+    if SPRINGS:
+        parts.append(("Pad_Disc_Spring", disc_spring))
     return parts
 
 
@@ -136,8 +165,11 @@ def placements():
         L = pin_len(r)
         for a in COLS_DEG:
             x, y = r * math.sin(math.radians(a)), r * math.cos(math.radians(a))
-            out.append((f"Pad_NiTi_Pin_row{i + 1}", ROT_ID, (x, y, 15.5)))
-            out.append((f"Pad_Spacer_row{i + 1}", ROT_ID, (x, y, 15.5 + L)))
+            out.append((f"Pad_NiTi_Pin_row{i + 1}", ROT_ID, (x, y, Z_PIN)))
+            out.append((f"Pad_Spacer_row{i + 1}", ROT_ID, (x, y, Z_PIN + L)))
+            if SPRINGS:
+                for k in range(DS_N):
+                    out.append(("Pad_Disc_Spring", ROT_ID, (x, y, 15.5 + 0.15 + k * DS_T)))
     return out
 
 
@@ -196,6 +228,7 @@ def main():
     layout = {"rows_r_mm": ROWS_R, "cols_deg": COLS_DEG, "stack_mm": STACK, "recovery_strain": EPS,
               "pin_len_mm": [round(pin_len(r), 3) for r in ROWS_R],
               "stroke_mm": [round(EPS * pin_len(r), 4) for r in ROWS_R],
+              "springs": SPRINGS, "taper_mm": TAPER, "pin_stroke_mm": round(EPS * L_MAX, 4), "carrier_mm": round(Z_TOP - 15.5, 3),
               "components": len(placements()), "interferences": clashes}
     json.dump(layout, open(os.path.join(OUT, "pad_layout.json"), "w"), indent=1)
     print("DONE", json.dumps(layout), flush=True)

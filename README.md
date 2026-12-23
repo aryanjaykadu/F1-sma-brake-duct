@@ -207,10 +207,15 @@ light stop the pad floats on the springs; in a hard stop the pins set the tilt.
 |---|---|---|
 | Plain pad | 2.61 | 1.76-2.61 |
 | SMA pins alone | 4.17 | 3.51-4.17 |
-| **SMA pins on disc springs** | **1.61** | **1.25-1.31** |
+| SMA pins on disc springs | 1.61 | 1.25-1.31 |
+| **+ 0.01 mm carrier taper, 0.065 mm pins** | **1.54** | **1.23-1.29** |
 
-The cost is about 14 mm of extra soft pedal travel, and the first two or three
-stops from cold are still not helped. The build and test plan is in
+The cost is about 14 mm of extra soft pedal travel. The pins cannot help the
+first two or three stops from cold, so a fixed 0.01 mm taper ground into the
+carrier does part of the job from the start and the pins add the rest when
+hot. Out of ten tapers tried, this one lowers the worst case from 1.61 to 1.54
+and the first stops from cold from 1.52-1.61 to 1.38-1.54; more taper helps the
+cold stops but lifts the pad off after a hot run (docs/PAD.md, section 7a). The build and test plan is in
 [docs/PAD_BUILD.md](docs/PAD_BUILD.md).
 
 **Prior art.** Coning is only compensated with fixed geometry (a tapered disc

@@ -1,0 +1,1677 @@
+{
+ "thermal": "thermal.json",
+ "designs": {
+  "taper 0.000 + pins 0.050": {
+   "taper_mm": 0.0,
+   "pin_stroke_mm": 0.05,
+   "worst": 1.7003588653219472,
+   "mean": 1.3951521630236372,
+   "states": [
+    {
+     "state": "cold stop",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 7.552787999998146e-07,
+     "force_ratio": 1.0000000040921297,
+     "p_max_over_mean": 1.0761717945829707,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 1",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0004980482765000005,
+     "force_ratio": 0.9987579165025191,
+     "p_max_over_mean": 1.5321760848409574,
+     "contact_fraction": 0.9818181818181818
+    },
+    {
+     "state": "stop 2",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0058961890908,
+     "force_ratio": 0.9986503429066051,
+     "p_max_over_mean": 1.6217166799937754,
+     "contact_fraction": 0.9636363636363636
+    },
+    {
+     "state": "stop 3",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.013580738363000004,
+     "force_ratio": 0.9956845983678644,
+     "p_max_over_mean": 1.7003588653219472,
+     "contact_fraction": 0.9454545454545454
+    },
+    {
+     "state": "stop 4",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0240310184588,
+     "force_ratio": 0.9979912089607932,
+     "p_max_over_mean": 1.625959476283451,
+     "contact_fraction": 0.9545454545454546
+    },
+    {
+     "state": "stop 5",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0353150032362,
+     "force_ratio": 0.9999144985198974,
+     "p_max_over_mean": 1.5664216731437772,
+     "contact_fraction": 0.9545454545454546
+    },
+    {
+     "state": "stop 6",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.046266504262,
+     "force_ratio": 1.0029475703846324,
+     "p_max_over_mean": 1.5072839569326397,
+     "contact_fraction": 0.9636363636363636
+    },
+    {
+     "state": "stop 7",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.05,
+     "force_ratio": 1.0036266362276944,
+     "p_max_over_mean": 1.4789573416057784,
+     "contact_fraction": 0.9636363636363636
+    },
+    {
+     "state": "stop 8",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.05,
+     "force_ratio": 1.004360757966475,
+     "p_max_over_mean": 1.5181144076243938,
+     "contact_fraction": 0.9636363636363636
+    },
+    {
+     "state": "stop 9",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.05,
+     "force_ratio": 1.0047341479908336,
+     "p_max_over_mean": 1.5665657632441699,
+     "contact_fraction": 0.9454545454545454
+    },
+    {
+     "state": "stop 10",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.05,
+     "force_ratio": 1.0048852925734086,
+     "p_max_over_mean": 1.591751577298706,
+     "contact_fraction": 0.9454545454545454
+    },
+    {
+     "state": "light 60 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.05,
+     "force_ratio": 1.000000002566251,
+     "p_max_over_mean": 1.1426785480231196,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 120 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.05,
+     "force_ratio": 0.9999999961159446,
+     "p_max_over_mean": 1.1544655934467176,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 180 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.05,
+     "force_ratio": 1.0000000022194602,
+     "p_max_over_mean": 1.1657254028894546,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 240 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.05,
+     "force_ratio": 1.0000000019420276,
+     "p_max_over_mean": 1.1748763256238528,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 300 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.05,
+     "force_ratio": 0.999999998404763,
+     "p_max_over_mean": 1.183174057401902,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 120 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.05,
+     "force_ratio": 1.0016428619384765,
+     "p_max_over_mean": 1.221088003448419,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 240 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.05,
+     "force_ratio": 1.0012710759076204,
+     "p_max_over_mean": 1.2852533827194408,
+     "contact_fraction": 1.0
+    }
+   ]
+  },
+  "taper 0.020 + pins 0.065": {
+   "taper_mm": 0.02,
+   "pin_stroke_mm": 0.065,
+   "worst": 1.615803767431416,
+   "mean": 1.2730305897296963,
+   "states": [
+    {
+     "state": "cold stop",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.02000098186244,
+     "force_ratio": 0.999999998959628,
+     "p_max_over_mean": 1.1093706110820878,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 1",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.02064746275945,
+     "force_ratio": 0.999999995283647,
+     "p_max_over_mean": 1.2375900620340385,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 2",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.02766504581804,
+     "force_ratio": 0.9998045075850053,
+     "p_max_over_mean": 1.3182496785540552,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 3",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.037654959871900005,
+     "force_ratio": 0.9999150014010343,
+     "p_max_over_mean": 1.3915390566843984,
+     "contact_fraction": 0.990909090909091
+    },
+    {
+     "state": "stop 4",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.051240323996440004,
+     "force_ratio": 0.9999895383661443,
+     "p_max_over_mean": 1.2598399994436984,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 5",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.06590950420706,
+     "force_ratio": 0.9999348844354803,
+     "p_max_over_mean": 1.160120288086159,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 6",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0801464555406,
+     "force_ratio": 1.0000960356972435,
+     "p_max_over_mean": 1.1441141528482028,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 7",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 1.0027965838345614,
+     "p_max_over_mean": 1.1823943749340133,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 8",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 1.0021574263832786,
+     "p_max_over_mean": 1.1524147678032244,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 9",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 1.0033630756724965,
+     "p_max_over_mean": 1.1221091539883166,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 10",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 0.9999995147011497,
+     "p_max_over_mean": 1.1469874628881003,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 60 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 1.0000000012137673,
+     "p_max_over_mean": 1.2727491839996223,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 120 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 0.9999999968788841,
+     "p_max_over_mean": 1.2921951238306968,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 180 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 1.0000000018726696,
+     "p_max_over_mean": 1.3086467141852587,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 240 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 0.9999999956997958,
+     "p_max_over_mean": 1.322320936406003,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 300 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 1.0000000021847812,
+     "p_max_over_mean": 1.3340299785076888,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 120 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 1.0018372536182403,
+     "p_max_over_mean": 1.544075302427555,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 240 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 1.000994278717041,
+     "p_max_over_mean": 1.615803767431416,
+     "contact_fraction": 1.0
+    }
+   ]
+  },
+  "taper 0.020 + pins 0.080": {
+   "taper_mm": 0.02,
+   "pin_stroke_mm": 0.08,
+   "worst": 1.7669148429162327,
+   "mean": NaN,
+   "states": [
+    {
+     "state": "cold stop",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.02000120844608,
+     "force_ratio": 1.0000000045776367,
+     "p_max_over_mean": 1.1093713626182145,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 1",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0207968772424,
+     "force_ratio": 0.9999999977111816,
+     "p_max_over_mean": 1.2356181925376288,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 2",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.02943390254528,
+     "force_ratio": 0.9999433846907182,
+     "p_max_over_mean": 1.2948840681929432,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 3",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.04172918138080001,
+     "force_ratio": 0.9999681992964311,
+     "p_max_over_mean": 1.3366471829962352,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 4",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.058449629534080005,
+     "force_ratio": 0.9999917651783337,
+     "p_max_over_mean": 1.1682264797953108,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 5",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.07650400517792,
+     "force_ratio": 0.9994887180675159,
+     "p_max_over_mean": 1.1710146620834145,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 6",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0940264068192,
+     "force_ratio": 0.9999688982876864,
+     "p_max_over_mean": 1.319970149524057,
+     "contact_fraction": 0.990909090909091
+    },
+    {
+     "state": "stop 7",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.1,
+     "force_ratio": 4.423902117361484e-12,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "stop 8",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.1,
+     "force_ratio": 1.1832029982046648e-12,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "stop 9",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.1,
+     "force_ratio": 2.0496008801274e-11,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "stop 10",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.1,
+     "force_ratio": 4.659880439496853e-11,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "light 60 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.1,
+     "force_ratio": 0.9999972240447998,
+     "p_max_over_mean": 1.3371394768150826,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 120 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.1,
+     "force_ratio": 1.0016554809570313,
+     "p_max_over_mean": 1.3593482318408447,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 180 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.1,
+     "force_ratio": 0.9999922398653898,
+     "p_max_over_mean": 1.3776058576046075,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 240 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.1,
+     "force_ratio": 0.999999943819913,
+     "p_max_over_mean": 1.391291425387469,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 300 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.1,
+     "force_ratio": 1.0000409165815873,
+     "p_max_over_mean": 1.403164006679292,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 120 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.1,
+     "force_ratio": 1.0018993069648743,
+     "p_max_over_mean": 1.6878244944721605,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 240 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.1,
+     "force_ratio": 1.0004531535365364,
+     "p_max_over_mean": 1.7669148429162327,
+     "contact_fraction": 1.0
+    }
+   ]
+  },
+  "taper 0.030 + pins 0.065": {
+   "taper_mm": 0.03,
+   "pin_stroke_mm": 0.065,
+   "worst": 1.7142081495571346,
+   "mean": NaN,
+   "states": [
+    {
+     "state": "cold stop",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.030000981862439997,
+     "force_ratio": 1.0000000012484465,
+     "p_max_over_mean": 1.143657730252499,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 1",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.03064746275945,
+     "force_ratio": 0.9999999965320934,
+     "p_max_over_mean": 1.1099371494662824,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 2",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.03766504581804,
+     "force_ratio": 0.9999688766479492,
+     "p_max_over_mean": 1.1863423609844725,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 3",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.04765495987190001,
+     "force_ratio": 0.9999989562988282,
+     "p_max_over_mean": 1.258590991340506,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 4",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.06124032399644,
+     "force_ratio": 0.9999917053916237,
+     "p_max_over_mean": 1.1365792958540166,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 5",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.07590950420706,
+     "force_ratio": 0.9997267010081898,
+     "p_max_over_mean": 1.1640103192384128,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 6",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0901464555406,
+     "force_ratio": 0.9999999408375133,
+     "p_max_over_mean": 1.2673134158360075,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 7",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.095,
+     "force_ratio": 9.535667479874313e-12,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "stop 8",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.095,
+     "force_ratio": 1.5223204999611797e-12,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "stop 9",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.095,
+     "force_ratio": 7.272733042058958e-12,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "stop 10",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.095,
+     "force_ratio": 1.973287246735047e-11,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "light 60 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.095,
+     "force_ratio": 1.000890129852295,
+     "p_max_over_mean": 1.3143886691084554,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 120 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.095,
+     "force_ratio": 1.0001719723094593,
+     "p_max_over_mean": 1.336915756181186,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 180 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.095,
+     "force_ratio": 1.0000107071616433,
+     "p_max_over_mean": 1.3546136216637406,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 240 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.095,
+     "force_ratio": 0.9999999861283736,
+     "p_max_over_mean": 1.3683012567643236,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 300 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.095,
+     "force_ratio": 0.9999999901164662,
+     "p_max_over_mean": 1.380018458161016,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 120 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.095,
+     "force_ratio": 1.0017534621238708,
+     "p_max_over_mean": 1.6397003789371787,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 240 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.095,
+     "force_ratio": 1.0004847482898018,
+     "p_max_over_mean": 1.7142081495571346,
+     "contact_fraction": 1.0
+    }
+   ]
+  },
+  "taper 0.030 + pins 0.080": {
+   "taper_mm": 0.03,
+   "pin_stroke_mm": 0.08,
+   "worst": 1.8747097437587996,
+   "mean": NaN,
+   "states": [
+    {
+     "state": "cold stop",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.030001208446079997,
+     "force_ratio": 1.00000000110973,
+     "p_max_over_mean": 1.143658551141211,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 1",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0307968772424,
+     "force_ratio": 1.0000000040227717,
+     "p_max_over_mean": 1.1082390965424724,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 2",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.039433902545279995,
+     "force_ratio": 0.9999607607754794,
+     "p_max_over_mean": 1.1630181190272,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 3",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0517291813808,
+     "force_ratio": 0.99999570943659,
+     "p_max_over_mean": 1.2049240600310511,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 4",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.06844962953408,
+     "force_ratio": 0.999974278120561,
+     "p_max_over_mean": 1.143203541211158,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 5",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.08650400517792001,
+     "force_ratio": 0.999994893022017,
+     "p_max_over_mean": 1.300170080688526,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 6",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.1040264068192,
+     "force_ratio": 1.4154631406365131e-13,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "stop 7",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.11,
+     "force_ratio": 2.6064423185413364e-11,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "stop 8",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.11,
+     "force_ratio": 3.316102017627352e-11,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "stop 9",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.11,
+     "force_ratio": 1.339925140862099e-10,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "stop 10",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.11,
+     "force_ratio": 0.9964810255570845,
+     "p_max_over_mean": 1.4097310828489655,
+     "contact_fraction": 0.9727272727272728
+    },
+    {
+     "state": "light 60 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.11,
+     "force_ratio": 0.9996485475713557,
+     "p_max_over_mean": 1.38321802860363,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 120 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.11,
+     "force_ratio": 0.9998990618272261,
+     "p_max_over_mean": 1.4059541473528767,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 180 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.11,
+     "force_ratio": 0.9999757400859486,
+     "p_max_over_mean": 1.4236804145715714,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 240 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.11,
+     "force_ratio": 0.9999963885220614,
+     "p_max_over_mean": 1.437916340532552,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 300 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.11,
+     "force_ratio": 0.9999975508949973,
+     "p_max_over_mean": 1.450122044836674,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 120 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.11,
+     "force_ratio": 1.0038114485393872,
+     "p_max_over_mean": 1.7935491689035739,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 240 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.11,
+     "force_ratio": 1.0018184203191236,
+     "p_max_over_mean": 1.8747097437587996,
+     "contact_fraction": 1.0
+    }
+   ]
+  },
+  "taper 0.040 + pins 0.065": {
+   "taper_mm": 0.04,
+   "pin_stroke_mm": 0.065,
+   "worst": 1.820060242085897,
+   "mean": NaN,
+   "states": [
+    {
+     "state": "cold stop",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.04000098186244,
+     "force_ratio": 1.0000000039880925,
+     "p_max_over_mean": 1.1831128168396114,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 1",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.04064746275945,
+     "force_ratio": 0.9999912854281339,
+     "p_max_over_mean": 1.1442110756143251,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 2",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.04766504581804,
+     "force_ratio": 0.9999275636152788,
+     "p_max_over_mean": 1.093903569591675,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 3",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0576549598719,
+     "force_ratio": 0.9999933316317472,
+     "p_max_over_mean": 1.1346564626421256,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 4",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.07124032399644001,
+     "force_ratio": 0.9999350334861061,
+     "p_max_over_mean": 1.1759387038007754,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 5",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.08590950420706,
+     "force_ratio": 0.9999965960415926,
+     "p_max_over_mean": 1.2921380754424021,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 6",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.1001464555406,
+     "force_ratio": 2.726582434578714e-12,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "stop 7",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.10500000000000001,
+     "force_ratio": 2.189972292399034e-12,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "stop 8",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.10500000000000001,
+     "force_ratio": 1.910954200535674e-11,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "stop 9",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.10500000000000001,
+     "force_ratio": 2.0376914604143662e-11,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "stop 10",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.10500000000000001,
+     "force_ratio": 6.021529605442828e-11,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "light 60 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.10500000000000001,
+     "force_ratio": 0.9999653586647728,
+     "p_max_over_mean": 1.360122478318357,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 120 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.10500000000000001,
+     "force_ratio": 0.9999923088420521,
+     "p_max_over_mean": 1.3829363084499744,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 180 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.10500000000000001,
+     "force_ratio": 1.0049694480895996,
+     "p_max_over_mean": 1.398574368728098,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 240 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.10500000000000001,
+     "force_ratio": 1.001752495436235,
+     "p_max_over_mean": 1.4136986657519213,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 300 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.10500000000000001,
+     "force_ratio": 1.0004571328249845,
+     "p_max_over_mean": 1.426449660781039,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 120 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.10500000000000001,
+     "force_ratio": 1.0023915923151103,
+     "p_max_over_mean": 1.7385501595729382,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 240 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.10500000000000001,
+     "force_ratio": 1.000641493693265,
+     "p_max_over_mean": 1.820060242085897,
+     "contact_fraction": 1.0
+    }
+   ]
+  },
+  "taper 0.040 + pins 0.080": {
+   "taper_mm": 0.04,
+   "pin_stroke_mm": 0.08,
+   "worst": 1.984762348379975,
+   "mean": NaN,
+   "states": [
+    {
+     "state": "cold stop",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.04000120844608,
+     "force_ratio": 1.0000000014565207,
+     "p_max_over_mean": 1.18311382540214,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 1",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0407968772424,
+     "force_ratio": 0.9999911501104182,
+     "p_max_over_mean": 1.1461831011070107,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 2",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.049433902545280003,
+     "force_ratio": 0.9998592802567915,
+     "p_max_over_mean": 1.1139977773027194,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 3",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.06172918138080001,
+     "force_ratio": 0.9999882365833629,
+     "p_max_over_mean": 1.1030887647495498,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 4",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.07844962953408,
+     "force_ratio": 1.0006863231312144,
+     "p_max_over_mean": 1.2696757540956791,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 5",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.09650400517792,
+     "force_ratio": 0.9975256632371382,
+     "p_max_over_mean": 1.4378744333112905,
+     "contact_fraction": 0.9727272727272728
+    },
+    {
+     "state": "stop 6",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.11402640681920001,
+     "force_ratio": 6.3424522522836926e-12,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "stop 7",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.12,
+     "force_ratio": 1.3485904756552454e-11,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "stop 8",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.12,
+     "force_ratio": 6.411931859805588e-11,
+     "p_max_over_mean": NaN,
+     "contact_fraction": 0.0
+    },
+    {
+     "state": "stop 9",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.12,
+     "force_ratio": 1.0039337280273437,
+     "p_max_over_mean": 1.566672804429476,
+     "contact_fraction": 0.9454545454545454
+    },
+    {
+     "state": "stop 10",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.12,
+     "force_ratio": 1.0044190305883234,
+     "p_max_over_mean": 1.54065932149021,
+     "contact_fraction": 0.9545454545454546
+    },
+    {
+     "state": "light 60 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.12,
+     "force_ratio": 0.9959821171500466,
+     "p_max_over_mean": 1.4307794466465464,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 120 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.12,
+     "force_ratio": 0.9980190015272661,
+     "p_max_over_mean": 1.4531602988776364,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 180 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.12,
+     "force_ratio": 0.9990539388830012,
+     "p_max_over_mean": 1.4710545390804697,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 240 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.12,
+     "force_ratio": 0.9994102590387518,
+     "p_max_over_mean": 1.4851424798982624,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 300 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.12,
+     "force_ratio": 0.9996189292560924,
+     "p_max_over_mean": 1.4972555638797158,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 120 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.12,
+     "force_ratio": 0.9995469779534774,
+     "p_max_over_mean": 1.8924728886087714,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 240 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.12,
+     "force_ratio": 1.0049436988440428,
+     "p_max_over_mean": 1.984762348379975,
+     "contact_fraction": 1.0
+    }
+   ]
+  },
+  "taper 0.010 + pins 0.065": {
+   "taper_mm": 0.01,
+   "pin_stroke_mm": 0.065,
+   "worst": 1.5383694422386993,
+   "mean": 1.3041438570833868,
+   "states": [
+    {
+     "state": "cold stop",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.01000098186244,
+     "force_ratio": 1.0000000013178045,
+     "p_max_over_mean": 1.0850816696550356,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 1",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.010647462759450001,
+     "force_ratio": 0.9999877562782982,
+     "p_max_over_mean": 1.3813953506532415,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 2",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.01766504581804,
+     "force_ratio": 0.9999823717290705,
+     "p_max_over_mean": 1.4662363724416854,
+     "contact_fraction": 0.9818181818181818
+    },
+    {
+     "state": "stop 3",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.027654959871900003,
+     "force_ratio": 0.9969626668063077,
+     "p_max_over_mean": 1.5383694422386993,
+     "contact_fraction": 0.9636363636363636
+    },
+    {
+     "state": "stop 4",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.04124032399644,
+     "force_ratio": 0.9997872297807173,
+     "p_max_over_mean": 1.3918821144528934,
+     "contact_fraction": 0.9818181818181818
+    },
+    {
+     "state": "stop 5",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.05590950420706,
+     "force_ratio": 0.9997208481528542,
+     "p_max_over_mean": 1.2853305617408832,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 6",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.07014645554059999,
+     "force_ratio": 0.9991194715326482,
+     "p_max_over_mean": 1.1920728169413748,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 7",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.075,
+     "force_ratio": 0.998273572956432,
+     "p_max_over_mean": 1.1578914281427797,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 8",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.075,
+     "force_ratio": 1.0003696111505682,
+     "p_max_over_mean": 1.1921807960045572,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 9",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.075,
+     "force_ratio": 1.0026863062771885,
+     "p_max_over_mean": 1.23652836469741,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 10",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.075,
+     "force_ratio": 0.9999973711880771,
+     "p_max_over_mean": 1.2655798590858909,
+     "contact_fraction": 0.990909090909091
+    },
+    {
+     "state": "light 60 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.075,
+     "force_ratio": 0.9977280462091619,
+     "p_max_over_mean": 1.232073761432035,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 120 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.075,
+     "force_ratio": 0.9999696322007613,
+     "p_max_over_mean": 1.2502854071714433,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 180 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.075,
+     "force_ratio": 0.999974903869629,
+     "p_max_over_mean": 1.265331826001589,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 240 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.075,
+     "force_ratio": 1.000000011027943,
+     "p_max_over_mean": 1.2770045644930774,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 300 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.075,
+     "force_ratio": 1.0000000076987527,
+     "p_max_over_mean": 1.2880414285319035,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 120 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.075,
+     "force_ratio": 1.001843192208897,
+     "p_max_over_mean": 1.4483822637688013,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 240 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.075,
+     "force_ratio": 1.001560226544467,
+     "p_max_over_mean": 1.5209214000476614,
+     "contact_fraction": 1.0
+    }
+   ]
+  },
+  "taper 0.010 + pins 0.070": {
+   "taper_mm": 0.01,
+   "pin_stroke_mm": 0.07,
+   "worst": 1.5683502073311733,
+   "mean": 1.294960351397986,
+   "states": [
+    {
+     "state": "cold stop",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.01000105739032,
+     "force_ratio": 1.0000000057567249,
+     "p_max_over_mean": 1.0850817965788735,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 1",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0106972675871,
+     "force_ratio": 0.9999878795276989,
+     "p_max_over_mean": 1.3806530019275574,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 2",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.01825466472712,
+     "force_ratio": 0.9999888170415705,
+     "p_max_over_mean": 1.457339094765999,
+     "contact_fraction": 0.990909090909091
+    },
+    {
+     "state": "stop 3",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.029013033708200006,
+     "force_ratio": 0.9971253032337536,
+     "p_max_over_mean": 1.5194719928636862,
+     "contact_fraction": 0.9727272727272728
+    },
+    {
+     "state": "stop 4",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.043643425842320005,
+     "force_ratio": 0.9998155379555442,
+     "p_max_over_mean": 1.3600533575633798,
+     "contact_fraction": 0.990909090909091
+    },
+    {
+     "state": "stop 5",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.059441004530680006,
+     "force_ratio": 0.9998371274081144,
+     "p_max_over_mean": 1.2389464407091586,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 6",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0747731059668,
+     "force_ratio": 0.9996434807517312,
+     "p_max_over_mean": 1.1395554829612529,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 7",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 0.9960359810569069,
+     "p_max_over_mean": 1.1253603312544669,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 8",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 1.0001568922563033,
+     "p_max_over_mean": 1.135593356400812,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 9",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 1.0016570080843838,
+     "p_max_over_mean": 1.1784158687586155,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 10",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 1.0039199679287998,
+     "p_max_over_mean": 1.2034853593946322,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 60 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 0.9999999977458607,
+     "p_max_over_mean": 1.2520041149402572,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 120 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 1.0000000014218418,
+     "p_max_over_mean": 1.271236725369177,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 180 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 0.9969100864757191,
+     "p_max_over_mean": 1.2871280123112319,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 240 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 1.0000000917954879,
+     "p_max_over_mean": 1.2993307555968414,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 300 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 1.0000000497644599,
+     "p_max_over_mean": 1.3110356723433993,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 120 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 1.0018535300601612,
+     "p_max_over_mean": 1.4962447540932302,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 240 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 1.0012818386598066,
+     "p_max_over_mean": 1.5683502073311733,
+     "contact_fraction": 1.0
+    }
+   ]
+  },
+  "taper 0.015 + pins 0.065": {
+   "taper_mm": 0.015,
+   "pin_stroke_mm": 0.065,
+   "worst": 1.5683502073311733,
+   "mean": 1.281680395059192,
+   "states": [
+    {
+     "state": "cold stop",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.01500098186244,
+     "force_ratio": 0.9999999980579724,
+     "p_max_over_mean": 1.0956049161872903,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 1",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.01564746275945,
+     "force_ratio": 0.999998230604692,
+     "p_max_over_mean": 1.306888994709371,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 2",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.02266504581804,
+     "force_ratio": 0.9976361892006614,
+     "p_max_over_mean": 1.392627161322503,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 3",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.03265495987190001,
+     "force_ratio": 0.9993655008142645,
+     "p_max_over_mean": 1.4663123540912952,
+     "contact_fraction": 0.9727272727272728
+    },
+    {
+     "state": "stop 4",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.04624032399644,
+     "force_ratio": 0.9999219999139959,
+     "p_max_over_mean": 1.3257020034093534,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 5",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.06090950420706,
+     "force_ratio": 0.9998922456221147,
+     "p_max_over_mean": 1.2196024326660075,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 6",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0751464555406,
+     "force_ratio": 0.9996418687300248,
+     "p_max_over_mean": 1.1353240908857962,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 7",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 0.9960359810569069,
+     "p_max_over_mean": 1.1253603312544669,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 8",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 1.0001568922563033,
+     "p_max_over_mean": 1.135593356400812,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 9",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 1.0016570080843838,
+     "p_max_over_mean": 1.1784158687586155,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 10",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 1.0039199679287998,
+     "p_max_over_mean": 1.2034853593946322,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 60 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 0.9999999977458607,
+     "p_max_over_mean": 1.2520041149402572,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 120 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 1.0000000014218418,
+     "p_max_over_mean": 1.271236725369177,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 180 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 0.9969100864757191,
+     "p_max_over_mean": 1.2871280123112319,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 240 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 1.0000000917954879,
+     "p_max_over_mean": 1.2993307555968414,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 300 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 1.0000000497644599,
+     "p_max_over_mean": 1.3110356723433993,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 120 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 1.0018535300601612,
+     "p_max_over_mean": 1.4962447540932302,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 240 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.08,
+     "force_ratio": 1.0012818386598066,
+     "p_max_over_mean": 1.5683502073311733,
+     "contact_fraction": 1.0
+    }
+   ]
+  },
+  "taper 0.015 + pins 0.070": {
+   "taper_mm": 0.015,
+   "pin_stroke_mm": 0.07,
+   "worst": 1.615803767431416,
+   "mean": 1.2853318273368897,
+   "states": [
+    {
+     "state": "cold stop",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.015001057390319998,
+     "force_ratio": 1.0000000058954412,
+     "p_max_over_mean": 1.0956051617525955,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 1",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0156972675871,
+     "force_ratio": 0.9999982401067561,
+     "p_max_over_mean": 1.3061467501937314,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 2",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.023254664727119997,
+     "force_ratio": 0.9980829283280807,
+     "p_max_over_mean": 1.3835328330452517,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 3",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.034013033708200004,
+     "force_ratio": 0.999756712549383,
+     "p_max_over_mean": 1.4457591835896735,
+     "contact_fraction": 0.9818181818181818
+    },
+    {
+     "state": "stop 4",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.04864342584232,
+     "force_ratio": 0.9999758648959073,
+     "p_max_over_mean": 1.2940431052315082,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 5",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.06444100453068,
+     "force_ratio": 0.9999289525812323,
+     "p_max_over_mean": 1.1767678487541335,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 6",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0797731059668,
+     "force_ratio": 0.9952256213101474,
+     "p_max_over_mean": 1.140391243095224,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 7",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 1.0027965838345614,
+     "p_max_over_mean": 1.1823943749340133,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 8",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 1.0021574263832786,
+     "p_max_over_mean": 1.1524147678032244,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 9",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 1.0033630756724965,
+     "p_max_over_mean": 1.1221091539883166,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 10",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 0.9999995147011497,
+     "p_max_over_mean": 1.1469874628881003,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 60 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 1.0000000012137673,
+     "p_max_over_mean": 1.2727491839996223,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 120 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 0.9999999968788841,
+     "p_max_over_mean": 1.2921951238306968,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 180 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 1.0000000018726696,
+     "p_max_over_mean": 1.3086467141852587,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 240 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 0.9999999956997958,
+     "p_max_over_mean": 1.322320936406003,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 300 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 1.0000000021847812,
+     "p_max_over_mean": 1.3340299785076888,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 120 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 1.0018372536182403,
+     "p_max_over_mean": 1.544075302427555,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 240 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.085,
+     "force_ratio": 1.000994278717041,
+     "p_max_over_mean": 1.615803767431416,
+     "contact_fraction": 1.0
+    }
+   ]
+  }
+ }
+}
