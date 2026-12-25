@@ -25,25 +25,25 @@
    "plain": {
     "phase": 0.0,
     "stroke_mm": 0.0,
-    "p_max_over_mean": 1.5419962619273597,
-    "contact_fraction": 0.9818181818181818,
-    "wear_taper": 1.3898204351067809
+    "p_max_over_mean": 1.8121509553838293,
+    "contact_fraction": 0.9,
+    "wear_taper": 1.8507461745620502
    },
    "graded": {
     "phase": 0.003112801728125003,
     "stroke_mm": 0.00032684418145312533,
-    "p_max_over_mean": 1.5281206091968496,
-    "contact_fraction": 0.9818181818181818,
-    "wear_taper": 1.3602687188147164
+    "p_max_over_mean": 1.791562326052378,
+    "contact_fraction": 0.9,
+    "wear_taper": 1.827733128877137
    },
    "retuned": {
     "phase": 0.00996096553000001,
     "stroke_mm": 0.0007968772424000008,
-    "p_max_over_mean": 1.5213177472015684,
-    "contact_fraction": 0.990909090909091,
-    "wear_taper": 1.3466609792311615
+    "p_max_over_mean": 1.7813562578271802,
+    "contact_fraction": 0.9090909090909091,
+    "wear_taper": 1.8147792158047993
    },
-   "disc_tilt_mm": 0.03419573373589007
+   "disc_tilt_mm": 0.05244497197643249
   },
   {
    "state": "stop 2",
@@ -53,25 +53,25 @@
    "plain": {
     "phase": 0.0,
     "stroke_mm": 0.0,
-    "p_max_over_mean": 1.7290582421895577,
-    "contact_fraction": 0.9181818181818182,
-    "wear_taper": 1.704827564568681
+    "p_max_over_mean": 2.070195837096438,
+    "contact_fraction": 0.8,
+    "wear_taper": 2.0858086820824897
    },
    "graded": {
     "phase": 0.0368511818175,
     "stroke_mm": 0.0038693740908375,
-    "p_max_over_mean": 1.6652320259856201,
-    "contact_fraction": 0.9363636363636364,
-    "wear_taper": 1.5962218214181272
+    "p_max_over_mean": 2.0019823417416123,
+    "contact_fraction": 0.8272727272727273,
+    "wear_taper": 2.0126497780476127
    },
    "retuned": {
     "phase": 0.117923781816,
     "stroke_mm": 0.00943390254528,
-    "p_max_over_mean": 1.583849429216333,
-    "contact_fraction": 0.9636363636363636,
-    "wear_taper": 1.440155974289887
+    "p_max_over_mean": 1.9281464297750728,
+    "contact_fraction": 0.8545454545454545,
+    "wear_taper": 1.9350664062700376
    },
-   "disc_tilt_mm": 0.04651553596562775
+   "disc_tilt_mm": 0.07133952496118771
   },
   {
    "state": "stop 3",
@@ -81,25 +81,25 @@
    "plain": {
     "phase": 0.0,
     "stroke_mm": 0.0,
-    "p_max_over_mean": 1.9298857496489155,
-    "contact_fraction": 0.8545454545454545,
-    "wear_taper": 1.9018170355713753
+    "p_max_over_mean": 2.335820242919488,
+    "contact_fraction": 0.7090909090909091,
+    "wear_taper": 2.3282967417818146
    },
    "graded": {
     "phase": 0.08487961476875001,
     "stroke_mm": 0.008912359550718752,
-    "p_max_over_mean": 1.798999270981246,
-    "contact_fraction": 0.8909090909090909,
-    "wear_taper": 1.7496164241282468
+    "p_max_over_mean": 2.2142032187156806,
+    "contact_fraction": 0.7454545454545455,
+    "wear_taper": 2.1965380056622976
    },
    "retuned": {
     "phase": 0.27161476726000006,
     "stroke_mm": 0.021729181380800006,
-    "p_max_over_mean": 1.6217868163456748,
-    "contact_fraction": 0.9454545454545454,
-    "wear_taper": 1.4730666924131584
+    "p_max_over_mean": 2.053170628082536,
+    "contact_fraction": 0.8,
+    "wear_taper": 2.0258650609010367
    },
-   "disc_tilt_mm": 0.06102701802188607
+   "disc_tilt_mm": 0.09359539899928386
   },
   {
    "state": "stop 4",
@@ -109,25 +109,25 @@
    "plain": {
     "phase": 0.0,
     "stroke_mm": 0.0,
-    "p_max_over_mean": 1.9747760394142053,
-    "contact_fraction": 0.8363636363636363,
-    "wear_taper": 1.9410491638866292
+    "p_max_over_mean": 2.392488116549438,
+    "contact_fraction": 0.6909090909090909,
+    "wear_taper": 2.380200860547175
    },
    "graded": {
     "phase": 0.15019386536749998,
     "stroke_mm": 0.015770355863587496,
-    "p_max_over_mean": 1.7544458288702542,
-    "contact_fraction": 0.9090909090909091,
-    "wear_taper": 1.6820515216917995
+    "p_max_over_mean": 2.191281424455139,
+    "contact_fraction": 0.7545454545454545,
+    "wear_taper": 2.1629238976439744
    },
    "retuned": {
     "phase": 0.480620369176,
     "stroke_mm": 0.03844962953408,
-    "p_max_over_mean": 1.4312341051877382,
-    "contact_fraction": 0.9818181818181818,
-    "wear_taper": 1.0830311300717574
+    "p_max_over_mean": 1.8993045999616598,
+    "contact_fraction": 0.8545454545454545,
+    "wear_taper": 1.8470331331589631
    },
-   "disc_tilt_mm": 0.06447831203167338
+   "disc_tilt_mm": 0.09888854687403725
   },
   {
    "state": "stop 5",
@@ -137,25 +137,25 @@
    "plain": {
     "phase": 0.0,
     "stroke_mm": 0.0,
-    "p_max_over_mean": 2.0552633959274944,
-    "contact_fraction": 0.8090909090909091,
-    "wear_taper": 2.0091937578819454
+    "p_max_over_mean": 2.4822238935445946,
+    "contact_fraction": 0.6636363636363637,
+    "wear_taper": 2.4625141505533636
    },
    "graded": {
     "phase": 0.22071877022625,
     "stroke_mm": 0.023175470873756248,
-    "p_max_over_mean": 1.7401442990296314,
-    "contact_fraction": 0.9090909090909091,
-    "wear_taper": 1.6389116003951412
+    "p_max_over_mean": 2.208449418011057,
+    "contact_fraction": 0.7454545454545455,
+    "wear_taper": 2.164931224095143
    },
    "retuned": {
     "phase": 0.706300064724,
     "stroke_mm": 0.05650400517792,
-    "p_max_over_mean": 1.276666183226507,
-    "contact_fraction": 1.0,
-    "wear_taper": 0.6971145619898341
+    "p_max_over_mean": 1.7898387123741932,
+    "contact_fraction": 0.8909090909090909,
+    "wear_taper": 1.6935529543387007
    },
-   "disc_tilt_mm": 0.0706776888847479
+   "disc_tilt_mm": 0.10839634456966721
   },
   {
    "state": "stop 6",
@@ -165,25 +165,25 @@
    "plain": {
     "phase": 0.0,
     "stroke_mm": 0.0,
-    "p_max_over_mean": 2.1363906140092093,
-    "contact_fraction": 0.7727272727272727,
-    "wear_taper": 2.0776701384673757
+    "p_max_over_mean": 2.585502495838051,
+    "contact_fraction": 0.6272727272727273,
+    "wear_taper": 2.557433257132042
    },
    "graded": {
     "phase": 0.28916565163749997,
     "stroke_mm": 0.030362393421937497,
-    "p_max_over_mean": 1.7330220035280957,
-    "contact_fraction": 0.9090909090909091,
-    "wear_taper": 1.6055716908377415
+    "p_max_over_mean": 2.2414990339319854,
+    "contact_fraction": 0.7363636363636363,
+    "wear_taper": 2.181467109792172
    },
    "retuned": {
     "phase": 0.9253300852399999,
     "stroke_mm": 0.0740264068192,
-    "p_max_over_mean": 1.1478901443290648,
-    "contact_fraction": 1.0,
-    "wear_taper": 0.3210040860039584
+    "p_max_over_mean": 1.6884874555877247,
+    "contact_fraction": 0.9181818181818182,
+    "wear_taper": 1.5349639025256483
    },
-   "disc_tilt_mm": 0.07715338738171183
+   "disc_tilt_mm": 0.11832792845402058
   },
   {
    "state": "stop 7",
@@ -193,25 +193,25 @@
    "plain": {
     "phase": 0.0,
     "stroke_mm": 0.0,
-    "p_max_over_mean": 2.1562545778627005,
-    "contact_fraction": 0.7727272727272727,
-    "wear_taper": 2.0944377009034283
+    "p_max_over_mean": 2.6043750837572293,
+    "contact_fraction": 0.6272727272727273,
+    "wear_taper": 2.5748268593503605
    },
    "graded": {
     "phase": 0.35595572705187506,
     "stroke_mm": 0.03737535134044688,
-    "p_max_over_mean": 1.6621330850363238,
-    "contact_fraction": 0.9272727272727272,
-    "wear_taper": 1.4870271005628675
+    "p_max_over_mean": 2.187494918186551,
+    "contact_fraction": 0.7545454545454545,
+    "wear_taper": 2.1187308743558777
    },
    "retuned": {
     "phase": 1.0,
     "stroke_mm": 0.08,
-    "p_max_over_mean": 1.1251539598377733,
-    "contact_fraction": 1.0,
-    "wear_taper": 0.17229492956864034
+    "p_max_over_mean": 1.6399020664329877,
+    "contact_fraction": 0.9272727272727272,
+    "wear_taper": 1.4519370133187801
    },
-   "disc_tilt_mm": 0.07883513349120404
+   "disc_tilt_mm": 0.12090717184628742
   },
   {
    "state": "stop 8",
@@ -221,25 +221,25 @@
    "plain": {
     "phase": 0.0,
     "stroke_mm": 0.0,
-    "p_max_over_mean": 2.19002054736593,
-    "contact_fraction": 0.7545454545454545,
-    "wear_taper": 2.122848960029922
+    "p_max_over_mean": 2.647215750745948,
+    "contact_fraction": 0.6090909090909091,
+    "wear_taper": 2.614273165950091
    },
    "graded": {
     "phase": 0.41698970980312505,
     "stroke_mm": 0.04378391952932813,
-    "p_max_over_mean": 1.6100245335842087,
-    "contact_fraction": 0.9363636363636364,
-    "wear_taper": 1.3881150696611404
+    "p_max_over_mean": 2.1597704846127397,
+    "contact_fraction": 0.7636363636363637,
+    "wear_taper": 2.0810984838132796
    },
    "retuned": {
     "phase": 1.0,
     "stroke_mm": 0.08,
-    "p_max_over_mean": 1.135960120779077,
-    "contact_fraction": 1.0,
-    "wear_taper": 0.26408411980926044
+    "p_max_over_mean": 1.700777667131992,
+    "contact_fraction": 0.9090909090909091,
+    "wear_taper": 1.5391074173196255
    },
-   "disc_tilt_mm": 0.08163892975014703
+   "disc_tilt_mm": 0.12520726978219107
   },
   {
    "state": "stop 9",
@@ -249,25 +249,25 @@
    "plain": {
     "phase": 0.0,
     "stroke_mm": 0.0,
-    "p_max_over_mean": 2.230269093726109,
-    "contact_fraction": 0.7454545454545455,
-    "wear_taper": 2.156736835315351
+    "p_max_over_mean": 2.694194105107655,
+    "contact_fraction": 0.6,
+    "wear_taper": 2.6576661925343337
    },
    "graded": {
     "phase": 0.47160870819375,
     "stroke_mm": 0.049518914360343745,
-    "p_max_over_mean": 1.5791050669068285,
-    "contact_fraction": 0.9454545454545454,
-    "wear_taper": 1.3180945877574968
+    "p_max_over_mean": 2.1517737485367414,
+    "contact_fraction": 0.7636363636363637,
+    "wear_taper": 2.062855944948473
    },
    "retuned": {
     "phase": 1.0,
     "stroke_mm": 0.08,
-    "p_max_over_mean": 1.178472218398046,
-    "contact_fraction": 1.0,
-    "wear_taper": 0.37751149988246874
+    "p_max_over_mean": 1.7733049203369333,
+    "contact_fraction": 0.8909090909090909,
+    "wear_taper": 1.6170912880841177
    },
-   "disc_tilt_mm": 0.08513159217285948
+   "disc_tilt_mm": 0.1305638610205201
   },
   {
    "state": "stop 10",
@@ -277,25 +277,25 @@
    "plain": {
     "phase": 0.0,
     "stroke_mm": 0.0,
-    "p_max_over_mean": 2.2535882236067075,
-    "contact_fraction": 0.7363636363636363,
-    "wear_taper": 2.1763348113705376
+    "p_max_over_mean": 2.721584438137795,
+    "contact_fraction": 0.5909090909090909,
+    "wear_taper": 2.682934970277079
    },
    "graded": {
     "phase": 0.5214320430375,
     "stroke_mm": 0.0547503645189375,
-    "p_max_over_mean": 1.5361446683127182,
-    "contact_fraction": 0.9545454545454546,
-    "wear_taper": 1.2321685136088234
+    "p_max_over_mean": 2.123512218079891,
+    "contact_fraction": 0.7818181818181819,
+    "wear_taper": 2.026864269575072
    },
    "retuned": {
     "phase": 1.0,
     "stroke_mm": 0.08,
-    "p_max_over_mean": 1.2033898073303835,
-    "contact_fraction": 1.0,
-    "wear_taper": 0.442612034153299
+    "p_max_over_mean": 1.8144700515259775,
+    "contact_fraction": 0.8818181818181818,
+    "wear_taper": 1.6581618393165038
    },
-   "disc_tilt_mm": 0.08715589369854918
+   "disc_tilt_mm": 0.1336684713446476
   },
   {
    "state": "cool 600 s",
@@ -305,25 +305,25 @@
    "plain": {
     "phase": 0.0,
     "stroke_mm": 0.0,
-    "p_max_over_mean": 1.2753433233155786,
-    "contact_fraction": 1.0,
-    "wear_taper": 0.910542258583826
+    "p_max_over_mean": 1.7844535661778849,
+    "contact_fraction": 0.9181818181818182,
+    "wear_taper": 1.8967978134091907
    },
    "graded": {
     "phase": 0.5718686995937501,
     "stroke_mm": 0.060046213457343754,
-    "p_max_over_mean": 1.6688453697230545,
-    "contact_fraction": 0.990909090909091,
-    "wear_taper": -1.1962108177207236
+    "p_max_over_mean": 1.1712672609823995,
+    "contact_fraction": 1.0,
+    "wear_taper": -0.012963145783892741
    },
    "retuned": {
     "phase": 1.0,
     "stroke_mm": 0.08,
-    "p_max_over_mean": 1.9845685223487333,
-    "contact_fraction": 0.8545454545454545,
-    "wear_taper": -1.717865937671046
+    "p_max_over_mean": 1.4651408358918603,
+    "contact_fraction": 1.0,
+    "wear_taper": -0.7261713085288259
    },
-   "disc_tilt_mm": 0.017814872054567565
+   "disc_tilt_mm": 0.050463011448080165
   },
   {
    "state": "cool 750 s",
@@ -333,25 +333,25 @@
    "plain": {
     "phase": 0.0,
     "stroke_mm": 0.0,
-    "p_max_over_mean": 1.1696331773175217,
+    "p_max_over_mean": 1.461636150386046,
     "contact_fraction": 1.0,
-    "wear_taper": 0.6746251887530953
+    "wear_taper": 1.302531479597879
    },
    "graded": {
     "phase": 0.469372040225,
     "stroke_mm": 0.049284064223624996,
-    "p_max_over_mean": 1.611294954108659,
+    "p_max_over_mean": 1.304913572340618,
     "contact_fraction": 1.0,
-    "wear_taper": -1.0622250005533092
+    "wear_taper": -0.35054317022081244
    },
    "retuned": {
     "phase": 1.0,
     "stroke_mm": 0.08,
-    "p_max_over_mean": 2.0894463912298535,
-    "contact_fraction": 0.8090909090909091,
-    "wear_taper": -1.8300590362937732
+    "p_max_over_mean": 1.7914319819223217,
+    "contact_fraction": 0.9363636363636364,
+    "wear_taper": -1.4620545525733297
    },
-   "disc_tilt_mm": 0.010596232251533827
+   "disc_tilt_mm": 0.030015252962363147
   }
  ]
 }

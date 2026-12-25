@@ -30,6 +30,10 @@ VANE_FRAC = 0.30
 R_IN, R_OUT = 110.0, 165.0
 T_CASES = (150.0, 300.0, 500.0)
 T_REF = 20.0
+# Hat wall start. 19: the hat wall is joined solidly to the neck along r = 104, z 19-28. The first version
+# used 28, which left the hat and neck touching at one point (a hinge that carries no moment) and gave
+# 35-65 % of the coning (0.047 vs 0.133 mm soaked, 0.102 vs 0.157 mm braking, 500 C); CONING_HAT_Z0=28 reproduces it.
+HAT_Z0 = float(os.environ.get("CONING_HAT_Z0", "19"))
 
 
 def build(m):
@@ -42,7 +46,7 @@ def build(m):
         m.mp("ALPX", mat, A_FE)
         m.mp("REFT", mat, T_REF)
     rects = [(R_IN, R_OUT, 0, 9, 1), (R_IN, R_OUT, 9, 19, 2), (R_IN, R_OUT, 19, 28, 1),
-             (104, R_IN, 19, 28, 1), (98, 104, 28, 66, 1), (35, 104, 66, 73, 1)]
+             (104, R_IN, 19, 28, 1), (98, 104, HAT_Z0, 66, 1), (35, 104, 66, 73, 1)]
     for r0, r1, z0, z1, _ in rects:
         m.rectng(r0 * MM, r1 * MM, z0 * MM, z1 * MM)    # x = r, y = z
     m.aglue("ALL")
@@ -101,7 +105,7 @@ def face(m, z_mm):
 def main():
     os.makedirs(RUN, exist_ok=True)
     m = launch_mapdl(nproc=2, run_location=RUN, override=True, loglevel="ERROR")
-    res = {"geometry_mm": {"r_friction": [R_IN, R_OUT], "cheeks": 9, "vane_gap": 10, "hat_depth": 45},
+    res = {"geometry_mm": {"r_friction": [R_IN, R_OUT], "cheeks": 9, "vane_gap": 10, "hat_wall_z_mm": [HAT_Z0, 73.0]},
            "material": {"E_GPa": E_FE / 1e9, "alpha_per_K": A_FE, "vane_stiffness_fraction": VANE_FRAC},
            "cases": {}}
     try:

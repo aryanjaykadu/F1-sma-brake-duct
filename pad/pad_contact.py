@@ -46,6 +46,8 @@ DISC_T = (20.0, 150.0, 300.0, 500.0)
 SPRING_P = float(os.environ.get("SPRING_P", "0"))
 SPRING_D = float(os.environ.get("SPRING_D", "0.15"))
 T_SPRING = 1.0
+ESIZE = float(os.environ.get("ESIZE", "0.5"))     # element size, mm (mesh convergence check)
+FIXED_TAPER = False   # True: layer 3 is a solid steel carrier ground to a taper (stroke = taper), no NiTi
 
 
 def shim_temp(t_disc):
@@ -87,7 +89,7 @@ def solve_case(m, r_prof, s_prof, stroke, ph, thick_at_inner):
     m.r(2)
     y_ni = Y_BP + (T_SPRING if SPRING_P > 0 else 0.0)  # bottom of the NiTi layer
     mats = {1: (E_FM, 0.25, 0.0), 2: (E_ST, 0.29, 0.0), 3: (E_ST, 0.29, 0.0) if stroke == 0 else
-            (EM + ph * (EA - EM), 0.33, stroke / (Y_SH - y_ni))}
+            (E_ST if FIXED_TAPER else EM + ph * (EA - EM), 0.29 if FIXED_TAPER else 0.33, stroke / (Y_SH - y_ni))}
     for k, (e, nu, ay) in mats.items():
         m.mp("EX", k, e)
         m.mp("PRXY", k, nu)
@@ -108,7 +110,7 @@ def solve_case(m, r_prof, s_prof, stroke, ph, thick_at_inner):
     for y0, y1, _ in layers:
         m.rectng(R0 * MM, R1 * MM, y0 * MM, y1 * MM)
     m.aglue("ALL")
-    m.esize(0.5 * MM)
+    m.esize(ESIZE * MM)
     for y0, y1, mat in layers:
         m.asel("S", "LOC", "Y", (y0 + 0.01) * MM, (y1 - 0.01) * MM)
         m.mat(mat)
@@ -151,7 +153,7 @@ def solve_case(m, r_prof, s_prof, stroke, ph, thick_at_inner):
         m.lsel("A", "LINE", "", ln)
     m.type(3)
     m.real(2)
-    m.esize(0.5 * MM)
+    m.esize(ESIZE * MM)
     m.lmesh("ALL")
     m.allsel()
     m.esel("S", "TYPE", "", 3)
@@ -199,16 +201,59 @@ def solve_case(m, r_prof, s_prof, stroke, ph, thick_at_inner):
     # start below the pins' own push: recovered pins already press the pad into the disc, so the piston may
     # have to back off (negative d) to reach the target force
     d0 = 20e-6 - stroke * ph * MM                  # stroke is in mm, d in m
-    d1 = d0 + 60e-6
-    f0, f1 = run(d0), run(d1)
-    for _ in range(14):
-        if abs(f1 - target) < 0.005 * target:
-            break
-        if f1 <= 1e-9 * target or f1 == f0:
-            d0, f0, d1 = d1, f1, d1 + 30e-6           # no contact yet: step the piston forward
+    # Bracketed search (Illinois false position). Force rises monotonically with piston travel, but with a kink
+    # where the disc springs go flat, so plain secant steps can overshoot into no contact. Keep one point below
+    # and one above the target and never leave that bracket.
+    tol = 0.005 * target
+    pts = []
+
+    def ev(d):
+        f = run(d)
+        pts.append((d, f))
+        return f
+
+    f = ev(d0)
+    lo = hi = None
+    step = 60e-6
+    if f < target:
+        lo, d = (d0, f), d0
+        while len(pts) < 14:
+            d += step
+            f = ev(d)
+            if f >= target:
+                hi = (d, f)
+                break
+            lo = (d, f)
+            step *= 1.5
+    else:
+        hi, d = (d0, f), d0
+        while len(pts) < 14:
+            d -= step
+            f = ev(d)
+            if f <= target:
+                lo = (d, f)
+                break
+            hi = (d, f)
+            step *= 1.5
+    width = abs(hi[0] - lo[0]) if lo and hi else 0.0
+    while lo and hi and len(pts) < 30 and abs(f - target) >= tol:
+        (da, fa), (db, fb) = lo, hi
+        (d1_, f1_), (d2_, f2_) = pts[-2], pts[-1]
+        d = d2_ + (target - f2_) * (d2_ - d1_) / (f2_ - f1_) if f2_ != f1_ else 0.5 * (da + db)
+        if not (min(da, db) < d < max(da, db)):
+            d = da + (target - fa) * (db - da) / (fb - fa)   # false position inside the bracket
+        if abs(hi[0] - lo[0]) > 0.5 * width:
+            d = 0.5 * (da + db)                              # bracket not halving: bisect
+        width = abs(hi[0] - lo[0])
+        f = ev(d)
+        if f < target:
+            lo = (d, f)
         else:
-            d0, f0, d1 = d1, f1, d1 + (target - f1) * (d1 - d0) / (f1 - f0)
-        f1 = run(d1)
+            hi = (d, f)
+    d_best, f_best = min(pts, key=lambda q: abs(q[1] - target))
+    if d_best != pts[-1][0]:
+        f_best = run(d_best)                      # leave the best solve in the database for the pressures
+    f1 = f_best
     # contact pressure along the face
     m.esel("S", "TYPE", "", 2)
     m.etable("PR", "CONT", "PRES")

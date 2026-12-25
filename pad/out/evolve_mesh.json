@@ -1,0 +1,315 @@
+{
+ "thermal": "thermal.json",
+ "designs": {
+  "taper 0.000 + pins 0.065, springs 8 MPa / 0.3 mm": {
+   "taper_mm": 0.0,
+   "pin_stroke_mm": 0.065,
+   "spring_p_MPa": 8.0,
+   "spring_d_mm": 0.3,
+   "esize_mm": 0.5,
+   "worst": 1.2913071034994807,
+   "mean": 1.1919898484740477,
+   "states": [
+    {
+     "state": "cold stop",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 9.81862439999759e-07,
+     "force_ratio": 0.9999999920238148,
+     "p_max_over_mean": 1.0748465805038083,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 1",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0006474627594500006,
+     "force_ratio": 1.0000000019420276,
+     "p_max_over_mean": 1.1567128918786214,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 2",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.00766504581804,
+     "force_ratio": 1.0000000013178045,
+     "p_max_over_mean": 1.1894747408674504,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 3",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.017654959871900005,
+     "force_ratio": 0.9999999979886142,
+     "p_max_over_mean": 1.228146548276256,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 4",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.03124032399644,
+     "force_ratio": 1.0000000014565207,
+     "p_max_over_mean": 1.216196787999017,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 5",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.04590950420706,
+     "force_ratio": 0.999999998404763,
+     "p_max_over_mean": 1.2131424695138626,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 6",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0601464555406,
+     "force_ratio": 0.9999996086120605,
+     "p_max_over_mean": 1.212041014447098,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 7",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 0.9999989200938831,
+     "p_max_over_mean": 1.2095814746589715,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 8",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 0.9999961291226473,
+     "p_max_over_mean": 1.2207423073204984,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 9",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 0.9999928119312633,
+     "p_max_over_mean": 1.2346691025511483,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 10",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 0.9999852845625444,
+     "p_max_over_mean": 1.2427586091107299,
+     "contact_fraction": 0.990909090909091
+    },
+    {
+     "state": "light 60 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 0.9999997738924894,
+     "p_max_over_mean": 1.1397713167273629,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 120 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 1.0000000149813566,
+     "p_max_over_mean": 1.1462440625551773,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 180 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 1.0000000228188255,
+     "p_max_over_mean": 1.1921988165986905,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 240 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 1.0000000075947155,
+     "p_max_over_mean": 1.2412905498035922,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 300 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 1.0000000089818781,
+     "p_max_over_mean": 1.2913071034994807,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 120 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 0.999999994243275,
+     "p_max_over_mean": 1.1062548419014495,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 240 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 1.0000000020113857,
+     "p_max_over_mean": 1.1404380543196417,
+     "contact_fraction": 1.0
+    }
+   ]
+  },
+  "taper 0.000 + pins 0.065, springs 8 MPa / 0.3 mm, mesh 0.25 mm": {
+   "taper_mm": 0.0,
+   "pin_stroke_mm": 0.065,
+   "spring_p_MPa": 8.0,
+   "spring_d_mm": 0.3,
+   "esize_mm": 0.25,
+   "worst": 1.2941399925524082,
+   "mean": 1.197517301214935,
+   "states": [
+    {
+     "state": "cold stop",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 9.81862439999759e-07,
+     "force_ratio": 0.9999999998266047,
+     "p_max_over_mean": 1.0716596802752414,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 1",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0006474627594500006,
+     "force_ratio": 1.0000000043695623,
+     "p_max_over_mean": 1.1579732776026217,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 2",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.00766504581804,
+     "force_ratio": 1.0000000054099343,
+     "p_max_over_mean": 1.194420968845902,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 3",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.017654959871900005,
+     "force_ratio": 1.000000001404502,
+     "p_max_over_mean": 1.2362087441419065,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 4",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.03124032399644,
+     "force_ratio": 0.9999999998959628,
+     "p_max_over_mean": 1.224898189747953,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 5",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.04590950420706,
+     "force_ratio": 0.9999999984741211,
+     "p_max_over_mean": 1.2231259022660355,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 6",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.0601464555406,
+     "force_ratio": 0.9999992932406339,
+     "p_max_over_mean": 1.2234086749156954,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 7",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 0.9999988208077171,
+     "p_max_over_mean": 1.2213008797870315,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "stop 8",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 0.9999980412916704,
+     "p_max_over_mean": 1.2331524766896944,
+     "contact_fraction": 0.9954545454545455
+    },
+    {
+     "state": "stop 9",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 0.9999975231517445,
+     "p_max_over_mean": 1.2479590700605554,
+     "contact_fraction": 0.9954545454545455
+    },
+    {
+     "state": "stop 10",
+     "p_mean_MPa": 4.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 0.99999725931341,
+     "p_max_over_mean": 1.2564748667888597,
+     "contact_fraction": 0.990909090909091
+    },
+    {
+     "state": "light 60 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 0.9999997199665417,
+     "p_max_over_mean": 1.139977609286149,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 120 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 1.0000002016934482,
+     "p_max_over_mean": 1.148355165902662,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 180 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 1.0000000112013383,
+     "p_max_over_mean": 1.1943289115424178,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 240 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 1.0000000016299162,
+     "p_max_over_mean": 1.243683203844468,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "light 300 s",
+     "p_mean_MPa": 1.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 0.9999999974337491,
+     "p_max_over_mean": 1.2941399925524082,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 120 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 0.9999999938964844,
+     "p_max_over_mean": 1.1048421958887034,
+     "contact_fraction": 1.0
+    },
+    {
+     "state": "medium 240 s",
+     "p_mean_MPa": 2.0,
+     "stroke_mm": 0.065,
+     "force_ratio": 0.9999999984741211,
+     "p_max_over_mean": 1.1394016117305241,
+     "contact_fraction": 1.0
+    }
+   ]
+  }
+ }
+}

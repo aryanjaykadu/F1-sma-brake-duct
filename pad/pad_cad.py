@@ -13,7 +13,8 @@ The outboard pad of a 330 mm vented front disc, pressed onto the disc face at z 
 The inboard pad is the mirror: its pins are longest at the outer row.
 With SPRINGS=1 (the overcorrection fix, PAD.md section 7) each pin stack sits on two nested disc springs,
 8 x 4.2 x 0.45 mm, in a 1.05 mm counterbore under the carrier (drawn flat, as at 2 MPa), and the carrier grows by
-1.05 mm. TAPER (mm) adds a fixed taper: each spacer is longer by TAPER x (165 - r) / 55, so the stack tops stand
+1.05 mm. SPRING_SET=stack4 instead puts two nested pairs in series, 9 x 4.6 x 0.77 mm with 0.15 mm cone
+height each (Almen-Laszlo: flat at ~2.2 kN = 8 MPa over the 6860 mm2 pad after 0.3 mm), in a 3.38 mm counterbore. TAPER (mm) adds a fixed taper: each spacer is longer by TAPER x (165 - r) / 55, so the stack tops stand
 proud of the carrier by up to TAPER at the inner edge.
 Writes pad/cad/*.SLDPRT, Pad_Assembly.SLDASM/.STEP, renders and pad_layout.json.
 """
@@ -39,8 +40,11 @@ PIN_R, HOLE_R = 1.5, 1.6
 L_MAX = float(os.environ.get("PIN_STROKE", "0.102")) / EPS  # NiTi at the inner row (stroke / 3 %)
 SPRINGS = os.environ.get("SPRINGS") == "1"
 TAPER = float(os.environ.get("TAPER", "0"))
-DS_OD, DS_ID, DS_T, DS_N = 8.0, 4.2, 0.45, 2      # disc springs, nested pair, drawn flat
-DS_H = DS_N * DS_T + (0.15 if SPRINGS else 0.0)  # pocket depth: flat pair plus the spring travel
+if os.environ.get("SPRING_SET") == "stack4":      # two nested pairs in series, 8 MPa after 0.3 mm
+    DS_OD, DS_ID, DS_T, DS_N, DS_TRAVEL = 9.0, 4.6, 0.77, 4, 0.30
+else:                                            # one nested pair, 2 MPa after 0.15 mm
+    DS_OD, DS_ID, DS_T, DS_N, DS_TRAVEL = 8.0, 4.2, 0.45, 2, 0.15
+DS_H = DS_N * DS_T + (DS_TRAVEL if SPRINGS else 0.0)  # pocket depth: flat springs plus the spring travel
 Z_PIN = 15.5 + (DS_H if SPRINGS else 0.0)        # bottom of the NiTi pins
 Z_TOP = Z_PIN + STACK                            # carrier top, where the piston bears
 COLOURS = {  # rgb, ambient, diffuse, specular, shininess, transparency
@@ -169,7 +173,7 @@ def placements():
             out.append((f"Pad_Spacer_row{i + 1}", ROT_ID, (x, y, Z_PIN + L)))
             if SPRINGS:
                 for k in range(DS_N):
-                    out.append(("Pad_Disc_Spring", ROT_ID, (x, y, 15.5 + 0.15 + k * DS_T)))
+                    out.append(("Pad_Disc_Spring", ROT_ID, (x, y, 15.5 + DS_TRAVEL + k * DS_T)))
     return out
 
 
@@ -228,7 +232,7 @@ def main():
     layout = {"rows_r_mm": ROWS_R, "cols_deg": COLS_DEG, "stack_mm": STACK, "recovery_strain": EPS,
               "pin_len_mm": [round(pin_len(r), 3) for r in ROWS_R],
               "stroke_mm": [round(EPS * pin_len(r), 4) for r in ROWS_R],
-              "springs": SPRINGS, "taper_mm": TAPER, "pin_stroke_mm": round(EPS * L_MAX, 4), "carrier_mm": round(Z_TOP - 15.5, 3),
+              "springs": SPRINGS, "spring_stack": [DS_OD, DS_ID, DS_T, DS_N, DS_TRAVEL] if SPRINGS else None, "taper_mm": TAPER, "pin_stroke_mm": round(EPS * L_MAX, 4), "carrier_mm": round(Z_TOP - 15.5, 3),
               "components": len(placements()), "interferences": clashes}
     json.dump(layout, open(os.path.join(OUT, "pad_layout.json"), "w"), indent=1)
     print("DONE", json.dumps(layout), flush=True)

@@ -172,61 +172,57 @@ each pivot at mid-chord, joined by one link bar. Modelled in SOLIDWORKS
 
 **The problem.** In a hard stop a vented disc cones, because the hot friction
 ring grows while the cooler hat holds it back. My axisymmetric ANSYS model of
-a 330 mm disc puts the tilt across the pad at **0.10 mm at a 500 °C
-surface**. The pad is held square by the piston, so it lifts off part of its
-face and overloads the rest. That gives hot bands, tapered pad wear and
-judder.
+a 330 mm disc puts the tilt across the pad at **0.16 mm at a 500 °C
+surface** (checked against exact plate and shell solutions to within 2 %). The
+pad is held square by the piston, so it lifts off up to half its face and
+overloads the rest: up to 2.9 times the mean pressure. That gives hot bands,
+tapered pad wear and judder.
 
 **The design.** 25 NiTi pins sit under the backing plate, with more NiTi
-towards the edge that loses contact.
-- Cold brake applications squash them flush, so the pad is flat.
+towards the edge that loses contact, and each pin stack sits on a small stack
+of disc springs.
+- Cold brake applications squash the pins flush, so the pad is flat.
 - Hot, they recover 3 % of their length and tilt the pad with the disc.
-- No sensor, no power, and about 2 g of NiTi per pad.
-- Modelled in SOLIDWORKS: 55 parts, zero clashes.
+- In light stops the pad floats on the springs, so it follows the disc even
+  when the pins are wrong.
+- No sensor, no power, and about 1 g of NiTi per pad.
+- Modelled in SOLIDWORKS: 155 parts, no clashes.
 
-| Peak / mean pad pressure (3D ANSYS contact model, two pistons) | 300 °C | 500 °C |
+**Why both.** A transient thermal model shows the pins run much cooler and
+slower than the disc: after ten hard stops the disc face reaches 424 °C but
+the pins only 113 °C. So pins alone undercorrect in hard stops and, after a hot
+run, overcorrect in light ones (up to 4.3 times the mean).
+
+**How the design was chosen.** I ran 57 pads through the same 18 brake
+applications in ANSYS (a cold stop, ten hard stops, light and medium stops
+through the cool-down) and scored each on its worst peak / mean pressure and
+the extra piston travel its springs cost.
+
+| Worst peak / mean over 18 stops (ANSYS) | Extra travel per pad | Worst |
 |---|---|---|
-| Plain pad (outboard) | 1.83 | 2.25, with a quarter of the face lifted off |
-| **Graded SMA pins** | **1.23** | **1.22**, full contact |
+| Plain pad | 0 | 4.36 |
+| Plain pad, best ground taper | 0 | 3.40 |
+| Disc springs only | 0.15 mm | 1.65 |
+| Disc springs + ground taper | 0.15 mm | 1.34 |
+| **Disc springs + 0.05 mm SMA pins** | **0.15 mm** | **1.27** |
 
-**The catch I found next.** A transient thermal model shows the pins run much
-cooler and slower than I first assumed: over ten hard stops the disc face
-reaches 424 °C but the pins only 113 °C, because the friction material
-insulates them. Pins retuned to those temperatures cut the peak from 2.1-2.25
-to 1.12-1.28 times the mean from the fifth stop on. They do not help the
-first stops from cold, and after a hot run they overcorrect.
+At every extra travel tried (0.10-0.30 mm) the SMA pad is the most even, and
+the gap is largest where travel is tightest. The cost is about 14 mm of extra
+soft pedal travel, and the springs have a finite fatigue life, so they would
+be changed with the pads. The pins cannot help the first stops from cold;
+there the springs do the work.
 
-**Fixing the overcorrection.** The disc's coning depends on how hard it is
-being braked, not only on its temperature, so no pin alloy can match both a
-hard stop and a soaked disc. The worst case is a light stop after a hot run:
-up to 4.2 times the mean. The fix is a second signal from brake pressure. Each
-pin stack sits on two small nested disc springs that go flat at 2 MPa. In a
-light stop the pad floats on the springs; in a hard stop the pins set the tilt.
-
-| Peak / mean, cold stop + 10 hard stops + cool-down (ANSYS) | Worst | Light stops after the run |
-|---|---|---|
-| Plain pad | 2.61 | 1.76-2.61 |
-| SMA pins alone | 4.17 | 3.51-4.17 |
-| SMA pins on disc springs | 1.61 | 1.25-1.31 |
-| **+ 0.01 mm carrier taper, 0.065 mm pins** | **1.54** | **1.23-1.29** |
-
-The cost is about 14 mm of extra soft pedal travel. The pins cannot help the
-first two or three stops from cold, so a fixed 0.01 mm taper ground into the
-carrier does part of the job from the start and the pins add the rest when
-hot. Out of ten tapers tried, this one lowers the worst case from 1.61 to 1.54
-and the first stops from cold from 1.52-1.61 to 1.38-1.54; more taper helps the
-cold stops but lifts the pad off after a hot run (docs/PAD.md, section 7a). The build and test plan is in
-[docs/PAD_BUILD.md](docs/PAD_BUILD.md).
+![Evenness against extra travel](pad/Pad_Pareto.png)
 
 **Prior art.** Coning is only compensated with fixed geometry (a tapered disc
-plate, a shaped pad). I found no pad that adapts with temperature. I first
-looked at a disc with self-adjusting vanes, but temperature-controlled disc
-air inlets are already patented, so I dropped it.
+plate) and pads on fixed springs exist; I found no pad that adapts with
+temperature. I first looked at a disc with self-adjusting vanes, but
+temperature-controlled disc air inlets are already patented, so I dropped it.
 
-Details, including the limits, are in [docs/PAD.md](docs/PAD.md).
+Details, including the limits, are in [docs/PAD.md](docs/PAD.md). The build
+and test plan is in [docs/PAD_BUILD.md](docs/PAD_BUILD.md).
 
-![Pad section](pad/Pad_Section.png)
-![Pad 3D contact](pad/Pad_Contact3D.png)
+![Pad cut-away](pad/cad_v4/Pad_Assembly_cutaway_trimetric.png)
 ![Pad through a run of stops](pad/Pad_Duty.png)
 
 ## Limits (read before quoting numbers)

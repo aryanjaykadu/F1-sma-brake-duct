@@ -22,7 +22,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 TAPERS = [float(t) for t in os.environ.get("TAPERS", "0,0.02,0.03,0.04").split(",")]
 STROKES_PIN = [float(s) for s in os.environ.get("STROKES_PIN", "0.05,0.065,0.08").split(",")]
-A_S, A_F, SPRING_P, SPRING_D = 30.0, 80.0, 2.0, 0.15
+A_S, A_F = 30.0, 80.0
+SPRING_D = float(os.environ.get("SPRING_D", "0.15"))  # spring travel to flat, mm
+SPRING_P = float(os.environ.get("SPRING_P", "2"))   # 0: no disc springs
 THERMAL = os.environ.get("THERMAL", "thermal.json")
 
 
@@ -31,14 +33,15 @@ def main():
     th = json.load(open(os.path.join(OUT, THERMAL)))
     states = build_states(th)
     designs = [(t, s) for t in TAPERS for s in STROKES_PIN]
-    path = os.path.join(OUT, "evolve.json")
+    path = os.path.join(OUT, os.environ.get("EVOLVE_OUT", "evolve.json"))
     res = json.load(open(path)) if os.path.exists(path) else {"thermal": THERMAL, "designs": {}}
     os.makedirs(pc.RUN, exist_ok=True)
     m = launch_mapdl(nproc=2, run_location=pc.RUN, override=True, loglevel="ERROR")
     pc.SPRING_P, pc.SPRING_D = SPRING_P, SPRING_D
+    pc.FIXED_TAPER = all(s == 0 for s in STROKES_PIN)   # no pins: a plain steel carrier with a ground taper
     try:
         for taper, s_pin in designs:
-            key = f"taper {taper:.3f} + pins {s_pin:.3f}"
+            key = f"taper {taper:.3f} + pins {s_pin:.3f}" + ("" if SPRING_P > 0 else ", no springs") + (f", springs {SPRING_P:g} MPa / {SPRING_D:g} mm" if SPRING_P > 0 and (SPRING_P, SPRING_D) != (2.0, 0.15) else "") + (f", mesh {pc.ESIZE:g} mm" if pc.ESIZE != 0.5 else "")
             if key in res["designs"] and len(res["designs"][key]["states"]) == len(states):
                 continue
             rows = []
@@ -55,7 +58,7 @@ def main():
                 rows.append({"state": name, "p_mean_MPa": pm, "stroke_mm": stroke, "force_ratio": ratio,
                              "p_max_over_mean": met["p_max_over_mean"], "contact_fraction": met["contact_fraction"]})
             v = [x["p_max_over_mean"] for x in rows]
-            res["designs"][key] = {"taper_mm": taper, "pin_stroke_mm": s_pin, "worst": max(v),
+            res["designs"][key] = {"taper_mm": taper, "pin_stroke_mm": s_pin, "spring_p_MPa": SPRING_P, "spring_d_mm": SPRING_D, "esize_mm": pc.ESIZE, "worst": max(v),
                                    "mean": float(np.mean(v)), "states": rows}
             print(f"{key}: worst {max(v):.2f} mean {np.mean(v):.2f} | "
                   + " ".join(f"{x['p_max_over_mean']:.2f}" for x in rows), flush=True)
