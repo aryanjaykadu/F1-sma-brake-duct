@@ -1,5 +1,7 @@
 # Passive SMA Brake Duct: feasibility study
 
+> **Paper:** A. A. Kadu, *Shape memory alloy pins and disc springs to compensate thermal coning in brake pads: a numerical trade-off study*, preprint, Zenodo, 2026. DOI: [10.5281/zenodo.25622479](https://doi.org/10.5281/zenodo.25622479)
+
 Can a brake-cooling duct open and close itself, with no electronics, using a
 shape-memory-alloy (Nitinol) spring heated by the brake disc?
 
